@@ -103,9 +103,27 @@ def pill(status):
     return f'<span class="pill {status}">{e(STATUS_LABELS[status])}</span>'
 
 
+def load_volume_order():
+    """data/volume.json: {"as_of": "YYYY-MM-DD", "source": "...", "order": [chain ids, highest volume first]}"""
+    p = ROOT / "data" / "volume.json"
+    if not p.exists():
+        return None
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
 def build_index(chains, cfg, preview):
     rows = []
-    ordered = sorted(chains.values(), key=lambda c: (STATUS_ORDER[c["status"]], c["name"].lower()))
+    vol = load_volume_order()
+    if vol:
+        rank = {cid: i for i, cid in enumerate(vol["order"])}
+        ordered = sorted(chains.values(), key=lambda c: (rank.get(c["id"], len(rank)), c["name"].lower()))
+        order_note = (f'Networks are listed by 30-day average daily trading volume, highest first '
+                      f'(volume data from <a href="https://www.coingecko.com" rel="nofollow noopener">CoinGecko</a>, as of {e(vol["as_of"])}). '
+                      'The order is for easy browsing only; it is not a ranking of quality, safety, or investment merit.')
+    else:
+        ordered = sorted(chains.values(), key=lambda c: (STATUS_ORDER[c["status"]], c["name"].lower()))
+        order_note = ""
     for c in ordered:
         rows.append(f"""<tr><td><a href="chains/{e(c['id'])}.html"><strong>{e(c['name'])}</strong></a><br><span class="muted">{e(c['symbol'])}</span></td>
 <td>{pill(c['status'])}</td><td>{e(c['status_summary'])}</td><td class="muted">{e(c['last_checked'] or '-')}</td></tr>""")
@@ -116,6 +134,7 @@ def build_index(chains, cfg, preview):
 <p>{summary}</p>
 <div class="table-scroll"><table><thead><tr><th>Network</th><th>Status</th><th>Summary</th><th>Last checked</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table></div>
+<p class="muted">{order_note}</p>
 <p class="muted">Statuses describe transaction signatures only. They are not ratings of any asset's value or safety. See the <a href="disclaimer.html">Disclaimer</a>.</p>"""
     return layout(cfg["site_name"], body, cfg, 0, preview)
 
