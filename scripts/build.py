@@ -1075,26 +1075,67 @@ def build_index(chains, vol, stats, cfg, preview):
     <a class="btn" href="compare.html">Compare Networks</a>
     <a class="btn btn-secondary" href="newsletter.html">Free Monthly Briefing</a>
   </div>
+</section>
+
+<section aria-label="Frequently asked questions">
+  <h2>Quick answers</h2>
+  <div class="card">
+    <h3 style="margin-top:0">Which blockchains are quantum resistant by default today?</h3>
+    <p class="muted">As of {e(stats['last_updated'])}, only <strong>Quantum Resistant Ledger (QRL)</strong> uses post-quantum signatures (XMSS) by default across all ordinary mainnet transactions. Three additional tracked networks—<strong>NEAR Protocol</strong> (ML-DSA-65), <strong>Algorand</strong> (Falcon-1024), and <strong>Starknet</strong> (Falcon-512)—offer opt-in post-quantum accounts on mainnet.</p>
+    <h3>Are Bitcoin and Ethereum quantum resistant?</h3>
+    <p class="muted">Not yet. Both <a href="chains/bitcoin.html">Bitcoin</a> (ECDSA and Schnorr on secp256k1) and <a href="chains/ethereum.html">Ethereum</a> (ECDSA on secp256k1) currently rely on elliptic-curve transaction signatures and are rated <strong>Planned</strong> based on public draft proposals (such as BIP-360/361) and official roadmap items.</p>
+    <h3>How are these ratings verified?</h3>
+    <p class="muted" style="margin-bottom:0">Every factual claim links directly to public sources ({stats['source_count']} total references, including {stats['primary_source_count']} primary docs, code repositories, and formal proposals). See <a href="methodology.html">How we rate</a> for full criteria.</p>
+  </div>
 </section>"""
 
     base = cfg.get("site_url", "").rstrip("/")
-    json_ld = {
-        "@context": "https://schema.org",
-        "@type": "Dataset",
-        "name": cfg["site_name"],
-        "description": cfg["tagline"],
-        "url": f"{base}/index.html" if base else "",
-        "dateModified": stats["last_updated"],
-        "isAccessibleForFree": True,
-        "distribution": [
-            {
-                "@type": "DataDownload",
-                "encodingFormat": "application/json",
-                "contentUrl": f"{base}/api/v1/summary.json" if base else "api/v1/summary.json",
-            }
-        ],
-    }
-    return layout(cfg["site_name"], body, cfg, 0, preview, description=cfg["tagline"], rel_url="index.html", active_nav="index", json_ld=json_ld)
+    json_ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "Dataset",
+            "name": cfg["site_name"],
+            "description": cfg["tagline"],
+            "url": f"{base}/index.html" if base else "",
+            "dateModified": stats["last_updated"],
+            "isAccessibleForFree": True,
+            "distribution": [
+                {
+                    "@type": "DataDownload",
+                    "encodingFormat": "application/json",
+                    "contentUrl": f"{base}/api/v1/summary.json" if base else "api/v1/summary.json",
+                }
+            ],
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "Which blockchains are quantum resistant by default today?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": f"As of {stats['last_updated']}, Quantum Resistant Ledger (QRL) uses post-quantum signatures (XMSS) by default for all mainnet transactions, while NEAR Protocol (ML-DSA-65), Algorand (Falcon-1024), and Starknet (Falcon-512) offer opt-in post-quantum accounts on mainnet.",
+                    },
+                },
+                {
+                    "@type": "Question",
+                    "name": "Are Bitcoin and Ethereum quantum resistant?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Not yet. Both Bitcoin and Ethereum currently use quantum-vulnerable elliptic-curve transaction signatures and are rated Planned based on public draft proposals and roadmaps.",
+                    },
+                },
+            ],
+        },
+    ]
+    return layout(
+        f"Quantum-Resistant Blockchains Tracker (Top {stats['chain_count']}) | {cfg['site_name']}",
+        body, cfg, 0, preview,
+        description=f"{vuln_default} of {stats['chain_count']} top blockchains still rely on quantum-vulnerable signatures by default. Primary-sourced post-quantum readiness tracker for Bitcoin, Ethereum, Solana, QRL, and 26 more networks.",
+        rel_url="index.html", active_nav="index", json_ld=json_ld
+    )
 
 
 def build_chain(c, rank_pos, prev_c, next_c, cfg, preview):
@@ -1180,7 +1221,7 @@ def build_chain(c, rank_pos, prev_c, next_c, cfg, preview):
         "url": f"{base}/chains/{c['id']}.html" if base else "",
     }
     return layout(
-        f"{c['name']} ({c['symbol']}) quantum readiness | {cfg['site_name']}",
+        f"Is {c['name']} ({c['symbol']}) Quantum Resistant? Status & Sources | {cfg['site_name']}",
         body, cfg, 1, preview, description=desc, rel_url=f"chains/{c['id']}.html", active_nav="index", json_ld=json_ld
     )
 
@@ -1509,6 +1550,37 @@ def build_public_json(chains, vol, stats, cfg):
     }
 
 
+def build_llms_txt(chains, vol, stats, cfg):
+    base = cfg.get("site_url", "").rstrip("/")
+    ordered = ordered_chains(chains, vol)
+    lines = [
+        f"# {cfg['site_name']}",
+        "",
+        f"> {cfg['tagline']}",
+        "",
+        f"Last updated: {stats['last_updated']} | Networks tracked: {stats['chain_count']} | Cited sources: {stats['source_count']} ({stats['primary_source_count']} primary)",
+        "Scope: Transaction signature quantum resistance only. Educational technical information, not financial or investment advice.",
+        "",
+        "## Core Pages",
+        f"- [Tracker]({base}/index.html): Interactive table of all {stats['chain_count']} networks ordered by 30-day trading volume.",
+        f"- [Compare Networks]({base}/compare.html): Side-by-side technical comparison of up to 4 blockchains.",
+        f"- [Quantum Exposure Guide]({base}/guide.html): Plain-English explanation of Shor vs. Grover, exposed public keys, and NIST PQC schemes.",
+        f"- [How We Rate]({base}/methodology.html): Evidence rules, status definitions, and independence policy.",
+        f"- [Change Log]({base}/changelog.html): Chronological log of rating updates.",
+        f"- [Public JSON Summary]({base}/api/v1/summary.json): Machine-readable summary of all {stats['chain_count']} networks.",
+        f"- [RSS Feed]({base}/feed.xml): RSS 2.0 feed of rating changes.",
+        "",
+        "## Tracked Networks",
+    ]
+    for idx, c in enumerate(ordered, 1):
+        schemes = ", ".join(short_scheme_label(s["name"]) for s in c["signature_schemes"])
+        lines.append(
+            f"- [#{idx} {c['name']} ({c['symbol']})]({base}/chains/{c['id']}.html): "
+            f"{STATUS_LABELS[c['status']]} | Schemes: {schemes} | {c['status_summary']}"
+        )
+    return "\n".join(lines) + "\n"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--release", action="store_true")
@@ -1554,6 +1626,7 @@ def main():
         )
 
     (DIST / "feed.xml").write_text(build_rss(chains, cfg), encoding="utf-8")
+    (DIST / "llms.txt").write_text(build_llms_txt(chains, vol, stats, cfg), encoding="utf-8")
     (DIST / "api" / "v1" / "summary.json").write_text(
         json.dumps(build_public_json(chains, vol, stats, cfg), indent=2) + "\n", encoding="utf-8"
     )
