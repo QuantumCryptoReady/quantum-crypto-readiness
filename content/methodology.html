@@ -2,9 +2,10 @@
 <p>This tracker answers one narrow, technical question: <strong>can a blockchain's transaction signatures resist a future quantum computer, and if not, how far along is the plan to fix that?</strong> It does not judge whether any asset is a good investment, a safe investment, or legitimate. It says nothing about price, value, team quality, or any other risk.</p>
 
 <h2>Why signatures matter</h2>
-<p>Most blockchains prove ownership with elliptic-curve signatures (such as ECDSA, Schnorr, or Ed25519). Researchers expect that a large enough quantum computer running Shor's algorithm could derive private keys from public keys for these schemes. Post-quantum signature schemes, such as hash-based schemes (XMSS, SLH-DSA/SPHINCS+) and lattice-based schemes (ML-DSA, Falcon), are designed to resist that attack. Nobody knows exactly when such a quantum computer will exist; published estimates vary widely.</p>
+<p>Most blockchains prove ownership with elliptic-curve signatures (such as ECDSA, Schnorr, or Ed25519). Researchers expect that a large enough quantum computer running Shor's algorithm could derive private keys from public keys for these schemes. Post-quantum signature schemes, such as hash-based schemes (XMSS, SLH-DSA/SPHINCS+) and lattice-based schemes (ML-DSA, Falcon), are designed to resist that attack. Nobody knows exactly when such a quantum computer will exist; published estimates vary widely. For more background, see our <a href="guide.html">Exposure Guide</a>.</p>
 
 <h2>The statuses</h2>
+<div class="table-scroll">
 <table class="rules">
 <tr><th>Status</th><th>What it means</th><th>Evidence required</th></tr>
 <tr><td><span class="pill live_default">Live by default</span></td><td>Post-quantum signatures protect ordinary accounts on the main network by default.</td><td>At least 2 sources, at least 1 primary (official documentation, code, or release notes).</td></tr>
@@ -14,6 +15,7 @@
 <tr><td><span class="pill none">No public plan found</span></td><td>We found no official roadmap, proposal, or test for post-quantum signatures as of the date checked.</td><td>At least 1 source documenting the current signature scheme, plus the date checked.</td></tr>
 <tr><td><span class="pill unverified">Not yet checked</span></td><td>We have not completed research on this chain, or the evidence was unclear.</td><td>None. Shown instead of guessing.</td></tr>
 </table>
+</div>
 
 <h2>Our rules</h2>
 <ol>
@@ -29,5 +31,5 @@
 <h2>How the tracker is maintained</h2>
 <p>An AI research assistant reviews public sources for each network on a regular schedule and proposes updates. Updates that change only dates, links, or wording are checked automatically against the rules above before publishing. <strong>Any change to a rating is reviewed and approved by a person before it is published.</strong> AI-assisted research can contain errors; please <a href="corrections.html">report</a> anything that looks wrong.</p>
 
-<h2>Independence</h2>
-<p>No project pays to be listed, rated, or ranked. We do not accept payment, tokens, or other benefits from projects in exchange for coverage. We do not use referral or affiliate links. See the <a href="disclaimer.html">Disclaimer</a> for our holdings disclosure.</p>
+<h2>Independence &amp; Funding</h2>
+<p>No project pays to be listed, rated, or ranked. We do not accept payment, tokens, or other benefits from listed networks in exchange for coverage, and we do not use referral or affiliate links. To fund ongoing maintenance while staying independent, we offer an optional reader-supported <a href="newsletter.html">Newsletter &amp; Alerts</a> subscription and may accept clearly labeled <a href="sponsor.html">non-conflicting sponsorships</a> from security, cryptography, and infrastructure firms (never from rated blockchains). See the <a href="disclaimer.html">Disclaimer</a> for our holdings disclosure.</p>

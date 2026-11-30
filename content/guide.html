@@ -1,0 +1,68 @@
+<div class="eyebrow"><span class="dot"></span>Technical Explainer &middot; Updated {{last_updated}}</div>
+<h1>How Quantum Signature Exposure Works</h1>
+<p class="lead">A plain-English technical guide to why quantum computers affect blockchain transaction signatures, which cryptographic schemes are exposed, and what post-quantum upgrades actually change.</p>
+
+<div class="card">
+  <h2 style="margin-top:0">The core problem in 30 seconds</h2>
+  <p>Most blockchains prove that a user controls an address using <strong>elliptic-curve digital signatures</strong>—primarily ECDSA (secp256k1), Schnorr, or Ed25519. On classical computers, deriving a private key from a public key is computationally infeasible.</p>
+  <p style="margin-bottom:0">A sufficiently large, fault-tolerant quantum computer running <strong>Shor's algorithm</strong> could solve the underlying mathematical problem (the elliptic-curve discrete logarithm problem) in polynomial time, allowing an attacker to recover a private key from an exposed public key and forge transactions. Researchers disagree widely on when—or whether soon—hardware at that scale will exist.</p>
+</div>
+
+<h2>1. Exposed public keys vs. hashed addresses</h2>
+<p>Not every address on a classical blockchain has the same technical exposure profile:</p>
+<ul>
+  <li><strong>Public keys already visible on-chain:</strong> Some address formats (such as early pay-to-public-key outputs, Taproot key-spend paths, or account-model addresses that have previously sent a transaction) publish the raw public key on the public ledger. Those keys remain visible permanently—a category often described as <em>long-exposure</em>.</li>
+  <li><strong>Unused hashed addresses:</strong> On UTXO networks where an address is a cryptographic hash of a public key and has never spent funds, the raw public key is not yet on-chain. However, the moment a spending transaction is broadcast to the mempool, the public key is revealed until the transaction confirms—a <em>short-exposure</em> window.</li>
+  <li><strong>Address reuse:</strong> Reusing an address after spending from it leaves its public key permanently visible on-chain for any future funds sent to that same address.</li>
+</ul>
+
+<h2>2. Signatures vs. hashing (Shor vs. Grover)</h2>
+<p>Quantum algorithms affect different cryptographic primitives differently:</p>
+<div class="table-scroll">
+  <table>
+    <thead><tr><th>Primitive</th><th>Used for</th><th>Quantum algorithm</th><th>Practical impact</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Elliptic-curve signatures</strong> (ECDSA, Schnorr, Ed25519, BLS)</td><td>Account ownership &amp; transaction authorization</td><td>Shor's algorithm</td><td><span class="vuln-yes">Broken at scale</span> — requires replacing the signature scheme</td></tr>
+      <tr><td><strong>Cryptographic hashes</strong> (SHA-256, Keccak-256, Blake2)</td><td>Block mining, Merkle trees, address hashing</td><td>Grover's algorithm</td><td><span class="vuln-no">Quadratic speedup only</span> — 256-bit hashes retain ~128-bit security</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="muted" style="margin-top:10px">This is why {{site_name}} focuses specifically on <strong>transaction signatures</strong>—they are the primary cryptographically exposed layer on most blockchains.</p>
+
+<h2>3. Post-quantum signature schemes being adopted</h2>
+<p>Across the {{chain_count}} networks we track, {{pq_scheme_chain_count}} currently run or test post-quantum signature schemes on mainnet or testnets. Most rely on two mathematical families standardized or evaluated by NIST:</p>
+
+<div class="card-grid">
+  <div class="card">
+    <h3 style="margin-top:0">Hash-based signatures</h3>
+    <p class="muted"><strong>Examples:</strong> XMSS (RFC 8391), SLH-DSA / SPHINCS+ (FIPS 205), Winternitz OTS</p>
+    <p style="margin-bottom:0">Security relies solely on the hardness of cryptographic hash functions. Conservative and well-studied, though signatures are larger and stateful variants (like XMSS) require careful key-index management. Used by default on <a href="chains/qrl.html">QRL</a> and tested via opt-in vaults on <a href="chains/solana.html">Solana</a>.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Lattice-based signatures</h3>
+    <p class="muted"><strong>Examples:</strong> ML-DSA / Dilithium (FIPS 204), Falcon / FN-DSA</p>
+    <p style="margin-bottom:0">Stateless schemes based on structured lattice problems. Smaller signatures than stateless hash-based schemes, making them popular for high-throughput chains, though still significantly larger than 64-byte ECDSA/Ed25519 signatures. Live opt-in on <a href="chains/near.html">NEAR</a> (ML-DSA-65), <a href="chains/algorand.html">Algorand</a> (Falcon-1024), and <a href="chains/starknet.html">Starknet</a> (Falcon-512), and testing on <a href="chains/tezos.html">Tezos</a> (ML-DSA-44).</p>
+  </div>
+</div>
+
+<h2>4. Why protocol readiness is only half the story</h2>
+<p>Adding a post-quantum signature scheme at the protocol level does not automatically migrate existing balances. Full ecosystem migration typically requires four layers moving together:</p>
+<ol>
+  <li><strong>Protocol support:</strong> Consensus rules and signature verification opcodes (what our <a href="index.html">tracker</a> measures).</li>
+  <li><strong>Account &amp; fee economics:</strong> Larger post-quantum signatures (hundreds to thousands of bytes vs. ~64 bytes) affect block space, bandwidth, and fee structures.</li>
+  <li><strong>Wallets &amp; hardware signers:</strong> Hardware security modules (HSMs), hardware wallets, and multisig software must support key generation and signing for the new schemes.</li>
+  <li><strong>Legacy key sunset policy:</strong> Networks must decide how to handle dormant, unmigrated classical addresses—one of the hardest governance questions in crypto (for example, draft <a href="chains/bitcoin.html">BIP-360 / BIP-361</a> discussions on Bitcoin).</li>
+</ol>
+
+{{alerts_widget}}
+
+<div class="card card-accent">
+  <h2 style="margin-top:0">Compare networks or follow monthly updates</h2>
+  <p>Explore the live <a href="index.html">30-network readiness tracker</a>, compare networks side by side, or subscribe to our <a href="newsletter.html">Quantum Crypto Briefing</a> for monthly technical summaries and milestone updates.</p>
+  <div class="btn-row">
+    <a class="btn" href="compare.html">Compare Networks Side by Side</a>
+    <a class="btn btn-secondary" href="newsletter.html">Monthly Briefing</a>
+  </div>
+</div>
+
+<p class="muted" style="font-size:14px">Educational technical overview only. Not financial, investment, legal, or security advice. See our <a href="disclaimer.html">Disclaimer</a>.</p>

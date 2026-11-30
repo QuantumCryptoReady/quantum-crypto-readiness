@@ -1,6 +1,6 @@
 {
   "site_name": "Quantum Crypto Readiness",
-  "tagline": "A quantum readiness tracker for blockchains: which networks' signatures are post-quantum, in testing, or only planned. Facts, sources, and plain English.",
+  "tagline": "Independent post-quantum signature readiness tracker for the top 30 blockchains. Every claim linked to public primary sources.",
   "site_url": "https://quantumcryptoready.github.io/quantum-crypto-readiness",
   "operator_name": "Quantum Crypto Readiness",
   "contact_email": "quantumcryptoreadiness@gmail.com",
@@ -8,5 +8,11 @@
   "governing_law_state": "Wisconsin",
   "effective_date": "November 30, 2026",
   "holdings_disclosure": "The operators of this site hold no positions in any asset listed on this site.",
-  "analytics_snippet": ""
+  "analytics_snippet": "",
+  "newsletter_url": "",
+  "alerts_form_action": "",
+  "alerts_email_field": "email",
+  "newsletter_monthly_price": "$5/mo",
+  "newsletter_annual_price": "$49/yr",
+  "sponsor_slots_open": "Q1 2027"
 }

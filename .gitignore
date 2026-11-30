@@ -1,6 +1,8 @@
 dist/
+pro-bundle/
 __pycache__/
 _base/
 report.json
 comment.md
 launch/
+MONETIZATION-PLAYBOOK.md
