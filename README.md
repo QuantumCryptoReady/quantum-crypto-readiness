@@ -3,10 +3,17 @@
 **Independent, primary-source tracker of post-quantum transaction signature readiness across the top 30 blockchains.**
 
 👉 **Live Tracker:** https://quantumcryptoready.github.io/quantum-crypto-readiness/  
-🔀 **Compare Networks Side by Side:** https://quantumcryptoready.github.io/quantum-crypto-readiness/compare.html  
+🔀 **Compare 2 Networks:** https://quantumcryptoready.github.io/quantum-crypto-readiness/compare.html  
+📰 **News & Reality Checks:** https://quantumcryptoready.github.io/quantum-crypto-readiness/news.html  
 📘 **Quantum Exposure Guide:** https://quantumcryptoready.github.io/quantum-crypto-readiness/guide.html  
+🧩 **API, Live SVG Badges & MCP Server:** https://quantumcryptoready.github.io/quantum-crypto-readiness/developers.html  
 📡 **RSS Feed:** https://quantumcryptoready.github.io/quantum-crypto-readiness/feed.xml  
-🧾 **Public JSON Summary:** https://quantumcryptoready.github.io/quantum-crypto-readiness/api/v1/summary.json  
+🧾 **Public JSON / AI Index:** [`summary.json`](https://quantumcryptoready.github.io/quantum-crypto-readiness/api/v1/summary.json) · [`chains.json`](https://quantumcryptoready.github.io/quantum-crypto-readiness/api/v1/chains.json) · [`news.json`](https://quantumcryptoready.github.io/quantum-crypto-readiness/api/v1/news.json) · [`llms.txt`](https://quantumcryptoready.github.io/quantum-crypto-readiness/llms.txt)  
+
+[![Quantum Readiness: Bitcoin](https://quantumcryptoready.github.io/quantum-crypto-readiness/badges/bitcoin.svg)](https://quantumcryptoready.github.io/quantum-crypto-readiness/chains/bitcoin.html)
+[![Quantum Readiness: Ethereum](https://quantumcryptoready.github.io/quantum-crypto-readiness/badges/ethereum.svg)](https://quantumcryptoready.github.io/quantum-crypto-readiness/chains/ethereum.html)
+[![Quantum Readiness: QRL](https://quantumcryptoready.github.io/quantum-crypto-readiness/badges/qrl.svg)](https://quantumcryptoready.github.io/quantum-crypto-readiness/chains/qrl.html)
+[![Quantum Readiness: NEAR](https://quantumcryptoready.github.io/quantum-crypto-readiness/badges/near.svg)](https://quantumcryptoready.github.io/quantum-crypto-readiness/chains/near.html)
 
 ---
 

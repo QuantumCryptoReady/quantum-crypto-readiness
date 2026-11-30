@@ -506,6 +506,26 @@ tbody tr:hover .col-net a .arrow{opacity:1;transform:translateX(2px)}
 .top-callout .tc-text{color:var(--text-2);max-width:62ch}
 .btn-sm{padding:6px 12px;font-size:13px;border-radius:8px}
 
+/* Badge embed & Address format reference */
+.embed-box{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0;
+}
+.embed-preview{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 16px;background:var(--bg-subtle);border:1px solid var(--line);border-radius:9px;margin:12px 0;
+}
+.code-block-wrap{position:relative;margin:10px 0}
+.code-block-wrap pre{margin:0;padding-right:84px}
+.copy-code-btn{
+  position:absolute;top:10px;right:10px;background:var(--surface-2);border:1px solid var(--line-strong);
+  color:var(--text-2);border-radius:7px;padding:4px 9px;font:600 11.5px/1.2 inherit;cursor:pointer;
+}
+.copy-code-btn:hover{border-color:var(--accent);color:var(--accent)}
+.fmt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.fmt-kv{background:var(--bg-subtle);border:1px solid var(--line);border-radius:9px;padding:11px 13px}
+.fmt-kv .k{font:600 10.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:5px}
+.fmt-kv .v{font-size:13.5px;color:var(--text);font-weight:600}
+
 .check-list{list-style:none;padding:0;margin:16px 0 20px}
 .check-list li{padding:5px 0 5px 22px;position:relative;color:var(--text-2);font-size:14.5px}
 .check-list li::before{
@@ -934,10 +954,9 @@ def top_request_bar(cfg):
     )
     return (
         '<div class="top-callout" role="region" aria-label="Request a newsletter or data tool">'
-        '<div class="tc-text"><strong>Want a newsletter—or a data tool for your business or AI agent?</strong> Let us know what you need and we will build it.</div>'
+        '<div class="tc-text"><strong>Want a newsletter—or a data tool for your business or AI agent?</strong> Embed our live badges, connect via JSON/MCP, or tell us what to build next.</div>'
         f'<div class="btn-row" style="margin-top:0"><a class="btn btn-sm" href="{e(ask_href)}">Let us know</a>'
-        f'<a class="btn btn-secondary btn-sm" href="api/v1/summary.json">JSON</a>'
-        f'<a class="btn btn-secondary btn-sm" href="llms.txt">llms.txt</a></div></div>'
+        f'<a class="btn btn-secondary btn-sm" href="developers.html">API, Badges &amp; MCP</a></div></div>'
     )
 
 
@@ -951,11 +970,10 @@ def feedback_strip(cfg, depth=0):
     return (
         '<section id="request-tool" class="feedback-strip" aria-label="Newsletter and business tool interest">'
         '<div><h2>Interested in a newsletter—or a tool for your business or AI agent?</h2>'
-        '<p>Everything here is free via the web, RSS, and public JSON/llms.txt. If you would like a monthly email briefing or structured monitoring for a business or agent, let us know and we will build it.</p></div>'
+        '<p>Everything here is free via the web, embeddable SVG badges, RSS, JSON API, and MCP. If you would like a monthly email digest or custom monitoring, let us know and we will build it.</p></div>'
         f'<div class="btn-row" style="margin-top:0"><a class="btn" href="{e(ask_href)}">Let us know</a>'
-        f'<a class="btn btn-secondary" href="{up}feed.xml">RSS</a>'
-        f'<a class="btn btn-secondary" href="{up}api/v1/summary.json">JSON</a>'
-        f'<a class="btn btn-secondary" href="{up}llms.txt">llms.txt</a></div></section>'
+        f'<a class="btn btn-secondary" href="{up}developers.html">API, Badges &amp; MCP</a>'
+        f'<a class="btn btn-secondary" href="{up}feed.xml">RSS</a></div></section>'
     )
 
 
@@ -1044,6 +1062,7 @@ def layout(title, body, cfg, depth=0, preview=False, description=None, rel_url="
         ("compare.html", "Compare Networks"),
         ("news.html", "News & Reality Checks"),
         ("guide.html", "Exposure Guide"),
+        ("developers.html", "API, Badges & MCP"),
         ("methodology.html", "How we rate"),
         ("changelog.html", "Change log"),
     ]
@@ -1197,7 +1216,7 @@ def build_index(chains, vol, stats, cfg, preview):
   </div>
   <div class="hero-actions">
     <a class="btn btn-secondary" href="compare.html">Compare 2 Networks</a>
-    <a class="btn btn-secondary" href="#request-tool">Newsletter / API?</a>
+    <a class="btn btn-secondary" href="developers.html">API &amp; Badges</a>
   </div>
 </section>
 
@@ -1371,9 +1390,10 @@ def build_chain(c, rank_pos, prev_c, next_c, cfg, preview):
 {schemes_html}{facts_html}{sources_html}{log_html}
 
 <div class="chain-actions">
-  <span class="muted" style="font-size:14px">See an error or newer primary source?</span>
+  <span class="muted" style="font-size:14px">Embed this status badge or report a newer primary source:</span>
   <div class="btn-row" style="margin-top:0">
     <a class="btn btn-secondary" href="../compare.html?chains={e(cmp_ids)}">Compare {e(c['name'])}</a>
+    <a class="btn btn-secondary" href="../developers.html?chain={e(c['id'])}">Embed badge</a>
     <a class="btn btn-secondary" href="{e(cfg['corrections_url'])}">Report a correction</a>
   </div>
 </div>
@@ -1767,6 +1787,185 @@ def build_compare(chains, vol, stats, cfg, preview):
     )
 
 
+def build_badge_svg(c):
+    colors = {
+        "live_default": "#059669",
+        "live_optin": "#0d9488",
+        "testing": "#2563eb",
+        "planned": "#b45309",
+        "none": "#dc2626",
+        "unverified": "#475569",
+    }
+    left_txt = f"Quantum Readiness · {c['symbol']}"
+    right_txt = STATUS_LABELS[c["status"]]
+    left_w = max(124, int(len(left_txt) * 6.5) + 18)
+    right_w = max(72, int(len(right_txt) * 6.6) + 18)
+    total_w = left_w + right_w
+    col = colors.get(c["status"], "#475569")
+    lx = left_w / 2
+    rx = left_w + right_w / 2
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{total_w}" height="24" role="img" aria-label="{e(left_txt)}: {e(right_txt)}">'
+        f'<title>{e(left_txt)}: {e(right_txt)}</title>'
+        f'<clipPath id="r"><rect width="{total_w}" height="24" rx="5" fill="#fff"/></clipPath>'
+        f'<g clip-path="url(#r)">'
+        f'<rect width="{left_w}" height="24" fill="#121824"/>'
+        f'<rect x="{left_w}" width="{right_w}" height="24" fill="{col}"/>'
+        f'</g>'
+        f'<g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">'
+        f'<text x="{lx:.1f}" y="16" fill="#e2e8f0">{e(left_txt)}</text>'
+        f'<text x="{rx:.1f}" y="16" font-weight="700">{e(right_txt)}</text>'
+        f'</g></svg>\n'
+    )
+
+
+def build_developers(chains, vol, stats, cfg, preview):
+    base = cfg.get("site_url", "").rstrip("/")
+    ordered = ordered_chains(chains, vol)
+    options = "".join(
+        f'<option value="{e(c["id"])}">#{idx} {e(c["name"])} ({e(c["symbol"])}) — {e(STATUS_LABELS[c["status"]])}</option>'
+        for idx, c in enumerate(ordered, 1)
+    )
+    meta = {
+        c["id"]: {"name": c["name"], "symbol": c["symbol"], "status_label": STATUS_LABELS[c["status"]]}
+        for c in ordered
+    }
+    meta_json = json.dumps(meta).replace("</", "<\\/")
+    mcp_url = (cfg.get("mcp_url") or "").strip()
+    mcp_display = mcp_url if mcp_url.startswith("https://") else "https://quantum-readiness-mcp.<your-subdomain>.workers.dev/mcp"
+    mcp_note = (
+        f'<p class="muted" style="font-size:13.5px">Live Streamable HTTP endpoint: <code>{e(mcp_url)}</code> — zero API key, 100% read-only.</p>'
+        if mcp_url.startswith("https://")
+        else '<p class="muted" style="font-size:13.5px">Source code is included in <code>mcp-server/</code> in our <a href="https://github.com/QuantumCryptoReady/quantum-crypto-readiness">public GitHub repo</a> (single-file Cloudflare Worker, zero dependencies, 5 read-only MCP tools).</p>'
+    )
+
+    dev_js = f"""<script>
+(function(){{
+  var BASE = {json.dumps(base)};
+  var META = {meta_json};
+  var sel = document.getElementById('badge-chain-sel');
+  var img = document.getElementById('badge-preview-img');
+  var link = document.getElementById('badge-preview-link');
+  var mdEl = document.getElementById('badge-md');
+  var htmlEl = document.getElementById('badge-html');
+
+  function update(){{
+    var id = sel.value || 'bitcoin';
+    var m = META[id] || META['bitcoin'];
+    var badgeRel = 'badges/' + id + '.svg';
+    var badgeAbs = BASE + '/badges/' + id + '.svg';
+    var pageAbs = BASE + '/chains/' + id + '.html';
+    img.src = badgeRel;
+    img.alt = m.name + ' quantum readiness: ' + m.status_label;
+    link.href = 'chains/' + id + '.html';
+    mdEl.textContent = '[![Quantum Readiness: ' + m.name + '](' + badgeAbs + ')](' + pageAbs + ')';
+    htmlEl.textContent = '<a href="' + pageAbs + '" target="_blank" rel="noopener"><img src="' + badgeAbs + '" alt="Quantum Readiness: ' + m.name + '"></a>';
+  }}
+
+  var p = new URLSearchParams(window.location.search).get('chain');
+  if(p && META[p.toLowerCase()]) sel.value = p.toLowerCase();
+  update();
+  sel.addEventListener('change', update);
+
+  document.querySelectorAll('[data-copy-target]').forEach(function(btn){{
+    btn.addEventListener('click', function(){{
+      var target = document.getElementById(btn.getAttribute('data-copy-target'));
+      if(target && navigator.clipboard){{
+        navigator.clipboard.writeText(target.textContent).then(function(){{
+          var old = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(function(){{ btn.textContent = old; }}, 1600);
+        }});
+      }}
+    }});
+  }});
+}})();
+</script>"""
+
+    claude_cmd = f"claude mcp add --transport http quantum-readiness {mcp_display}"
+    body = f"""<div class="wrap-narrow">
+<div class="eyebrow"><span class="dot"></span><span class="eyebrow-txt">Free Open Data &middot; Live SVG Badges &middot; Read-Only MCP</span></div>
+<h1>API, Live Badges &amp; AI Agents</h1>
+<p class="lead">Everything on {e(cfg['site_name'])} is structured, primary-sourced, and free to integrate into websites, GitHub READMEs, research notebooks, and AI agents.</p>
+
+<h2>1. Embed a live Quantum Readiness badge</h2>
+<p class="muted">Drop a live SVG badge into any GitHub README, blog post, or documentation page. Badges update automatically whenever our weekly primary-source review updates a network's rating.</p>
+<div class="embed-box">
+  <label for="badge-chain-sel" style="display:block;font:600 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px">Choose a network ({stats['chain_count']} available)</label>
+  <select id="badge-chain-sel" class="select-input">{options}</select>
+  <div class="embed-preview">
+    <a id="badge-preview-link" href="chains/bitcoin.html"><img id="badge-preview-img" src="badges/bitcoin.svg" alt="Quantum Readiness badge" height="24"></a>
+    <span class="muted" style="font-size:12.5px">Auto-updates on every rating change</span>
+  </div>
+  <div style="font:600 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:12px">Markdown (GitHub README / Docs)</div>
+  <div class="code-block-wrap"><pre><code id="badge-md"></code></pre><button type="button" class="copy-code-btn" data-copy-target="badge-md">Copy</button></div>
+  <div style="font:600 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:12px">HTML (Websites / Blogs)</div>
+  <div class="code-block-wrap"><pre><code id="badge-html"></code></pre><button type="button" class="copy-code-btn" data-copy-target="badge-html">Copy</button></div>
+</div>
+
+<h2>2. Static JSON, RSS &amp; AI-Agent endpoints</h2>
+<p class="muted">Zero authentication, zero rate limits, served globally over HTTPS and updated automatically on every build:</p>
+<div class="table-scroll">
+  <table>
+    <thead><tr><th>Endpoint</th><th>Format</th><th>Contents</th></tr></thead>
+    <tbody>
+      <tr><td><a href="api/v1/summary.json"><code>/api/v1/summary.json</code></a></td><td>JSON</td><td>All {stats['chain_count']} networks: status, volume rank, signature schemes, and source counts</td></tr>
+      <tr><td><a href="api/v1/chains.json"><code>/api/v1/chains.json</code></a></td><td>JSON</td><td>Complete records with every cited fact, primary/secondary source URL, and changelog</td></tr>
+      <tr><td><a href="api/v1/news.json"><code>/api/v1/news.json</code></a></td><td>JSON</td><td>Latest crypto quantum news and social-media reality checks with sources</td></tr>
+      <tr><td><a href="llms.txt"><code>/llms.txt</code></a></td><td>Markdown</td><td>Compact directory optimized for AI assistants and search agents</td></tr>
+      <tr><td><a href="feed.xml"><code>/feed.xml</code></a></td><td>RSS 2.0</td><td>Live feed of news reality checks and network rating changes</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>3. Read-Only MCP Server (for Claude, Cursor &amp; AI Agents)</h2>
+<p class="muted">Give any MCP-compatible AI assistant live, primary-sourced tools—<code>get_chain_readiness</code>, <code>compare_chains</code>, <code>list_chains</code>, <code>get_quantum_news</code>, and <code>explain_address_format</code>—100% read-only with no wallets, no transactions, and no API key.</p>
+{mcp_note}
+<div class="code-block-wrap"><pre><code id="mcp-cmd">{e(claude_cmd)}</code></pre><button type="button" class="copy-code-btn" data-copy-target="mcp-cmd">Copy</button></div>
+
+{feedback_strip(cfg, depth=0)}
+</div>{dev_js}"""
+
+    return layout(
+        f"API, Live Badges & MCP | {cfg['site_name']}", body, cfg, 0, preview,
+        description="Embed live post-quantum readiness SVG badges, fetch free public JSON endpoints, or connect our read-only MCP server to AI agents.",
+        rel_url="developers.html", active_nav="developers"
+    )
+
+
+def build_full_chains_json(chains, vol, stats, cfg):
+    base = cfg.get("site_url", "").rstrip("/")
+    ordered = ordered_chains(chains, vol)
+    return {
+        "schema_version": "1.0-full",
+        "site_name": cfg["site_name"],
+        "generated_at": stats["last_updated"],
+        "disclaimer": "Educational technical information about transaction signatures only. Not financial, investment, legal, or security advice.",
+        "networks": [
+            {
+                "volume_rank": idx,
+                "status_label": STATUS_LABELS[c["status"]],
+                "has_post_quantum_scheme": any(not s["quantum_vulnerable"] for s in c["signature_schemes"]),
+                "url": f"{base}/chains/{c['id']}.html" if base else f"chains/{c['id']}.html",
+                "badge_url": f"{base}/badges/{c['id']}.svg" if base else f"badges/{c['id']}.svg",
+                **c,
+            }
+            for idx, c in enumerate(ordered, 1)
+        ],
+    }
+
+
+def build_news_json(news_items, stats, cfg):
+    base = cfg.get("site_url", "").rstrip("/")
+    return {
+        "schema_version": "1.0",
+        "site_name": cfg["site_name"],
+        "generated_at": stats["last_updated"],
+        "url": f"{base}/news.html" if base else "news.html",
+        "items": news_items,
+    }
+
+
 def build_rss(chains, news_items, cfg):
     base = cfg.get("site_url", "").rstrip("/")
     entries = []
@@ -1867,10 +2066,13 @@ def build_llms_txt(chains, vol, stats, cfg):
         f"- [Tracker]({base}/index.html): Interactive table of all {stats['chain_count']} networks ordered by 30-day trading volume.",
         f"- [Compare Networks]({base}/compare.html): Head-to-head side-by-side comparison of any two blockchains.",
         f"- [News & Reality Checks]({base}/news.html): Primary-sourced crypto quantum news and myth checks addressing social-media fears.",
+        f"- [API, Live Badges & MCP]({base}/developers.html): Embeddable SVG badges, public JSON endpoints, and read-only MCP server docs.",
         f"- [Quantum Exposure Guide]({base}/guide.html): Plain-English explanation of Shor vs. Grover, exposed public keys, and NIST PQC schemes.",
         f"- [How We Rate]({base}/methodology.html): Evidence rules, status definitions, and independence policy.",
         f"- [Change Log]({base}/changelog.html): Chronological log of rating updates.",
         f"- [Public JSON Summary]({base}/api/v1/summary.json): Machine-readable summary of all {stats['chain_count']} networks.",
+        f"- [Full Chains JSON]({base}/api/v1/chains.json): Complete dataset with cited facts and primary source URLs.",
+        f"- [News & Reality Checks JSON]({base}/api/v1/news.json): Structured news and myth-check feed.",
         f"- [RSS Feed]({base}/feed.xml): RSS 2.0 feed of rating changes.",
         "",
         "## Tracked Networks",
@@ -1905,12 +2107,14 @@ def main():
     if DIST.exists():
         shutil.rmtree(DIST)
     (DIST / "chains").mkdir(parents=True)
+    (DIST / "badges").mkdir(parents=True)
     (DIST / "api" / "v1").mkdir(parents=True)
 
     (DIST / "styles.css").write_text(CSS.strip() + "\n", encoding="utf-8")
     (DIST / "index.html").write_text(build_index(chains, vol, stats, cfg, preview), encoding="utf-8")
     (DIST / "compare.html").write_text(build_compare(chains, vol, stats, cfg, preview), encoding="utf-8")
     (DIST / "news.html").write_text(build_news(news_items, chains, cfg, preview), encoding="utf-8")
+    (DIST / "developers.html").write_text(build_developers(chains, vol, stats, cfg, preview), encoding="utf-8")
     (DIST / "changelog.html").write_text(build_changelog(chains, cfg, preview), encoding="utf-8")
     (DIST / "sample-report.html").write_text(build_sample_report(chains, vol, stats, cfg, preview), encoding="utf-8")
 
@@ -1920,6 +2124,7 @@ def main():
         (DIST / "chains" / f"{c['id']}.html").write_text(
             build_chain(c, idx + 1, prev_c, next_c, cfg, preview), encoding="utf-8"
         )
+        (DIST / "badges" / f"{c['id']}.svg").write_text(build_badge_svg(c), encoding="utf-8")
 
     for slug, label, desc in PAGES:
         raw = (ROOT / "content" / f"{slug}.html").read_text(encoding="utf-8")
@@ -1935,6 +2140,12 @@ def main():
     (DIST / "api" / "v1" / "summary.json").write_text(
         json.dumps(build_public_json(chains, vol, stats, cfg), indent=2) + "\n", encoding="utf-8"
     )
+    (DIST / "api" / "v1" / "chains.json").write_text(
+        json.dumps(build_full_chains_json(chains, vol, stats, cfg), indent=2) + "\n", encoding="utf-8"
+    )
+    (DIST / "api" / "v1" / "news.json").write_text(
+        json.dumps(build_news_json(news_items, stats, cfg), indent=2) + "\n", encoding="utf-8"
+    )
 
     static = ROOT / "static"
     if static.is_dir():
@@ -1947,7 +2158,7 @@ def main():
     if not preview and base.startswith("https://"):
         robots += f"Sitemap: {base}/sitemap.xml\n"
         urls = (
-            ["index.html", "compare.html", "news.html", "changelog.html", "sample-report.html"]
+            ["index.html", "compare.html", "news.html", "developers.html", "changelog.html", "sample-report.html"]
             + [f"{s}.html" for s, _, _ in PAGES]
             + [f"chains/{c['id']}.html" for c in ordered]
         )

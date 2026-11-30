@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.quantumcryptoready/quantum-crypto-readiness",
+  "title": "Quantum Crypto Readiness",
+  "description": "Read-only primary-sourced post-quantum signature readiness tracker, network comparison, and myth-check feed for the top 30 blockchains.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/QuantumCryptoReady/quantum-crypto-readiness",
+    "source": "github"
+  },
+  "websiteUrl": "https://quantumcryptoready.github.io/quantum-crypto-readiness/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://quantum-readiness-mcp.YOUR-SUBDOMAIN.workers.dev/mcp"
+    }
+  ]
+}

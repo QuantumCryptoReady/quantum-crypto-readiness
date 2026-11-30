@@ -16,6 +16,91 @@
   <li><strong>Address reuse:</strong> Reusing an address after spending from it leaves its public key permanently visible on-chain for any future funds sent to that same address.</li>
 </ul>
 
+<div class="embed-box" aria-label="Interactive address format reference">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+    <strong>Interactive Address-Format Reference (100% offline &middot; no wallet or address needed)</strong>
+    <span class="muted" style="font-size:12px">Pure protocol mechanics</span>
+  </div>
+  <select id="addr-fmt-sel" class="select-input" aria-label="Select blockchain address format">
+    <option value="btc_p2wpkh">Bitcoin SegWit (bc1q...) / Legacy P2PKH (1...)</option>
+    <option value="btc_p2tr">Bitcoin Taproot (bc1p...)</option>
+    <option value="btc_p2pk">Bitcoin Early P2PK (2009–2010 coinbase outputs)</option>
+    <option value="eth_eoa">Ethereum &amp; EVM EOA (0x...)</option>
+    <option value="sol_ed">Solana Standard Account (Ed25519)</option>
+    <option value="near_mldsa">NEAR Opt-In ML-DSA-65 Key</option>
+    <option value="qrl_xmss">QRL Mainnet Address (Q... / XMSS)</option>
+  </select>
+  <div id="addr-fmt-out"></div>
+</div>
+<script>
+(function(){
+  var FMTS = {
+    btc_p2wpkh: {
+      scheme: 'ECDSA (secp256k1)',
+      unused: 'Public key hidden behind hash (short-exposure on spend)',
+      reused: 'Raw public key permanently visible on-chain (long-exposure)',
+      note: 'Unused P2PKH/P2WPKH addresses store only a hash of the public key until the first outgoing spend broadcasts the key. Reusing an address after spending leaves its public key permanently recorded on the ledger.',
+      link: 'chains/bitcoin.html', linkText: 'Bitcoin dossier'
+    },
+    btc_p2tr: {
+      scheme: 'Schnorr (secp256k1, Taproot)',
+      unused: 'Tweaked public key encoded directly in output (long-exposure)',
+      reused: 'Public key visible on-chain regardless of reuse',
+      note: 'Taproot (P2TR) outputs encode a 32-byte tweaked public key directly on-chain rather than a hash. Draft BIP-360 proposes removing Taproot\'s quantum-exposed key-spend path, though it is not activated.',
+      link: 'chains/bitcoin.html', linkText: 'Bitcoin dossier'
+    },
+    btc_p2pk: {
+      scheme: 'ECDSA (secp256k1)',
+      unused: 'Raw public key stored directly in locking script (long-exposure)',
+      reused: 'Raw public key permanently visible on-chain',
+      note: 'Early pay-to-public-key outputs placed the uncompressed public key directly in the blockchain script from creation, without hashing.',
+      link: 'chains/bitcoin.html', linkText: 'Bitcoin dossier'
+    },
+    eth_eoa: {
+      scheme: 'ECDSA (secp256k1)',
+      unused: 'Address is Keccak-256 hash of public key (hidden until first outgoing tx)',
+      reused: 'After the first outgoing transaction, public key is recoverable from the signature',
+      note: 'Ethereum accounts are reused by design. Receiving funds does not reveal the public key, but the first outgoing transaction publishes an ECDSA signature from which the raw public key is mathematically recoverable.',
+      link: 'chains/ethereum.html', linkText: 'Ethereum dossier'
+    },
+    sol_ed: {
+      scheme: 'Ed25519 (standard accounts)',
+      unused: 'Address IS the 32-byte raw Ed25519 public key (long-exposure)',
+      reused: 'Public key visible on-chain from account creation',
+      note: 'On Solana, standard account addresses are directly the Ed25519 public key rather than a hash of it. Solana has also tested an opt-in Winternitz one-time signature vault.',
+      link: 'chains/solana.html', linkText: 'Solana dossier'
+    },
+    near_mldsa: {
+      scheme: 'ML-DSA-65 (NIST FIPS 204, lattice-based)',
+      unused: 'Post-quantum signature scheme (designed to resist Shor\'s algorithm)',
+      reused: 'Stateless post-quantum scheme (safe to sign multiple transactions)',
+      note: 'NEAR activated opt-in ML-DSA-65 user access keys on mainnet in July 2026 (nearcore 2.13.0). Accounts must opt in by adding a new ML-DSA-65 key; validator keys still use classical signatures.',
+      link: 'chains/near.html', linkText: 'NEAR Protocol dossier'
+    },
+    qrl_xmss: {
+      scheme: 'XMSS (hash-based, RFC 8391)',
+      unused: 'Post-quantum by default on mainnet since June 2018',
+      reused: 'Stateful hash-based tree (wallet tracks one-time key index)',
+      note: 'QRL uses hash-based XMSS signatures for all ordinary mainnet transactions by default and has a roadmap (Project Zond / QRL 2.0) to add stateless SLH-DSA (SPHINCS+).',
+      link: 'chains/qrl.html', linkText: 'QRL dossier'
+    }
+  };
+  var sel = document.getElementById('addr-fmt-sel');
+  var out = document.getElementById('addr-fmt-out');
+  function render(){
+    var f = FMTS[sel.value] || FMTS.btc_p2wpkh;
+    out.innerHTML =
+      '<div class="fmt-grid">' +
+        '<div class="fmt-kv"><div class="k">Signature Scheme</div><div class="v">' + f.scheme + '</div></div>' +
+        '<div class="fmt-kv"><div class="k">Before First Spend</div><div class="v">' + f.unused + '</div></div>' +
+        '<div class="fmt-kv"><div class="k">After Spend / Reuse</div><div class="v">' + f.reused + '</div></div>' +
+      '</div>' +
+      '<p class="muted" style="margin:8px 0 0;font-size:13.5px">' + f.note + ' <a href="' + f.link + '">' + f.linkText + ' &rarr;</a></p>';
+  }
+  if(sel && out){ sel.addEventListener('change', render); render(); }
+})();
+</script>
+
 <h2>2. Signatures vs. hashing (Shor vs. Grover)</h2>
 <p>Quantum algorithms affect different cryptographic primitives differently:</p>
 <div class="table-scroll">
