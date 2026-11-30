@@ -8,7 +8,7 @@
   "governing_law_state": "Wisconsin",
   "effective_date": "November 30, 2026",
   "holdings_disclosure": "The operators of this site hold no positions in any asset listed on this site.",
-  "analytics_snippet": "",
+  "analytics_snippet": "<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"1d98c8aa86654749888a1c0addef48a8\"}'></script><!-- End Cloudflare Web Analytics -->",
   "newsletter_url": "",
   "alerts_form_action": "",
   "alerts_email_field": "email",
