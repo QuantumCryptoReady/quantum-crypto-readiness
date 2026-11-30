@@ -32,7 +32,7 @@ STATUS_ORDER = {s: i for i, s in enumerate(STATUSES)}
 
 PAGES = [
     ("guide", "Exposure Guide", "Plain-English guide to how quantum computers threaten blockchain signatures, address reuse, and post-quantum schemes."),
-    ("newsletter", "Newsletter", "Free monthly quantum-crypto technical briefing plus $5/mo reader-supported edition with quantum research reality checks and downloadable CSV/PDF archive."),
+    ("newsletter", "Newsletter", "Free monthly quantum-crypto technical briefing covering post-quantum signature proposals, testnets, and primary-source updates across 30 blockchains."),
     ("sponsor", "Sponsor", "Non-conflicting sponsorship options with a strict editorial firewall."),
     ("methodology", "How we rate", "Rating criteria, primary-source evidence rules, and our editorial independence policy."),
     ("disclaimer", "Disclaimer", "Educational technical information only. Not financial, investment, legal, or security advice."),
@@ -688,22 +688,22 @@ def alerts_widget(cfg, depth=0, context="All 30 tracked networks"):
             f'<form class="alerts-form" action="{e(action)}" method="post" target="_blank">'
             f'<input type="email" name="{e(email_field)}" placeholder="you@example.com" aria-label="Email address" required>'
             f'<button class="btn" type="submit">Subscribe Free</button>'
-            f'<div class="alerts-meta">Free monthly technical briefing &middot; optional {e(cfg.get("newsletter_monthly_price", "$5/mo"))} supporter edition &middot; '
+            f'<div class="alerts-meta">100% free monthly technical briefing &middot; unsubscribe anytime &middot; '
             f'<a href="{up}feed.xml">RSS feed</a></div></form>'
         )
     elif nl_url.startswith("https://"):
         form_html = (
             f'<div class="btn-row" style="margin-top:0">'
             f'<a class="btn" href="{e(nl_url)}" target="_blank" rel="noopener">Subscribe Free</a>'
-            f'<a class="btn btn-secondary" href="{up}newsletter.html">Supporter Edition ({e(cfg.get("newsletter_monthly_price", "$5/mo"))})</a></div>'
-            f'<div class="alerts-meta">Monthly briefing free &middot; unsubscribe anytime &middot; <a href="{up}feed.xml">RSS feed</a></div>'
+            f'<a class="btn btn-secondary" href="{up}newsletter.html">About the Briefing</a></div>'
+            f'<div class="alerts-meta">100% free monthly digest &middot; unsubscribe anytime &middot; <a href="{up}feed.xml">RSS feed</a></div>'
         )
     else:
         form_html = (
             f'<form class="alerts-form" data-mailto-fallback="{e(cfg["contact_email"])}" data-mailto-context="{e(context)}">'
             f'<input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>'
             f'<button class="btn" type="submit">Join Free List</button>'
-            f'<div class="alerts-meta">Free monthly technical briefing &middot; optional {e(cfg.get("newsletter_monthly_price", "$5/mo"))} supporter edition &middot; '
+            f'<div class="alerts-meta">100% free monthly technical briefing &middot; unsubscribe anytime &middot; '
             f'<a href="{up}feed.xml">RSS feed</a></div></form>'
         )
     return (
@@ -987,15 +987,15 @@ def build_index(chains, vol, stats, cfg, preview):
 
 {alerts_widget(cfg, depth=0)}
 
-<section class="pro-banner" aria-label="Monthly newsletter and downloadable archive">
+<section class="pro-banner" aria-label="Compare networks and free monthly briefing">
   <div>
-    <span class="pro-kicker">Reader-Supported Technical Briefing &middot; Free or {e(m_price)}</span>
-    <h2>Want monthly quantum research reality checks &amp; the compiled CSV/PDF archive?</h2>
-    <p>Subscribe to our general-circulation Quantum Crypto Briefing. Monthly status roundups are free; {e(m_price)} supporter subscribers get plain-English breakdowns of major quantum computing papers and the monthly downloadable PDF &amp; CSV/JSON archive.</p>
+    <span class="pro-kicker">Free Tools &amp; Monthly Briefing</span>
+    <h2>Compare blockchains side by side or read the free monthly briefing</h2>
+    <p>Put up to 4 networks head-to-head on signature schemes and primary sources, or subscribe free for monthly status roundups and plain-English explanations when major quantum papers hit the news.</p>
   </div>
   <div class="btn-row" style="margin-top:0">
-    <a class="btn" href="newsletter.html">Explore Newsletter ({e(m_price)})</a>
-    <a class="btn btn-secondary" href="compare.html">Compare Networks</a>
+    <a class="btn" href="compare.html">Compare Networks</a>
+    <a class="btn btn-secondary" href="newsletter.html">Free Monthly Briefing</a>
   </div>
 </section>"""
 
@@ -1168,26 +1168,26 @@ def build_sample_report(chains, vol, stats, cfg, preview):
 
     m_price = cfg.get("newsletter_monthly_price", "$5/mo")
     body = f"""<div class="wrap-narrow">
-<p><a href="newsletter.html">&larr; Back to Newsletter &amp; Alerts</a></p>
-<div class="eyebrow"><span class="dot"></span>Free Sample Excerpt &middot; 3 of {stats['chain_count']} Networks &middot; As of {e(stats['last_updated'])}</div>
-<h1>Monthly Briefing Sample Preview</h1>
-<p class="lead">This excerpt shows 3 of the {stats['chain_count']} network dossiers included in the downloadable monthly Briefing PDF and CSV/JSON archive for {e(m_price)} newsletter supporters.</p>
+<p><a href="newsletter.html">&larr; Back to Newsletter</a></p>
+<div class="eyebrow"><span class="dot"></span>Briefing Excerpt &middot; 3 of {stats['chain_count']} Networks &middot; As of {e(stats['last_updated'])}</div>
+<h1>Monthly Briefing Sample Excerpt</h1>
+<p class="lead">This excerpt shows 3 of the {stats['chain_count']} network dossiers compiled directly from our primary-source dataset ({stats['source_count']} cited sources across all {stats['chain_count']} networks).</p>
 
 <div class="kpi-grid">
-  <div class="kpi"><div class="num">{stats['chain_count']}</div><div class="lbl">Networks in full archive</div></div>
+  <div class="kpi"><div class="num">{stats['chain_count']}</div><div class="lbl">Networks tracked</div></div>
   <div class="kpi"><div class="num">{stats['source_count']}</div><div class="lbl">Verified source URLs</div></div>
   <div class="kpi"><div class="num">{stats['primary_source_count']}</div><div class="lbl">Primary docs / BIPs / code</div></div>
-  <div class="kpi"><div class="num">CSV + JSON</div><div class="lbl">Spreadsheet &amp; data exports</div></div>
+  <div class="kpi"><div class="num">Free</div><div class="lbl">Public tracker &amp; JSON</div></div>
 </div>
 
 <h2>Sample Network Dossiers (3 of {stats['chain_count']})</h2>
 {''.join(cards)}
 
 <div class="card card-accent">
-  <h2 style="margin-top:0">Get the full {stats['chain_count']}-network briefing archive</h2>
-  <p>Included every month for {e(m_price)} supporter subscribers—alongside plain-English quantum research reality checks and milestone summaries.</p>
+  <h2 style="margin-top:0">Follow all {stats['chain_count']} networks for free</h2>
+  <p>Subscribe to our free monthly Quantum Crypto Briefing for status roundups and plain-English quantum research summaries, or follow directly via RSS.</p>
   <div class="btn-row">
-    <a class="btn" href="newsletter.html">Explore Newsletter ({e(m_price)})</a>
+    <a class="btn" href="newsletter.html">Subscribe Free</a>
     <a class="btn btn-secondary" href="api/v1/summary.json">Inspect Public JSON Summary</a>
   </div>
 </div>

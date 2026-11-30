@@ -1,63 +1,39 @@
-<div class="eyebrow"><span class="dot"></span>General-Circulation Technical Publication &middot; {{chain_count}} Networks Tracked</div>
+<div class="eyebrow"><span class="dot"></span>100% Free &middot; General-Circulation Technical Publication &middot; {{chain_count}} Networks</div>
 <h1>Quantum Crypto Briefing</h1>
-<p class="lead">The live tracker is free forever. Subscribe to our regularly scheduled, primary-source newsletter for monthly summaries across all {{chain_count}} networks and plain-English explanations when major quantum computing papers hit the news.</p>
+<p class="lead">A free, concise monthly briefing tracking post-quantum transaction signature updates across the top {{chain_count}} blockchains—plus plain-English reality checks whenever major quantum computing research hits the news.</p>
 
 <div class="kpi-grid">
+  <div class="kpi"><div class="num">$0</div><div class="lbl">100% free to read</div></div>
   <div class="kpi"><div class="num">{{chain_count}}</div><div class="lbl">Networks covered</div></div>
   <div class="kpi"><div class="num">{{source_count}}</div><div class="lbl">Verified source URLs</div></div>
-  <div class="kpi"><div class="num">0</div><div class="lbl">Paid ratings or coin hype</div></div>
-  <div class="kpi"><div class="num">Monthly</div><div class="lbl">Regular technical schedule</div></div>
+  <div class="kpi"><div class="num">Monthly</div><div class="lbl">Signal only, no spam</div></div>
 </div>
 
-<div class="card" style="font-size:14px;color:var(--text-2)">
-  <strong>General, impersonal educational publication only.</strong> Every subscriber receives the exact same cited technical information about blockchain transaction signatures and public post-quantum cryptography standards. Nothing in any issue is financial, investment, trading, legal, or security advice. See our <a href="disclaimer.html">Disclaimer</a>.
-</div>
-
-<h2>Choose your tier</h2>
-<div class="pricing-grid">
-  <div class="price-card">
-    <div>
-      <span class="pro-kicker">Always Free</span>
-      <h3 style="margin:4px 0 0;font-size:22px">Free Monthly Briefing</h3>
-      <div class="price-amount">$0 <span class="price-term">forever</span></div>
-      <p class="muted" style="font-size:14px">A concise, plain-English monthly roundup of public signature-readiness updates across the top {{chain_count}} blockchains.</p>
-      <ul class="check-list">
-        <li>Monthly summary of status &amp; protocol changes across all {{chain_count}} networks</li>
-        <li>Links to newly cited BIPs, EIPs, release notes, and testnets</li>
-        <li>Strict factual rules—zero price talk or coin recommendations</li>
-        <li>One-click unsubscribe anytime</li>
-      </ul>
-    </div>
-    <a class="btn btn-secondary" href="{{newsletter_free_href}}">Subscribe Free</a>
-  </div>
-
-  <div class="price-card featured">
-    <div>
-      <span class="pro-kicker">Reader-Supported Edition</span>
-      <h3 style="margin:4px 0 0;font-size:22px">Supporter Briefing &amp; Archive</h3>
-      <div class="price-amount">{{newsletter_monthly_price}} <span class="price-term">or {{newsletter_annual_price}} &middot; cancel anytime</span></div>
-      <p class="muted" style="font-size:14px">For readers who want deeper monthly quantum-research reality checks and the compiled offline PDF/CSV archive while keeping the tracker independent and ad-free.</p>
-      <ul class="check-list">
-        <li>Everything in the Free Monthly Briefing</li>
-        <li>Plain-English reality checks on major quantum computing papers &amp; NIST PQC updates</li>
-        <li>Periodic summaries of notable protocol milestones between monthly issues</li>
-        <li>Monthly downloadable Briefing PDF + complete CSV &amp; JSON dataset ({{source_count}} cited sources)</li>
-        <li>Directly funds independent, zero-paid-ratings maintenance</li>
-      </ul>
-    </div>
-    <a class="btn" href="{{newsletter_paid_href}}">Support &amp; Subscribe ({{newsletter_monthly_price}})</a>
+<div class="card card-accent">
+  <span class="pro-kicker">Free Monthly Technical Digest</span>
+  <h2 style="margin-top:4px">What every issue includes</h2>
+  <ul class="check-list">
+    <li>Monthly summary of rating, proposal (BIP/EIP), and testnet changes across all {{chain_count}} tracked networks</li>
+    <li>Plain-English explanations of major quantum computing papers and NIST post-quantum standards (separating real milestones from clickbait)</li>
+    <li>Direct links to every cited primary document, repository, and release note</li>
+    <li>Strict editorial rules—zero paid ratings, zero coin recommendations, zero affiliate links</li>
+  </ul>
+  <p class="muted" style="font-size:13.5px;margin-bottom:14px"><strong>General, impersonal educational publication only.</strong> Every subscriber receives the exact same cited technical information. Not financial, investment, trading, legal, or security advice. See our <a href="disclaimer.html">Disclaimer</a>.</p>
+  <div class="btn-row">
+    <a class="btn" href="{{newsletter_free_href}}">Subscribe Free</a>
+    <a class="btn btn-secondary" href="feed.xml">Follow via RSS</a>
   </div>
 </div>
 
 <div class="card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px">
   <div>
-    <strong>Want to preview the downloadable archive first?</strong>
-    <p class="muted" style="margin:4px 0 0">Inspect our free 3-network briefing excerpt (Bitcoin, QRL, Algorand) or follow updates via RSS.</p>
+    <strong>Explore the data directly</strong>
+    <p class="muted" style="margin:4px 0 0">Preview a 3-network formatted briefing excerpt (Bitcoin, QRL, Algorand) or fetch the public JSON summary.</p>
   </div>
   <div class="btn-row" style="margin-top:0">
-    <a class="btn btn-secondary" href="sample-report.html">View Free Sample</a>
-    <a class="btn btn-secondary" href="feed.xml">RSS Feed</a>
+    <a class="btn btn-secondary" href="sample-report.html">View Briefing Excerpt</a>
     <a class="btn btn-secondary" href="api/v1/summary.json">Public JSON</a>
+    <a class="btn btn-secondary" href="compare.html">Compare Networks</a>
   </div>
 </div>
 
@@ -66,9 +42,9 @@
   <h3 style="margin-top:0">Is this investment, trading, or security advice?</h3>
   <p class="muted">No. Every reader receives the exact same general, impersonal technical summary based on cited public sources. We never recommend buying, selling, or holding any asset, and we hold no positions in any listed network.</p>
 
-  <h3>How do payments and cancellations work?</h3>
-  <p class="muted">Paid subscriptions are handled automatically through our newsletter platform and Stripe. You can cancel anytime in two clicks from your subscriber account.</p>
+  <h3>How often will you email me?</h3>
+  <p class="muted">Once a month for the regular roundup, plus occasional standalone summaries only when a major protocol milestone or quantum cryptography paper warrants one. Unsubscribe in one click anytime.</p>
 
-  <h3>Why support if the tracker website is free?</h3>
-  <p class="muted" style="margin-bottom:0">The tracker will always stay free and public. Paid readers get the monthly quantum-news reality checks and ready-to-use compiled CSV/PDF archive—and help keep the site independent of blockchain sponsorships.</p>
+  <h3>Do you sell subscriber emails or run ads?</h3>
+  <p class="muted" style="margin-bottom:0">Never. No tracking cookies, no third-party ad networks, and no paid ratings from listed blockchains.</p>
 </div>
