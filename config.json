@@ -1,0 +1,12 @@
+{
+  "site_name": "Quantum Crypto Readiness",
+  "tagline": "A quantum readiness tracker for blockchains: which networks' signatures are post-quantum, in testing, or only planned. Facts, sources, and plain English.",
+  "site_url": "https://quantumcryptoreadiness.github.io/quantum-crypto-readiness",
+  "operator_name": "[OPERATOR OR COMPANY NAME]",
+  "contact_email": "[CONTACT EMAIL]",
+  "corrections_url": "https://github.com/QuantumCryptoReadiness/quantum-crypto-readiness/issues/new?template=correction.yml",
+  "governing_law_state": "[STATE]",
+  "effective_date": "[EFFECTIVE DATE]",
+  "holdings_disclosure": "[REQUIRED: state honestly whether the operators hold any of the assets listed, e.g. 'The operators hold no positions in any asset listed on this site.' or list them]",
+  "analytics_snippet": ""
+}

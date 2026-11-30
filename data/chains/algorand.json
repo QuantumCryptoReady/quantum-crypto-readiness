@@ -1,0 +1,36 @@
+{
+  "id": "algorand",
+  "name": "Algorand",
+  "symbol": "ALGO",
+  "status": "live_optin",
+  "status_summary": "Native post-quantum (Falcon) accounts are reported live on mainnet since August 2026 as an option. Standard Ed25519 accounts are still in use.",
+  "signature_schemes": [
+    { "name": "Ed25519, standard accounts and consensus", "quantum_vulnerable": true, "sources": ["s4"] },
+    { "name": "Falcon-1024, opt-in accounts and state proofs", "quantum_vulnerable": false, "sources": ["s1"] }
+  ],
+  "facts": [
+    {
+      "text": "According to Algorand, Falcon signatures have secured its state proofs since 2022.",
+      "sources": ["s1", "s2"]
+    },
+    {
+      "text": "According to Algorand, native Falcon-1024 accounts went live on mainnet in August 2026 after the v5.0.0 upgrade, with support in SDKs, AlgoKit and Pera Wallet.",
+      "sources": ["s1", "s3"]
+    },
+    {
+      "text": "Algorand's roadmap targets post-quantum cryptography across accounts, wallets, custody systems and consensus by the end of 2027. During a transition period, both Ed25519 and Falcon signatures are expected to be used.",
+      "sources": ["s4", "s5"]
+    }
+  ],
+  "sources": [
+    { "id": "s1", "title": "Leading on post-quantum technology", "url": "https://algorand.co/technology/post-quantum", "publisher": "Algorand", "type": "primary", "accessed": "2026-11-30" },
+    { "id": "s2", "title": "Algorand post-quantum ledger", "url": "https://algorand.co/blog/algorand-post-quantum-ledger", "publisher": "Algorand", "type": "primary", "accessed": "2026-11-30" },
+    { "id": "s3", "title": "Algorand v5.0.0 is here. Here's what it means for you", "url": "https://algorand.co/blog/algorand-v5.0.0-is-here.-heres-what-it-means-for-you", "publisher": "Algorand", "type": "primary", "accessed": "2026-11-30" },
+    { "id": "s4", "title": "Algorand post-quantum cryptography roadmap", "url": "https://algorand.co/blog/algorand-post-quantum-cryptography-roadmap", "publisher": "Algorand", "type": "primary", "accessed": "2026-11-30" },
+    { "id": "s5", "title": "Algorand plans to be ready for quantum computing threat by end of 2027", "url": "https://decrypt.co/371581/algorand-plans-ready-quantum-computing-threat-end-2027", "publisher": "Decrypt", "type": "secondary", "accessed": "2026-11-30" }
+  ],
+  "last_checked": "2026-11-30",
+  "changelog": [
+    { "date": "2026-11-30", "change": "Initial rating: Live (opt-in)." }
+  ]
+}

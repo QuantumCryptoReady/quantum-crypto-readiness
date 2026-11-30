@@ -1,0 +1,35 @@
+name: Report a correction
+description: Tell us about something wrong or out of date on the tracker.
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: input
+    id: network
+    attributes:
+      label: Network
+      description: Which network's page is this about?
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong?
+      description: Quote or describe the statement or rating you believe is incorrect.
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What is correct?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Public source
+      description: Link to official documentation, code, or a formal proposal that supports the correction.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "Please don't include personal information. We never accept payment or tokens in exchange for changing a rating."

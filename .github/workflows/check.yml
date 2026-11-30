@@ -1,0 +1,96 @@
+# Runs on every pull request.
+# - Always: checks the data against the rules and test-builds the site.
+# - Research-agent pull requests (branch name starting with "agent/", from this repository) that pass
+#   every check, touch only data/chains/, and change NO ratings are merged automatically.
+# - Anything that changes a rating, or touches any other file, is labeled "needs-approval"
+#   and waits for a person to press Merge.
+# - While REVIEW_ALL_WORDING is "true", new or edited facts and summaries also wait for approval,
+#   so only date and link refreshes publish on their own. Recommended for the first few months.
+#   Change it to "false" once you trust the agent's accuracy.
+name: Check
+
+on:
+  pull_request:
+    branches: [main]
+
+env:
+  REVIEW_ALL_WORDING: "true"
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Get the published version of the data for comparison
+        run: |
+          git fetch origin "${{ github.base_ref }}"
+          mkdir -p _base
+          git archive "origin/${{ github.base_ref }}" data/chains | tar -x -C _base
+
+      - name: Check data against the rules
+        run: python scripts/validate.py --compare _base/data/chains --report report.json
+
+      - name: Test-build the site
+        run: python scripts/build.py
+
+      - name: Decide whether this can publish without a person
+        id: decide
+        run: |
+          CHANGED=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
+          echo "Files changed:"; echo "$CHANGED"
+          OTHER=$(echo "$CHANGED" | grep -v '^data/chains/' || true)
+          NEEDS=$(python -c "import json,os;r=json.load(open('report.json'));print(str(r['needs_approval'] or (os.environ['REVIEW_ALL_WORDING']=='true' and bool(r['text_changes']))).lower())")
+          IS_AGENT=false
+          case "${{ github.head_ref }}" in agent/*) IS_AGENT=true;; esac
+          if [ "${{ github.event.pull_request.head.repo.full_name }}" != "${{ github.repository }}" ]; then IS_AGENT=false; fi
+          if [ "$IS_AGENT" = "true" ] && [ "$NEEDS" = "false" ] && [ -z "$OTHER" ]; then
+            echo "auto=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "auto=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Auto-merge routine update (no rating changes)
+        if: steps.decide.outputs.auto == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr merge "${{ github.event.pull_request.number }}" --squash --delete-branch
+
+      - name: Ask for approval
+        if: steps.decide.outputs.auto != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create needs-approval --color D93F0B --description "Rating change or non-data change: a person must approve" 2>/dev/null || true
+          gh pr edit "${{ github.event.pull_request.number }}" --add-label needs-approval
+          python - <<'EOF' > comment.md
+          import json
+          r = json.load(open("report.json"))
+          lines = ["**This update needs your approval before it publishes.**", ""]
+          if r["rating_changes"]:
+              lines.append("Rating changes:")
+              for c in r["rating_changes"]:
+                  lines.append(f"- **{c['chain']}**: {c['from']} -> {c['to']} ({c['kind']})")
+          else:
+              lines.append("No rating changes.")
+          if r.get("text_changes"):
+              lines.append("")
+              lines.append("Wording changes (facts, summaries or signature schemes):")
+              for t in r["text_changes"]:
+                  lines.append(f"- **{t['chain']}**: {t['field']}")
+          lines += ["", "(Approval is also required for any change outside `data/chains/` or not opened by the research agent.)"]
+          lines += ["", "Review the sources in the changed files. Press **Merge** to publish, or close the pull request to reject."]
+          print("\n".join(lines))
+          EOF
+          gh pr comment "${{ github.event.pull_request.number }}" --body-file comment.md

@@ -1,0 +1,39 @@
+{
+  "id": "ethereum",
+  "name": "Ethereum",
+  "symbol": "ETH",
+  "status": "planned",
+  "status_summary": "An official post-quantum roadmap exists, targeting core infrastructure around 2029. No post-quantum signatures are live on mainnet.",
+  "signature_schemes": [
+    { "name": "ECDSA (secp256k1), user accounts", "quantum_vulnerable": true, "sources": ["s1"] }
+  ],
+  "facts": [
+    {
+      "text": "The Ethereum Foundation formed a dedicated Post-Quantum Security team in January 2026.",
+      "sources": ["s2", "s3"]
+    },
+    {
+      "text": "According to ethereum.org, the Ethereum Foundation has outlined fork milestones targeting completion of core post-quantum infrastructure by approximately 2029. ethereum.org describes these as provisional planning targets, not firm commitments.",
+      "sources": ["s1"]
+    },
+    {
+      "text": "The team's public hub describes a sequence of post-quantum signature precompiles, then post-quantum transactions, then post-quantum signature aggregation, with gradual, opt-in migration paths.",
+      "sources": ["s4"]
+    },
+    {
+      "text": "Project Eleven's 2026 report, as reported by BeInCrypto, estimates that about 65% of Ether sits in quantum-vulnerable addresses.",
+      "sources": ["s5"]
+    }
+  ],
+  "sources": [
+    { "id": "s1", "title": "Future-proofing Ethereum", "url": "https://ethereum.org/en/roadmap/future-proofing/", "publisher": "ethereum.org", "type": "primary", "accessed": "2026-11-30" },
+    { "id": "s2", "title": "Ethereum Foundation forms post-quantum security team, adds $1 million research prize", "url": "https://www.theblock.co/news/ecosystems/2026-01-24-ethereum-foundation-forms-post-quantum-security-team-adds-1-million-research-prize-386938", "publisher": "The Block", "type": "secondary", "accessed": "2026-11-30" },
+    { "id": "s3", "title": "Ethereum Foundation post-quantum security team", "url": "https://cointelegraph.com/news/ethereum-foundation-post-quantum-security-team", "publisher": "Cointelegraph", "type": "secondary", "accessed": "2026-11-30" },
+    { "id": "s4", "title": "Post-quantum Ethereum", "url": "https://pq.ethereum.org/", "publisher": "Ethereum Foundation", "type": "primary", "accessed": "2026-11-30" },
+    { "id": "s5", "title": "How exposed are Ethereum and Solana to a potential quantum threat?", "url": "https://beincrypto.com/ethereum-solana-quantum-threat/", "publisher": "BeInCrypto", "type": "secondary", "accessed": "2026-11-30" }
+  ],
+  "last_checked": "2026-11-30",
+  "changelog": [
+    { "date": "2026-11-30", "change": "Initial rating: Planned." }
+  ]
+}

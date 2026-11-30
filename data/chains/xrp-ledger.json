@@ -1,0 +1,33 @@
+{
+  "id": "xrp-ledger",
+  "name": "XRP Ledger",
+  "symbol": "XRP",
+  "status": "testing",
+  "status_summary": "Ripple published a four-phase roadmap targeting a full post-quantum mainnet upgrade in 2028. Testing is under way; nothing is live on mainnet.",
+  "signature_schemes": [
+    { "name": "Elliptic-curve signatures", "quantum_vulnerable": true, "sources": ["s1", "s3"] }
+  ],
+  "facts": [
+    {
+      "text": "Ripple published a post-quantum readiness roadmap for the XRP Ledger on April 20, 2026, targeting a full mainnet transition in 2028.",
+      "sources": ["s1", "s2"]
+    },
+    {
+      "text": "According to coverage of the roadmap, the plan runs in four phases: emergency preparedness, risk assessment and testing of NIST-recommended algorithms (first half of 2026), parallel integration on Devnet (second half of 2026), and a mainnet amendment that validators must approve (targeted 2028).",
+      "sources": ["s2", "s3"]
+    },
+    {
+      "text": "Ripple says it is working with Project Eleven on a hybrid post-quantum signing proof of concept, with post-quantum signatures running alongside existing elliptic-curve signatures.",
+      "sources": ["s1", "s3"]
+    }
+  ],
+  "sources": [
+    { "id": "s1", "title": "Post-Quantum Readiness on the XRP Ledger", "url": "https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/", "publisher": "Ripple", "type": "primary", "accessed": "2026-11-30" },
+    { "id": "s2", "title": "Ripple wants the XRP Ledger to be quantum-proof by 2028. Here is its plan", "url": "https://www.coindesk.com/markets/2026/04/21/ripple-wants-the-xrp-ledger-to-be-quantum-proof-by-2028-here-is-its-plan", "publisher": "CoinDesk", "type": "secondary", "accessed": "2026-11-30" },
+    { "id": "s3", "title": "Ripple unveils four-phase roadmap to make the XRP Ledger quantum resistant by 2028", "url": "https://unchainedcrypto.com/ripple-unveils-four-phase-roadmap-to-make-the-xrp-ledger-quantum-resistant-by-2028/", "publisher": "Unchained", "type": "secondary", "accessed": "2026-11-30" }
+  ],
+  "last_checked": "2026-11-30",
+  "changelog": [
+    { "date": "2026-11-30", "change": "Initial rating: Testing." }
+  ]
+}

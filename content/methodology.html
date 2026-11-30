@@ -1,0 +1,33 @@
+<h1>How we rate</h1>
+<p>This tracker answers one narrow, technical question: <strong>can a blockchain's transaction signatures resist a future quantum computer, and if not, how far along is the plan to fix that?</strong> It does not judge whether any asset is a good investment, a safe investment, or legitimate. It says nothing about price, value, team quality, or any other risk.</p>
+
+<h2>Why signatures matter</h2>
+<p>Most blockchains prove ownership with elliptic-curve signatures (such as ECDSA, Schnorr, or Ed25519). Researchers expect that a large enough quantum computer running Shor's algorithm could derive private keys from public keys for these schemes. Post-quantum signature schemes, such as hash-based schemes (XMSS, SLH-DSA/SPHINCS+) and lattice-based schemes (ML-DSA, Falcon), are designed to resist that attack. Nobody knows exactly when such a quantum computer will exist; published estimates vary widely.</p>
+
+<h2>The statuses</h2>
+<table class="rules">
+<tr><th>Status</th><th>What it means</th><th>Evidence required</th></tr>
+<tr><td><span class="pill live_default">Live by default</span></td><td>Post-quantum signatures protect ordinary accounts on the main network by default.</td><td>At least 2 sources, at least 1 primary (official documentation, code, or release notes).</td></tr>
+<tr><td><span class="pill live_optin">Live, opt-in</span></td><td>A post-quantum signature option is available on the main network, but ordinary accounts still use quantum-vulnerable signatures unless users switch.</td><td>At least 2 sources, at least 1 primary.</td></tr>
+<tr><td><span class="pill testing">Testing</span></td><td>Post-quantum signatures are being built or tested on a test network, or an official multi-phase plan is under way with testing started.</td><td>At least 2 sources, at least 1 primary or 2 independent secondary sources.</td></tr>
+<tr><td><span class="pill planned">Planned</span></td><td>An official roadmap or formal upgrade proposal exists, but no post-quantum signatures are running on any test network.</td><td>At least 1 source, preferably primary.</td></tr>
+<tr><td><span class="pill none">No public plan found</span></td><td>We found no official roadmap, proposal, or test for post-quantum signatures as of the date checked.</td><td>At least 1 source documenting the current signature scheme, plus the date checked.</td></tr>
+<tr><td><span class="pill unverified">Not yet checked</span></td><td>We have not completed research on this chain, or the evidence was unclear.</td><td>None. Shown instead of guessing.</td></tr>
+</table>
+
+<h2>Our rules</h2>
+<ol>
+<li><strong>No source, no claim.</strong> Every fact on a chain's page links to the public document it came from. If we can't cite it, we don't publish it.</li>
+<li><strong>Primary sources first.</strong> Official documentation, code repositories, and formal upgrade proposals outrank news articles. News outranks marketing.</li>
+<li><strong>Claims are attributed.</strong> When a fact comes from the project itself, we say so ("According to Ripple, ...").</li>
+<li><strong>When evidence is unclear, we say "Not yet checked"</strong> rather than guess.</li>
+<li><strong>Facts, not judgments.</strong> We describe what a network uses and what it has announced. We never label any project, token, or team as safe, unsafe, a scam, or a good or bad investment.</li>
+<li><strong>Every page shows when it was last checked,</strong> and a change log records every rating change and why.</li>
+<li><strong>Corrections are welcome</strong> from anyone, including project teams. See <a href="corrections.html">Corrections</a>.</li>
+</ol>
+
+<h2>How the tracker is maintained</h2>
+<p>An AI research assistant reviews public sources for each network on a regular schedule and proposes updates. Updates that change only dates, links, or wording are checked automatically against the rules above before publishing. <strong>Any change to a rating is reviewed and approved by a person before it is published.</strong> AI-assisted research can contain errors; please <a href="corrections.html">report</a> anything that looks wrong.</p>
+
+<h2>Independence</h2>
+<p>No project pays to be listed, rated, or ranked. We do not accept payment, tokens, or other benefits from projects in exchange for coverage. We do not use referral or affiliate links. See the <a href="disclaimer.html">Disclaimer</a> for our holdings disclosure.</p>

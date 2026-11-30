@@ -1,0 +1,43 @@
+{
+  "id": "bitcoin",
+  "name": "Bitcoin",
+  "symbol": "BTC",
+  "status": "planned",
+  "status_summary": "A formal upgrade proposal (BIP-360) exists as a draft. Nothing is activated on the network.",
+  "signature_schemes": [
+    { "name": "ECDSA (secp256k1)", "quantum_vulnerable": true, "sources": ["s1"] },
+    { "name": "Schnorr (secp256k1, Taproot)", "quantum_vulnerable": true, "sources": ["s1"] }
+  ],
+  "facts": [
+    {
+      "text": "Bitcoin transactions are signed with ECDSA and Schnorr signatures on the secp256k1 elliptic curve. A large enough quantum computer running Shor's algorithm could break this type of signature.",
+      "sources": ["s1"]
+    },
+    {
+      "text": "BIP-360, a draft proposal that removes Taproot's quantum-exposed key-spend path, was reported as merged into the Bitcoin BIPs repository in February 2026. It remains in Draft status and is not activated.",
+      "sources": ["s1", "s2"]
+    },
+    {
+      "text": "Coverage of BIP-360 notes that it does not by itself replace ECDSA or Schnorr with post-quantum signature schemes.",
+      "sources": ["s1"]
+    },
+    {
+      "text": "In April 2026, a companion proposal (BIP-361, 'Post Quantum Migration and Legacy Signature Sunset') was published. It depends on BIP-360.",
+      "sources": ["s3"]
+    },
+    {
+      "text": "Project Eleven's Bitcoin Risq List estimates that about 6.9 million BTC sits in quantum-vulnerable addresses.",
+      "sources": ["s4"]
+    }
+  ],
+  "sources": [
+    { "id": "s1", "title": "Bitcoin's quantum upgrade path: what BIP-360 changes and what it does not", "url": "https://cointelegraph.com/news/bitcoin-s-quantum-upgrade-path-what-bip-360-changes-and-what-it-does-not", "publisher": "Cointelegraph", "type": "secondary", "accessed": "2026-11-30" },
+    { "id": "s2", "title": "Changes to BIP-360 - Pay to Quantum Resistant Hash (P2QRH)", "url": "https://groups.google.com/g/bitcoindev/c/nSAd0UmDSvc", "publisher": "bitcoindev mailing list", "type": "primary", "accessed": "2026-11-30" },
+    { "id": "s3", "title": "Bitcoin researchers propose phased sunset of legacy signatures to address quantum risks", "url": "https://www.theblock.co/amp/post/397556/bitcoin-researchers-propose-phased-sunset-of-legacy-signatures-to-address-quantum-risks", "publisher": "The Block", "type": "secondary", "accessed": "2026-11-30" },
+    { "id": "s4", "title": "How exposed are Ethereum and Solana to a potential quantum threat?", "url": "https://beincrypto.com/ethereum-solana-quantum-threat/", "publisher": "BeInCrypto", "type": "secondary", "accessed": "2026-11-30" }
+  ],
+  "last_checked": "2026-11-30",
+  "changelog": [
+    { "date": "2026-11-30", "change": "Initial rating: Planned." }
+  ]
+}
