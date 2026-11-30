@@ -58,21 +58,23 @@ BRAND_SVG = (
 
 CSS = """
 :root{
-  --bg:#0b0e14;--bg-subtle:#0f131c;--surface:#121722;--surface-2:#181f2e;--surface-hover:#1d2638;
-  --text:#f1f5f9;--text-2:#cbd5e1;--muted:#94a3b8;--line:#232b3b;--line-strong:#334155;
-  --accent:#818cf8;--accent-solid:#6366f1;--accent-hover:#4f46e5;--accent-soft:rgba(99,102,241,.14);
+  --bg:#090c12;--bg-subtle:#0e131d;--surface:#121824;--surface-2:#182030;--surface-hover:#1e283b;
+  --text:#f8fafc;--text-2:#d5dfec;--muted:#9eb0c8;--line:#222c3e;--line-strong:#34435c;
+  --accent:#818cf8;--accent-solid:#6366f1;--accent-hover:#4f46e5;--accent-soft:rgba(99,102,241,.15);
   --warn-bg:#332609;--warn-text:#fde68a;--warn-border:#6b4f12;
-  --s-live_default:#34d399;--s-live_default-bg:rgba(52,211,153,.11);
-  --s-live_optin:#2dd4bf;--s-live_optin-bg:rgba(45,212,191,.11);
-  --s-testing:#60a5fa;--s-testing-bg:rgba(96,165,250,.11);
-  --s-planned:#fbbf24;--s-planned-bg:rgba(251,191,36,.11);
-  --s-none:#f87171;--s-none-bg:rgba(248,113,113,.11);
+  --s-live_default:#34d399;--s-live_default-bg:rgba(52,211,153,.12);
+  --s-live_optin:#2dd4bf;--s-live_optin-bg:rgba(45,212,191,.12);
+  --s-testing:#60a5fa;--s-testing-bg:rgba(96,165,250,.12);
+  --s-planned:#fbbf24;--s-planned-bg:rgba(251,191,36,.12);
+  --s-none:#f87171;--s-none-bg:rgba(248,113,113,.12);
   --s-unverified:#94a3b8;--s-unverified-bg:rgba(148,163,184,.12);
-  --shadow:0 12px 32px rgba(0,0,0,.32);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --shadow:0 14px 36px rgba(0,0,0,.35);
+  --grid-dot:rgba(148,163,184,.11);
 }
 :root[data-theme="light"]{
-  --bg:#f8fafc;--bg-subtle:#f1f5f9;--surface:#ffffff;--surface-2:#f8fafc;--surface-hover:#f1f5f9;
-  --text:#0f172a;--text-2:#334155;--muted:#64748b;--line:#e2e8f0;--line-strong:#cbd5e1;
+  --bg:#f8fafc;--bg-subtle:#f1f5f9;--surface:#ffffff;--surface-2:#f1f5f9;--surface-hover:#eef2f7;
+  --text:#0f172a;--text-2:#334155;--muted:#526177;--line:#e2e8f0;--line-strong:#cbd5e1;
   --accent:#4f46e5;--accent-solid:#4f46e5;--accent-hover:#4338ca;--accent-soft:rgba(79,70,229,.09);
   --warn-bg:#fef3c7;--warn-text:#78350f;--warn-border:#f59e0b;
   --s-live_default:#059669;--s-live_default-bg:rgba(5,150,105,.1);
@@ -81,18 +83,26 @@ CSS = """
   --s-planned:#b45309;--s-planned-bg:rgba(180,83,9,.1);
   --s-none:#dc2626;--s-none-bg:rgba(220,38,38,.09);
   --s-unverified:#64748b;--s-unverified-bg:rgba(100,116,139,.1);
-  --shadow:0 8px 24px rgba(15,23,42,.06);
+  --shadow:0 10px 26px rgba(15,23,42,.06);
+  --grid-dot:rgba(15,23,42,.07);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;background:var(--bg);color:var(--text);
-  font:15.5px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;
+  margin:0;color:var(--text);
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 420px at 50% -110px,rgba(99,102,241,.16),transparent 70%),
+    radial-gradient(ellipse 45% 280px at 85% 0,rgba(52,211,153,.09),transparent 65%),
+    radial-gradient(var(--grid-dot) 1px,transparent 1px);
+  background-size:100% 100%,100% 100%,24px 24px;
+  background-repeat:no-repeat,no-repeat,repeat;
+  font:15.5px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;
   -webkit-font-smoothing:antialiased;
 }
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--text)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
 .wrap-narrow{max-width:860px}
 header.site{
   position:sticky;top:0;z-index:40;
@@ -101,67 +111,82 @@ header.site{
   backdrop-filter:blur(12px);
 }
 header.site .wrap{
-  display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;
-  padding-top:12px;padding-bottom:12px;
+  display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;
+  padding-top:11px;padding-bottom:11px;
 }
 .brand{
   display:inline-flex;align-items:center;gap:10px;
-  font-weight:700;font-size:16px;letter-spacing:-.01em;text-decoration:none;color:var(--text);
+  font-weight:700;font-size:15.5px;letter-spacing:-.015em;text-decoration:none;color:var(--text);
 }
 .brand:hover{color:var(--text)}
 .brand-mark{flex-shrink:0}
-nav.main-nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+nav.main-nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
 nav.main-nav a{
   font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;
-  padding:5px 8px;border-radius:8px;transition:color .15s,background .15s;
+  padding:5px 9px;border-radius:8px;transition:color .15s,background .15s;white-space:nowrap;
 }
 nav.main-nav a:hover,nav.main-nav a[aria-current="page"]{color:var(--text);background:var(--surface-2)}
 nav.main-nav a.nav-pro{
-  color:var(--accent);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);
+  color:var(--accent);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);
   font-weight:600;padding:5px 11px;
 }
 nav.main-nav a.nav-pro:hover{background:var(--accent-solid);color:#fff;border-color:var(--accent-solid)}
 .theme-btn{
-  background:var(--surface-2);color:var(--muted);border:1px solid var(--line);
-  border-radius:8px;padding:5px 9px;font-size:13.5px;cursor:pointer;line-height:1.2;
+  background:var(--surface-2);color:var(--text-2);border:1px solid var(--line);
+  border-radius:8px;padding:5px 10px;font-size:13px;font-weight:500;cursor:pointer;line-height:1.2;
   transition:border-color .15s,color .15s;
 }
 .theme-btn:hover{border-color:var(--line-strong);color:var(--text)}
 
-main{padding:32px 0 56px}
-h1{font-size:clamp(28px,4.5vw,42px);line-height:1.12;letter-spacing:-.025em;margin:0 0 12px}
-h2{font-size:clamp(20px,2.5vw,25px);letter-spacing:-.015em;margin:34px 0 12px;line-height:1.25}
+main{padding:24px 0 56px}
+h1{font-size:clamp(24px,3.4vw,36px);line-height:1.15;letter-spacing:-.025em;margin:0 0 10px}
+h2{font-size:clamp(20px,2.4vw,24px);letter-spacing:-.015em;margin:32px 0 12px;line-height:1.25}
 h3{font-size:17px;margin:20px 0 8px;line-height:1.35}
 p{margin:0 0 14px}
-.lead{color:var(--muted);font-size:17.5px;line-height:1.58;margin:0 0 22px;max-width:54em}
+.lead{color:var(--muted);font-size:16.5px;line-height:1.55;margin:0 0 16px;max-width:56em}
 .eyebrow{
-  display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;
-  font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--muted);
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--text-2);
   background:var(--surface);border:1px solid var(--line);border-radius:99px;
-  padding:5px 13px;margin-bottom:16px;
+  padding:4px 12px;margin-bottom:12px;max-width:100%;
 }
-.eyebrow .dot{width:7px;height:7px;border-radius:99px;background:var(--s-live_default);display:inline-block}
-.hero-links{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:14px;margin-bottom:24px;color:var(--muted)}
-.hero-links a{text-decoration:none;font-weight:500}
-.hero-links a:hover{text-decoration:underline}
+.eyebrow .dot{width:7px;height:7px;border-radius:99px;background:var(--s-live_default);flex-shrink:0}
+.eyebrow .eyebrow-txt{line-height:1.35}
+
+.hero-grid{
+  display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.85fr);gap:16px 26px;
+  align-items:center;margin-bottom:18px;
+}
+.hero-grid h1{font-size:clamp(24px,3vw,33px);margin-bottom:8px}
+.hero-grid .lead{font-size:15.5px;margin-bottom:0}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hstat{
+  background:color-mix(in srgb,var(--surface) 92%,transparent);border:1px solid var(--line);
+  border-radius:11px;padding:10px 13px;
+}
+.hstat .num{
+  font:800 22px/1.1 var(--mono);letter-spacing:-.02em;color:var(--text);
+}
+.hstat .num.em{color:var(--s-live_default)}
+.hstat .lbl{font-size:12px;color:var(--muted);margin-top:3px;font-weight:500}
 
 .notice{
   background:var(--warn-bg);color:var(--warn-text);border:1px solid var(--warn-border);
-  border-radius:12px;padding:12px 16px;font-size:14.5px;margin:0 0 22px;
+  border-radius:12px;padding:12px 16px;font-size:14.5px;margin:0 0 18px;
 }
 
-.snapshot{
+.deck,.snapshot{
   background:var(--surface);border:1px solid var(--line);border-radius:14px;
-  padding:18px 20px;margin:0 0 18px;box-shadow:var(--shadow);
+  padding:15px 17px;margin:0 0 14px;box-shadow:var(--shadow);
 }
 .snapshot-head{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
-  margin-bottom:12px;font-size:13.5px;color:var(--muted);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;
+  margin-bottom:10px;font-size:13px;color:var(--muted);
 }
-.snapshot-head strong{color:var(--text);font-size:14px}
+.snapshot-head strong{color:var(--text);font-size:13.5px}
 .bar-track{
-  display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--surface-2);
-  gap:2px;margin-bottom:16px;
+  display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--surface-2);
+  gap:2px;margin-bottom:12px;
 }
 .bar-seg{height:100%;min-width:6px;transition:opacity .15s}
 .bar-seg.live_default{background:var(--s-live_default)}
@@ -171,46 +196,48 @@ p{margin:0 0 14px}
 .bar-seg.none{background:var(--s-none)}
 .bar-seg.unverified{background:var(--s-unverified)}
 
-.filter-pills{display:flex;flex-wrap:wrap;gap:8px}
+.filter-pills{display:flex;flex-wrap:wrap;gap:6px}
 .filter-pill{
-  display:inline-flex;align-items:center;gap:7px;
-  font:600 13px/1.2 inherit;padding:6px 12px;border-radius:99px;
+  display:inline-flex;align-items:center;gap:6px;
+  font:600 12.5px/1.2 inherit;padding:5px 11px;border-radius:99px;
   background:var(--surface-2);color:var(--text-2);border:1px solid var(--line);
   cursor:pointer;transition:all .15s;
 }
 .filter-pill:hover{border-color:var(--line-strong);background:var(--surface-hover)}
-.filter-pill .swatch{width:8px;height:8px;border-radius:99px;display:inline-block}
-.filter-pill .cnt{color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.filter-pill .swatch{width:7px;height:7px;border-radius:99px;display:inline-block;flex-shrink:0}
+.filter-pill .cnt{color:var(--muted);font:700 12px/1 var(--mono)}
 .filter-pill.active{
   border-color:var(--accent-solid);background:var(--accent-soft);color:var(--text);
 }
 .filter-pill.active .cnt{color:var(--accent)}
 
+.deck-divider{border:0;border-top:1px solid var(--line);margin:12px 0}
 .controls{
-  display:grid;grid-template-columns:minmax(220px,1fr) auto auto auto;gap:10px;
-  align-items:center;margin:0 0 12px;
+  display:grid;grid-template-columns:minmax(220px,1fr) auto auto;gap:8px;
+  align-items:center;
 }
 .search-wrap{position:relative}
 .search-input,.select-input{
-  width:100%;background:var(--surface);color:var(--text);border:1px solid var(--line);
-  border-radius:10px;padding:9px 13px;font:14.5px/1.3 inherit;
-  transition:border-color .15s;
+  width:100%;background:var(--bg-subtle);color:var(--text);border:1px solid var(--line-strong);
+  border-radius:9px;padding:8px 12px;font:14px/1.3 inherit;
+  transition:border-color .15s,background .15s;
 }
-.search-input{padding-right:34px}
-.search-input:focus,.select-input:focus{outline:none;border-color:var(--accent-solid)}
+.search-input::placeholder{color:var(--muted);opacity:.85}
+.search-input{padding-right:32px}
+.search-input:focus,.select-input:focus{outline:none;border-color:var(--accent-solid);background:var(--bg)}
 .search-clear{
-  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  position:absolute;right:7px;top:50%;transform:translateY(-50%);
   background:transparent;border:0;color:var(--muted);font-size:18px;cursor:pointer;
   padding:2px 6px;display:none;
 }
 .search-clear.show{display:block}
 .results-meta{
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
-  font-size:13.5px;color:var(--muted);margin:0 0 10px;
+  font-size:13px;color:var(--muted);margin-top:10px;
 }
 .reset-btn{
-  background:transparent;border:1px solid var(--line);color:var(--text-2);
-  border-radius:8px;padding:4px 10px;font:600 12.5px/1.2 inherit;cursor:pointer;display:none;
+  background:transparent;border:1px solid var(--line-strong);color:var(--text-2);
+  border-radius:7px;padding:3px 9px;font:600 12px/1.2 inherit;cursor:pointer;display:none;
 }
 .reset-btn.show{display:inline-block}
 .reset-btn:hover{border-color:var(--accent);color:var(--accent)}
@@ -220,33 +247,37 @@ p{margin:0 0 14px}
   background:var(--surface);box-shadow:var(--shadow);
 }
 table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14.5px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
 th{
-  font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+  font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
   color:var(--muted);background:var(--bg-subtle);white-space:nowrap;
 }
 th.sortable{cursor:pointer;user-select:none}
 th.sortable:hover{color:var(--text)}
-th.sortable::after{content:" ↕";opacity:.35;font-size:11px}
+th.sortable::after{content:" ↕";opacity:.4;font-size:11px}
 th.sortable[data-dir="asc"]::after{content:" ↑";opacity:1;color:var(--accent)}
 th.sortable[data-dir="desc"]::after{content:" ↓";opacity:1;color:var(--accent)}
 tbody tr{transition:background .12s}
+tbody tr[data-href]{cursor:pointer}
 tbody tr:hover{background:var(--surface-hover)}
 tr:last-child td{border-bottom:0}
-.col-rank{width:46px;color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px}
-.col-net{min-width:150px}
-.col-net a{font-weight:700;text-decoration:none;color:var(--text)}
-.col-net a:hover{color:var(--accent);text-decoration:underline}
-.ticker{display:inline-block;font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
+.col-rank{width:54px;color:var(--muted);font:600 12.5px/1.4 var(--mono)}
+.col-net{min-width:155px}
+.col-net a{font-weight:700;text-decoration:none;color:var(--text);display:inline-flex;align-items:center;gap:5px}
+.col-net a .arrow{opacity:0;color:var(--accent);font-size:13px;transition:opacity .15s,transform .15s}
+tbody tr:hover .col-net a{color:var(--accent)}
+tbody tr:hover .col-net a .arrow{opacity:1;transform:translateX(2px)}
+.ticker{display:inline-block;font:600 11.5px/1.2 var(--mono);color:var(--muted);margin-top:3px;letter-spacing:.03em}
+.rank-inline{display:none;font:600 11px/1 var(--mono);color:var(--muted);margin-left:6px}
 .col-status{white-space:nowrap}
 .col-schemes{min-width:165px}
-.col-summary{min-width:260px;color:var(--text-2)}
-.col-checked{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13.5px}
-.src-mini{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.col-summary{min-width:250px;color:var(--text-2);line-height:1.5}
+.col-checked{white-space:nowrap;font:500 12.5px/1.4 var(--mono);color:var(--text-2)}
+.src-mini{display:block;font:500 11.5px/1.3 system-ui,sans-serif;color:var(--muted);margin-top:3px}
 
 .pill{
   display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
-  font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;
+  font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;
   border:1px solid currentColor;
 }
 .pill.live_default{color:var(--s-live_default);background:var(--s-live_default-bg)}
@@ -258,13 +289,13 @@ tr:last-child td{border-bottom:0}
 
 .scheme-list{display:flex;flex-wrap:wrap;gap:5px}
 .scheme-tag{
-  display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;
-  padding:2px 8px;border-radius:6px;background:var(--surface-2);
-  border:1px solid var(--line);color:var(--text-2);white-space:nowrap;
+  display:inline-flex;align-items:center;gap:4px;font:500 11.5px/1.25 var(--mono);
+  padding:3px 7px;border-radius:6px;background:var(--surface-2);
+  border:1px solid var(--line-strong);color:var(--text-2);white-space:nowrap;
 }
 .scheme-tag.pq{
   color:var(--s-live_default);background:var(--s-live_default-bg);
-  border-color:color-mix(in srgb,var(--s-live_default) 40%,transparent);font-weight:600;
+  border-color:color-mix(in srgb,var(--s-live_default) 45%,transparent);font-weight:700;
 }
 .vuln-yes{color:var(--s-none);font-weight:600}
 .vuln-no{color:var(--s-live_default);font-weight:600}
@@ -297,7 +328,7 @@ tr:last-child td{border-bottom:0}
 .alerts-box{
   display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:center;
   background:var(--surface);border:1px solid var(--line);border-radius:14px;
-  padding:22px 24px;margin:26px 0;
+  padding:22px 24px;margin:24px 0;
 }
 .alerts-box h2{margin:0 0 6px;font-size:19px}
 .alerts-box p{margin:0;color:var(--muted);font-size:14.5px}
@@ -311,12 +342,12 @@ tr:last-child td{border-bottom:0}
 
 .pro-banner{
   display:grid;grid-template-columns:1.35fr auto;gap:18px 24px;align-items:center;
-  border-radius:14px;padding:24px;margin:24px 0;
+  border-radius:14px;padding:22px 24px;margin:22px 0;
   border:1px solid color-mix(in srgb,var(--accent-solid) 45%,var(--line));
   background:linear-gradient(135deg,color-mix(in srgb,var(--accent-soft) 90%,var(--surface)),var(--surface));
 }
-.pro-banner h2{margin:0 0 8px;font-size:21px}
-.pro-banner p{margin:0;color:var(--text-2);font-size:14.5px;max-width:56ch}
+.pro-banner h2{margin:0 0 8px;font-size:20px}
+.pro-banner p{margin:0;color:var(--text-2);font-size:14.5px;max-width:58ch}
 .pro-kicker{
   display:inline-block;font-size:11.5px;font-weight:700;text-transform:uppercase;
   letter-spacing:.08em;color:var(--accent);margin-bottom:6px;
@@ -344,11 +375,11 @@ tr:last-child td{border-bottom:0}
 }
 .chain-meta-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .rank-badge{
-  font-size:12.5px;font-weight:600;color:var(--muted);background:var(--surface);
+  font:600 12px/1.2 var(--mono);color:var(--text-2);background:var(--surface);
   border:1px solid var(--line);padding:4px 10px;border-radius:99px;
 }
 .copy-btn{
-  background:var(--surface);border:1px solid var(--line);color:var(--text-2);
+  background:var(--surface);border:1px solid var(--line-strong);color:var(--text-2);
   border-radius:8px;padding:5px 10px;font:600 12.5px/1.2 inherit;cursor:pointer;
 }
 .copy-btn:hover{border-color:var(--accent);color:var(--accent)}
@@ -369,7 +400,7 @@ sup a{text-decoration:none;font-weight:600;padding:0 1px}
 .sources li:last-child{border-bottom:0}
 .sources li:target{background:var(--accent-soft)}
 .src-badge{
-  display:inline-block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+  display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
   padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:middle;
 }
 .src-badge.primary{color:var(--s-testing);background:var(--s-testing-bg)}
@@ -382,10 +413,10 @@ sup a{text-decoration:none;font-weight:600;padding:0 1px}
 .pager a{text-decoration:none;font-weight:600}
 .pager a:hover{text-decoration:underline}
 
-.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:20px 0}
-.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
-.kpi .num{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.kpi .lbl{font-size:13px;color:var(--muted);margin-top:4px}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px}
+.kpi .num{font:800 26px/1.1 var(--mono);letter-spacing:-.02em}
+.kpi .lbl{font-size:12.5px;color:var(--muted);margin-top:4px}
 
 .firewall-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}
 .firewall-yes{border-top:3px solid var(--s-live_default)}
@@ -394,7 +425,7 @@ sup a{text-decoration:none;font-weight:600;padding:0 1px}
 .empty-row td{text-align:center;padding:34px 16px;color:var(--muted)}
 table.rules td:first-child{white-space:nowrap}
 code{
-  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13.5px;
+  font-family:var(--mono);font-size:13px;
   background:var(--surface-2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;
 }
 pre{
@@ -411,15 +442,50 @@ footer p{margin:7px 0}
 footer a{color:var(--text-2);text-decoration:none}
 footer a:hover{color:var(--accent);text-decoration:underline}
 
-@media (max-width:860px){
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:14px}
+  .hero-stats{grid-template-columns:repeat(4,1fr)}
   .controls{grid-template-columns:1fr 1fr}
   .search-wrap{grid-column:1 / -1}
   .alerts-box,.pro-banner{grid-template-columns:1fr}
 }
-@media (max-width:600px){
+@media (max-width:760px){
+  .wrap{padding:0 14px}
+  header.site{position:static}
+  header.site .wrap{padding-top:10px;padding-bottom:10px;gap:8px 12px}
+  nav.main-nav{gap:4px}
+  nav.main-nav a{font-size:13px;padding:4px 7px}
+  main{padding:16px 0 44px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .hstat{padding:8px 11px}
+  .hstat .num{font-size:19px}
+  .deck{padding:13px 14px}
   .controls{grid-template-columns:1fr}
-  .col-rank,.th-rank{display:none}
-  th,td{padding:10px 10px;font-size:13.5px}
+
+  /* Responsive Card View for Tracker Table: zero horizontal scroll, zero clipped chips */
+  .tracker-wrap{border:0;background:transparent;box-shadow:none;overflow:visible}
+  #tracker-table,#tracker-table tbody{display:block;width:100%}
+  #tracker-table thead{display:none}
+  #tracker-table tbody tr[data-id]{
+    display:grid;grid-template-columns:1fr auto;gap:8px 12px;
+    background:var(--surface);border:1px solid var(--line);border-radius:13px;
+    padding:14px;margin-bottom:10px;box-shadow:0 4px 16px rgba(0,0,0,.18);
+  }
+  #tracker-table tbody tr[data-id]:hover{border-color:var(--line-strong);background:var(--surface-hover)}
+  #tracker-table tbody tr[data-id] td{border:0;padding:0;min-width:0}
+  #tracker-table tbody tr[data-id] .col-rank{display:none}
+  #tracker-table tbody tr[data-id] .col-net{grid-column:1;grid-row:1}
+  #tracker-table tbody tr[data-id] .rank-inline{display:inline}
+  #tracker-table tbody tr[data-id] .col-status{grid-column:2;grid-row:1;align-self:start}
+  #tracker-table tbody tr[data-id] .col-schemes{grid-column:1 / -1;grid-row:2}
+  #tracker-table tbody tr[data-id] .col-summary{grid-column:1 / -1;grid-row:3;font-size:13.5px}
+  #tracker-table tbody tr[data-id] .col-checked{
+    grid-column:1 / -1;grid-row:4;display:flex;justify-content:space-between;align-items:center;
+    padding-top:8px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);
+  }
+  #tracker-table tbody tr[data-id] .src-mini{display:inline;margin-top:0}
+  #tracker-table tbody tr#tracker-empty{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+  #tracker-table tbody tr#tracker-empty td{display:block;border:0}
 }
 """
 
@@ -593,6 +659,15 @@ SITE_JS = """
   if(resetEl) resetEl.addEventListener('click', resetAll);
   var emptyReset = document.getElementById('empty-reset');
   if(emptyReset) emptyReset.addEventListener('click', resetAll);
+
+  rows.forEach(function(r){
+    var href = r.getAttribute('data-href');
+    if(!href) return;
+    r.addEventListener('click', function(ev){
+      if(ev.target.closest('a,button,input,select')) return;
+      window.location.href = href;
+    });
+  });
 
   apply();
 })();
@@ -778,7 +853,7 @@ def layout(title, body, cfg, depth=0, preview=False, description=None, rel_url="
     nav = "".join([
         nav_link("index.html", "Tracker", "index"),
         nav_link("compare.html", "Compare", "compare"),
-        nav_link("guide.html", "Exposure Guide", "guide"),
+        nav_link("guide.html", "Guide", "guide"),
         nav_link("methodology.html", "How we rate", "methodology"),
         nav_link("changelog.html", "Changes", "changelog"),
         nav_link("newsletter.html", "Newsletter", "newsletter", "nav-pro"),
@@ -886,21 +961,23 @@ def build_index(chains, vol, stats, cfg, preview):
             c["status_summary"], " ".join(s["name"] for s in schemes),
         ]).lower()
         rows.append(
-            f'<tr data-id="{e(c["id"])}" data-rank="{idx}" data-name="{e(c["name"].lower())}" '
+            f'<tr data-id="{e(c["id"])}" data-href="chains/{e(c["id"])}.html" data-rank="{idx}" data-name="{e(c["name"].lower())}" '
             f'data-status="{e(c["status"])}" data-status-order="{STATUS_ORDER[c["status"]]}" '
             f'data-has-pq="{1 if has_pq else 0}" data-sources="{src_count}" '
             f'data-checked="{e(c["last_checked"] or "")}" data-search="{e(search_blob)}">'
-            f'<td class="col-rank">{idx}</td>'
-            f'<td class="col-net"><a href="chains/{e(c["id"])}.html">{e(c["name"])}</a><br><span class="ticker">{e(c["symbol"])}</span></td>'
+            f'<td class="col-rank">#{idx}</td>'
+            f'<td class="col-net"><a href="chains/{e(c["id"])}.html">{e(c["name"])}<span class="arrow" aria-hidden="true">&rarr;</span></a>'
+            f'<br><span class="ticker">{e(c["symbol"])}</span><span class="rank-inline">#{idx} vol</span></td>'
             f'<td class="col-status">{pill(c["status"])}</td>'
             f'<td class="col-schemes">{schemes_cell}</td>'
             f'<td class="col-summary">{e(c["status_summary"])}</td>'
-            f'<td class="col-checked">{e(c["last_checked"] or "-")}<span class="src-mini">{src_count} {src_word}</span></td>'
+            f'<td class="col-checked"><span>{e(c["last_checked"] or "-")}</span><span class="src-mini">{src_count} {src_word}</span></td>'
             f'</tr>'
         )
 
     counts = stats["counts"]
     total = max(stats["chain_count"], 1)
+    vuln_default = stats["chain_count"] - counts["live_default"]
     bar_segs = "".join(
         f'<div class="bar-seg {s}" style="width:{(counts[s] / total) * 100:.2f}%" '
         f'title="{e(STATUS_LABELS[s])}: {counts[s]} of {stats["chain_count"]} ({round(counts[s] / total * 100)}%)"></div>'
@@ -908,7 +985,7 @@ def build_index(chains, vol, stats, cfg, preview):
     )
     filter_buttons = [
         f'<button type="button" class="filter-pill active" data-status="all" aria-pressed="true">'
-        f'All networks <span class="cnt">{stats["chain_count"]}</span></button>'
+        f'All <span class="cnt">{stats["chain_count"]}</span></button>'
     ]
     for s in STATUSES:
         if counts[s]:
@@ -918,56 +995,57 @@ def build_index(chains, vol, stats, cfg, preview):
                 f'{e(STATUS_LABELS[s])} <span class="cnt">{counts[s]}</span></button>'
             )
 
-    m_price = cfg.get("newsletter_monthly_price", "$5/mo")
-    body = f"""<div class="eyebrow"><span class="dot"></span>{stats['chain_count']} Networks Tracked &middot; {stats['source_count']} Cited Sources ({stats['primary_source_count']} Primary) &middot; Updated {e(stats['last_updated'])}</div>
-<h1>Post-Quantum Readiness Tracker</h1>
-<p class="lead">{e(cfg['tagline'])} Click any status pill or search by network, ticker, or signature scheme.</p>
-<div class="hero-links">
-  <a href="compare.html">Compare networks side by side</a> &middot;
-  <a href="guide.html">How quantum exposure works</a> &middot;
-  <a href="newsletter.html">Newsletter &amp; Alerts</a> &middot;
-  <a href="feed.xml">RSS Feed</a> &middot;
-  <a href="api/v1/summary.json">Public JSON</a>
-</div>
+    body = f"""<section class="hero-grid" aria-label="Overview">
+  <div>
+    <div class="eyebrow"><span class="dot"></span><span class="eyebrow-txt">Updated {e(stats['last_updated'])} &middot; Zero Paid Ratings &middot; Primary-Sourced</span></div>
+    <h1>{vuln_default} of {stats['chain_count']} top blockchains still rely on quantum-vulnerable signatures by default.</h1>
+    <p class="lead">Independent post-quantum transaction signature tracker. Every claim links to public docs, code, or proposals. <a href="methodology.html">How we rate</a>.</p>
+  </div>
+  <div class="hero-stats" aria-label="Key dataset figures">
+    <div class="hstat"><div class="num">{stats['chain_count']}</div><div class="lbl">Networks tracked</div></div>
+    <div class="hstat"><div class="num em">{stats['live_total_count']}</div><div class="lbl">Mainnet PQ ({counts['live_default']} def, {counts['live_optin']} opt-in)</div></div>
+    <div class="hstat"><div class="num">{stats['pq_scheme_chain_count']}</div><div class="lbl">Live or testnet PQ schemes</div></div>
+    <div class="hstat"><div class="num">{stats['source_count']}</div><div class="lbl">Cited sources ({stats['primary_source_count']} primary)</div></div>
+  </div>
+</section>
 
-<section class="snapshot" aria-label="Readiness overview and filters">
+<section class="deck" aria-label="Filter and search controls">
   <div class="snapshot-head">
-    <strong>Readiness breakdown ({stats['live_total_count']} of {stats['chain_count']} live on mainnet &middot; {stats['pq_scheme_chain_count']} with active or testnet PQ schemes)</strong>
-    <span>Click a status to filter</span>
+    <strong>Readiness breakdown</strong>
+    <span>Click a status pill to filter &middot; click any row for full citations</span>
   </div>
   <div class="bar-track" role="img" aria-label="Distribution of readiness statuses across {stats['chain_count']} networks">{bar_segs}</div>
   <div class="filter-pills">{''.join(filter_buttons)}</div>
+  <hr class="deck-divider">
+  <div class="controls" aria-label="Search and sort controls">
+    <div class="search-wrap">
+      <input id="tracker-search" class="search-input" type="search" placeholder="Search network, ticker, or scheme (Bitcoin, XMSS, Falcon, Ed25519)..." aria-label="Search networks">
+      <button id="search-clear" class="search-clear" type="button" aria-label="Clear search">&times;</button>
+    </div>
+    <select id="scheme-filter" class="select-input" aria-label="Filter by signature type">
+      <option value="all">All signature types</option>
+      <option value="pq">Has post-quantum scheme ({stats['pq_scheme_chain_count']})</option>
+      <option value="vuln">Classical signatures only ({stats['chain_count'] - stats['pq_scheme_chain_count']})</option>
+    </select>
+    <select id="tracker-sort" class="select-input" aria-label="Sort networks">
+      <option value="rank">Sort: 30d trading volume</option>
+      <option value="status">Sort: Most ready first</option>
+      <option value="name">Sort: Network name (A–Z)</option>
+      <option value="sources">Sort: Most sources cited</option>
+      <option value="checked">Sort: Last checked</option>
+    </select>
+  </div>
+  <div class="results-meta">
+    <span id="results-count">Showing {stats['chain_count']} of {stats['chain_count']} networks</span>
+    <button id="reset-filters" class="reset-btn" type="button">Reset filters</button>
+  </div>
 </section>
 
-<div class="controls" aria-label="Search and sort controls">
-  <div class="search-wrap">
-    <input id="tracker-search" class="search-input" type="search" placeholder="Search network, ticker, or scheme (e.g. Bitcoin, XMSS, Falcon, Ed25519)..." aria-label="Search networks">
-    <button id="search-clear" class="search-clear" type="button" aria-label="Clear search">&times;</button>
-  </div>
-  <select id="scheme-filter" class="select-input" aria-label="Filter by signature type">
-    <option value="all">All signature types</option>
-    <option value="pq">Has post-quantum scheme ({stats['pq_scheme_chain_count']})</option>
-    <option value="vuln">Classical signatures only ({stats['chain_count'] - stats['pq_scheme_chain_count']})</option>
-  </select>
-  <select id="tracker-sort" class="select-input" aria-label="Sort networks">
-    <option value="rank">Sort: 30d trading volume</option>
-    <option value="status">Sort: Most ready first</option>
-    <option value="name">Sort: Network name (A–Z)</option>
-    <option value="sources">Sort: Most sources cited</option>
-    <option value="checked">Sort: Last checked</option>
-  </select>
-</div>
-
-<div class="results-meta">
-  <span id="results-count">Showing {stats['chain_count']} of {stats['chain_count']} networks</span>
-  <button id="reset-filters" class="reset-btn" type="button">Reset filters</button>
-</div>
-
-<div class="table-scroll">
+<div class="table-scroll tracker-wrap">
   <table id="tracker-table">
     <thead>
       <tr>
-        <th class="sortable th-rank" data-sort="rank">#</th>
+        <th class="sortable th-rank" data-sort="rank" title="Ordered by 30-day average daily trading volume (CoinGecko)">Vol #</th>
         <th class="sortable" data-sort="name">Network</th>
         <th class="sortable" data-sort="status">Status</th>
         <th>Signatures</th>
