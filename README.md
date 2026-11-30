@@ -1,96 +1,68 @@
-# Quantum Readiness Tracker
+# Quantum Crypto Readiness
 
-A website that rates which blockchains can resist future quantum computers, using public, cited sources. It is designed to keep itself up to date, with a person approving only important changes.
+**Independent, primary-source tracker of post-quantum transaction signature readiness across the top 30 blockchains.**
 
-## How it works
+👉 **Live Tracker:** https://quantumcryptoready.github.io/quantum-crypto-readiness/  
+🔀 **Compare Networks Side by Side:** https://quantumcryptoready.github.io/quantum-crypto-readiness/compare.html  
+📘 **Quantum Exposure Guide:** https://quantumcryptoready.github.io/quantum-crypto-readiness/guide.html  
+📡 **RSS Feed:** https://quantumcryptoready.github.io/quantum-crypto-readiness/feed.xml  
+🧾 **Public JSON Summary:** https://quantumcryptoready.github.io/quantum-crypto-readiness/api/v1/summary.json  
 
-```
-Weekly AI research run  ->  opens a pull request with updated data/chains/*.json
-        |
-        v
-Check workflow (automatic)
-  - every claim has a source, evidence meets the rating rules, no banned wording
-  - date/link refreshes only        -> merged and published automatically
-  - rating change or new wording    -> labeled "needs-approval", you get an email, you press Merge
-        |
-        v
-Deploy workflow -> builds the site and publishes it on GitHub Pages
-```
+---
 
-| Path | What it is |
+## Current Snapshot (30 Networks · 80 Cited Sources · 37 Primary)
+
+**29 of the top 30 blockchains by trading volume still rely on quantum-vulnerable elliptic-curve signatures by default.**
+
+| Status | Count | Networks |
+|---|---:|---|
+| **Live by default** | 1 | Quantum Resistant Ledger (QRL — XMSS) |
+| **Live, opt-in** | 3 | NEAR Protocol (ML-DSA-65), Algorand (Falcon-1024), Starknet (Falcon-512) |
+| **Testing** | 6 | Solana, XRP Ledger, Dogecoin, TRON, Bitcoin Cash, Tezos (ML-DSA-44) |
+| **Planned** | 12 | Bitcoin (draft BIP-360/361), Ethereum, Zcash, BNB Chain, Sui, Cardano, Avalanche, Monero, Stellar, Polkadot, Hedera, Aptos |
+| **No public plan found** | 8 | Litecoin, TON, Polygon PoS, Internet Computer, Cosmos Hub, Ethereum Classic, Kaspa, IOTA |
+
+*Educational technical information about transaction signatures only. Not financial, investment, legal, or security advice. No project pays to be listed, rated, or ranked.*
+
+---
+
+## Editorial Rules & Verification
+
+Every network file in [`data/chains/`](data/chains/) is checked automatically by [`scripts/validate.py`](scripts/validate.py) before anything can publish:
+
+- **No source, no claim:** Every technical fact and signature scheme must cite a public HTTPS source.
+- **Primary sources first:** Official documentation, code repositories, BIPs/EIPs, and release notes are required for `Live by default` and `Live, opt-in` ratings.
+- **Facts only, zero hype:** Automated checks block investment advice, price speculation, and subjective labels.
+- **Human-in-the-loop rating changes:** Routine date/link refreshes are validated automatically; any rating change waits for human review and approval via GitHub pull request before deploying.
+
+## Report a Correction or Primary Source
+
+Protocol engineers, researchers, and readers can submit corrections or newly published primary documentation via [GitHub Issues](https://github.com/QuantumCryptoReady/quantum-crypto-readiness/issues/new?template=correction.yml) or by opening a pull request updating `data/chains/<network>.json`.
+
+---
+
+## Repository Structure
+
+| Path | Purpose |
 |---|---|
-| `data/chains/*.json` | One file per network: status, facts, sources, change log |
-| `content/` | Methodology, Disclaimer, Terms, Privacy, Corrections pages |
-| `config.json` | Site name, contact, legal details (fill in the `[PLACEHOLDERS]`) |
-| `scripts/validate.py` | The rule checker |
-| `scripts/build.py` | Builds the website into `dist/` |
-| `AGENT-PROMPT.md` | Instructions for the weekly AI research run |
-| `.github/workflows/` | Automatic checking, approval routing, and publishing |
-| `LEGAL-CHECKLIST.md` | What's covered, and what you still need to do |
+| `data/chains/*.json` | Structured source-of-truth records for all 30 networks |
+| `data/volume.json` | CoinGecko 30-day average daily volume ordering |
+| `content/` | Guide, Newsletter, Methodology, Sponsor, Legal & Corrections pages |
+| `scripts/validate.py` | Automated evidence & factual-language rule checker |
+| `scripts/build.py` | Zero-dependency static site, RSS, JSON, and sitemap generator |
+| `scripts/build_pro_bundle.py` | Compiles offline HTML/PDF briefing, CSV spreadsheet, and full JSON archive |
+| `.github/workflows/` | Automated PR validation (`check.yml`) and GitHub Pages deployment (`deploy.yml`) |
 
-## Costs
-- GitHub repository, Actions and Pages: free for a public repository.
-- Domain name: optional, about $12/year.
-- Weekly AI research run: runs on your Claude plan as a scheduled routine.
+## Running Locally
 
-## Setup (about 30 minutes)
+Requires Python 3.10+ (zero third-party dependencies):
 
-### 1. Fill in `config.json`
-Replace every `[PLACEHOLDER]`. The site **refuses to publish** until you do.
-- `site_name`: check it isn't someone else's trademark at https://tmsearch.uspto.gov
-- `contact_email`: use a dedicated address, not your personal one
-- `holdings_disclosure`: be honest about whether you own any listed coins
-- `corrections_url`: `https://github.com/YOUR-USERNAME/YOUR-REPO/issues/new?template=correction.yml`
-- `site_url`: `https://YOUR-USERNAME.github.io/YOUR-REPO` (or your domain)
-- `governing_law_state`, `effective_date` (today), `operator_name` (your name or your LLC)
-
-### 2. Put it on GitHub
-Create a free account at github.com, then create a new **public** repository (empty, no README). In this folder run:
-
-```powershell
-git init -b main
-```
-```powershell
-git add .
-```
-```powershell
-git commit -m "Initial tracker"
-```
-```powershell
-git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
-```
-```powershell
-git push -u origin main
-```
-
-### 3. Repository settings on GitHub
-- **Settings > Pages**: under Source, choose **GitHub Actions**.
-- **Settings > Actions > General > Workflow permissions**: choose **Read and write permissions** and tick **Allow GitHub Actions to create and approve pull requests**.
-- **Settings > General > Features**: make sure **Issues** is on (used for corrections).
-- Install the **GitHub mobile app** and turn on notifications, so approval requests reach your phone.
-
-### 4. Publish the first time
-**Actions > Deploy > Run workflow.** Your site appears at the `site_url` above within a minute or two.
-
-### 5. Turn on the weekly research run
-Create a weekly scheduled Claude Code routine connected to this repository, using the text in `AGENT-PROMPT.md` as its instructions. Ask Claude to "schedule the weekly research run for my quantum tracker repo", and it can set this up for you once the repository exists.
-
-### 6. Approving changes (about 5 minutes a week)
-When a pull request is labeled **needs-approval**, open it, read the comment that lists what changed, open the changed chain files and click two or three of the new sources, then press **Merge** to publish or **Close** to reject.
-
-While `REVIEW_ALL_WORDING` is `"true"` in `.github/workflows/check.yml`, every new or edited fact waits for you, and only date and link refreshes publish on their own. After a few months of accurate updates, you can set it to `"false"` so that only rating changes need you.
-
-## Working locally
 ```powershell
 python scripts/validate.py
+python scripts/build.py --release
+python -m http.server 8787 --directory dist
 ```
-```powershell
-python scripts/build.py
-```
-```powershell
-python -m http.server 8765 --directory dist
-```
-Then open http://localhost:8765. Use `python scripts/build.py --release` to check the publishing build.
 
-## Adding a network
-Copy `data/chains/cardano.json` to a new file named after the network (lowercase, hyphens), change `id`, `name` and `symbol`, and leave the status `unverified`. The next research run fills it in.
+Then open `http://localhost:8787`.
+
+To add a new network, copy `data/chains/cardano.json` to `data/chains/<network-id>.json`, update `id`, `name`, and `symbol`, and set `status` to `"unverified"` until primary sources are added.
