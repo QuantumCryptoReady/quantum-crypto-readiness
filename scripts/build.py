@@ -72,6 +72,13 @@ def fill(text, cfg):
     return text
 
 
+def verify_tag(cfg):
+    token = (cfg.get("google_site_verification") or "").strip()
+    if not re.fullmatch(r"[A-Za-z0-9_-]{10,100}", token):
+        return ""
+    return f'<meta name="google-site-verification" content="{token}">'
+
+
 def layout(title, body, cfg, depth=0, preview=False):
     up = "../" * depth
     nav = f'<a href="{up}index.html">Tracker</a>' + "".join(
@@ -82,7 +89,7 @@ def layout(title, body, cfg, depth=0, preview=False):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(cfg['tagline'])}">
-<link rel="stylesheet" href="{up}styles.css">{cfg.get('analytics_snippet') or ''}</head>
+<link rel="stylesheet" href="{up}styles.css">{verify_tag(cfg)}{cfg.get('analytics_snippet') or ''}</head>
 <body><header class="site"><div class="wrap"><a class="brand" href="{up}index.html">{e(cfg['site_name'])}</a><nav>{nav}</nav></div></header>
 <main><div class="wrap">{banner}{body}</div></main>
 <footer><div class="wrap">
@@ -177,6 +184,11 @@ def main():
         content = fill((ROOT / "content" / f"{slug}.html").read_text(encoding="utf-8"), cfg)
         (DIST / f"{slug}.html").write_text(layout(f"{label} | {cfg['site_name']}", content, cfg, 0, preview), encoding="utf-8")
     (DIST / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8")
+    static = ROOT / "static"
+    if static.is_dir():
+        for f in static.iterdir():
+            if f.is_file():
+                shutil.copy(f, DIST / f.name)
     if not preview and cfg.get("site_url", "").startswith("https://"):
         base = cfg["site_url"].rstrip("/")
         urls = ["index.html", "changelog.html"] + [f"{s}.html" for s, _ in PAGES] + [f"chains/{c}.html" for c in chains]
