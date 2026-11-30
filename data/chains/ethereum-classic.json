@@ -1,0 +1,12 @@
+{
+  "id": "ethereum-classic",
+  "name": "Ethereum Classic",
+  "symbol": "ETC",
+  "status": "unverified",
+  "status_summary": "Not yet checked. The weekly research run will fill this in.",
+  "signature_schemes": [],
+  "facts": [],
+  "sources": [],
+  "last_checked": null,
+  "changelog": []
+}
