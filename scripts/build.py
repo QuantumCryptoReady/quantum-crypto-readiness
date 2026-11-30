@@ -496,6 +496,15 @@ tbody tr:hover .col-net a .arrow{opacity:1;transform:translateX(2px)}
 }
 .feedback-strip h2{margin:0 0 5px;font-size:17px}
 .feedback-strip p{margin:0;color:var(--muted);font-size:13.5px;max-width:60ch}
+.top-callout{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent-soft) 70%,var(--surface)),var(--surface));
+  border:1px solid color-mix(in srgb,var(--accent-solid) 38%,var(--line));
+  border-radius:10px;padding:12px 16px;margin:14px 0 6px;font-size:13.5px;
+}
+.top-callout strong{color:var(--text)}
+.top-callout .tc-text{color:var(--text-2);max-width:62ch}
+.btn-sm{padding:6px 12px;font-size:13px;border-radius:8px}
 
 .check-list{list-style:none;padding:0;margin:16px 0 20px}
 .check-list li{padding:5px 0 5px 22px;position:relative;color:var(--text-2);font-size:14.5px}
@@ -917,15 +926,30 @@ def load_news():
     return items
 
 
+def top_request_bar(cfg):
+    ask_href = mailto_url(
+        cfg["contact_email"],
+        "Interest: Newsletter or Business / AI Agent Tool — Quantum Crypto Readiness",
+        "Hi,\n\nI'm interested in:\n[ ] A monthly Quantum Crypto Readiness email newsletter\n[ ] A data feed / MCP server / API for my business or AI agent\n[ ] A custom feature or coverage request:\n\nDetails:\n",
+    )
+    return (
+        '<div class="top-callout" role="region" aria-label="Request a newsletter or data tool">'
+        '<div class="tc-text"><strong>Want a newsletter—or a data tool for your business or AI agent?</strong> Let us know what you need and we will build it.</div>'
+        f'<div class="btn-row" style="margin-top:0"><a class="btn btn-sm" href="{e(ask_href)}">Let us know</a>'
+        f'<a class="btn btn-secondary btn-sm" href="api/v1/summary.json">JSON</a>'
+        f'<a class="btn btn-secondary btn-sm" href="llms.txt">llms.txt</a></div></div>'
+    )
+
+
 def feedback_strip(cfg, depth=0):
     up = "../" * depth
     ask_href = mailto_url(
         cfg["contact_email"],
         "Interest: Newsletter or Business / AI Agent Tool — Quantum Crypto Readiness",
-        "Hi,\n\nI'm interested in:\n[ ] A monthly Quantum Crypto Readiness email newsletter\n[ ] A data feed / API / tool for my business or AI agent\n[ ] Other feedback / feature request:\n\nDetails:\n",
+        "Hi,\n\nI'm interested in:\n[ ] A monthly Quantum Crypto Readiness email newsletter\n[ ] A data feed / MCP server / API for my business or AI agent\n[ ] Other feedback / feature request:\n\nDetails:\n",
     )
     return (
-        '<section class="feedback-strip" aria-label="Newsletter and business tool interest">'
+        '<section id="request-tool" class="feedback-strip" aria-label="Newsletter and business tool interest">'
         '<div><h2>Interested in a newsletter—or a tool for your business or AI agent?</h2>'
         '<p>Everything here is free via the web, RSS, and public JSON/llms.txt. If you would like a monthly email briefing or structured monitoring for a business or agent, let us know and we will build it.</p></div>'
         f'<div class="btn-row" style="margin-top:0"><a class="btn" href="{e(ask_href)}">Let us know</a>'
@@ -1173,6 +1197,7 @@ def build_index(chains, vol, stats, cfg, preview):
   </div>
   <div class="hero-actions">
     <a class="btn btn-secondary" href="compare.html">Compare 2 Networks</a>
+    <a class="btn btn-secondary" href="#request-tool">Newsletter / API?</a>
   </div>
 </section>
 
@@ -1535,11 +1560,11 @@ def build_news(news_items, chains, cfg, preview):
   <button type="button" class="filter-pill news-filter" data-cat="standards" aria-pressed="false"><span class="swatch" style="background:var(--s-live_default)"></span>Standards <span class="cnt">{counts['standards']}</span></button>
 </div>
 
+{top_request_bar(cfg)}
+
 <div class="news-list">{''.join(cards)}</div>
 
-{feedback_strip(cfg, depth=0)}
-
-<p class="muted" style="font-size:13.5px">Seen a viral quantum claim or a new official protocol milestone we should check? <a href="{e(cfg['corrections_url'])}">Submit a source</a>. Educational technical information only—not financial, investment, legal, or security advice.</p>
+<p class="muted" style="margin-top:20px;font-size:13.5px">Seen a viral quantum claim or a new official protocol milestone we should check? <a href="{e(cfg['corrections_url'])}">Submit a source</a>. Educational technical information only—not financial, investment, legal, or security advice.</p>
 </div>{news_js}"""
 
     return layout(
