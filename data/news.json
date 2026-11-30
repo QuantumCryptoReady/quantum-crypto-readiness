@@ -1,0 +1,109 @@
+[
+  {
+    "id": "willow-chip-reality-check",
+    "date": "2026-11-30",
+    "category": "reality_check",
+    "title": "Did Google's 105-qubit Willow chip break Bitcoin or crypto wallets?",
+    "claim": "Viral social-media posts claimed Willow's '10 septillion year' benchmark means quantum computers can now crack Bitcoin and drain wallets.",
+    "reality": "Willow is a 105-physical-qubit processor that ran Random Circuit Sampling—a synthetic benchmark for measuring quantum error correction, not Shor's algorithm. Current research estimates breaking 256-bit elliptic-curve signatures (ECDSA) requires roughly 1,200 to 1,450 error-corrected logical qubits, corresponding to hundreds of thousands of tightly coordinated physical qubits.",
+    "takeaway": "No immediate threat to live signatures today. Hardware remains orders of magnitude below cryptographically relevant scale, though steady progress in error correction is why blockchains are starting multi-year migrations now.",
+    "chains": ["bitcoin", "ethereum"],
+    "sources": [
+      { "title": "Meet Willow, our state-of-the-art quantum chip", "url": "https://blog.google/technology/research/google-willow-quantum-chip/", "publisher": "Google", "type": "primary" },
+      { "title": "Google Quantum AI Research", "url": "https://quantumai.google/", "publisher": "Google Quantum AI", "type": "primary" }
+    ]
+  },
+  {
+    "id": "exposed-supply-reality-check",
+    "date": "2026-11-30",
+    "category": "reality_check",
+    "title": "What '6.9M BTC and 65% of ETH are quantum-vulnerable' actually means",
+    "claim": "Fear-driven posts cite exposure estimates as if millions of coins can be stolen right now.",
+    "reality": "An 'exposed' address simply means its raw public key is already visible on the public ledger—for example, older P2PK outputs, Taproot key-spend paths, reused UTXO addresses, or Ethereum accounts that have sent an outgoing transaction. Those keys would only face private-key recovery if and when a large, fault-tolerant quantum computer capable of running Shor's algorithm at 256-bit scale exists.",
+    "takeaway": "On-chain public-key exposure is a long-term protocol migration challenge, not an active exploit happening today.",
+    "chains": ["bitcoin", "ethereum"],
+    "sources": [
+      { "title": "How exposed are Ethereum and Solana to a potential quantum threat?", "url": "https://beincrypto.com/ethereum-solana-quantum-threat/", "publisher": "BeInCrypto", "type": "secondary" },
+      { "title": "Changes to BIP-360 - Pay to Quantum Resistant Hash (P2QRH)", "url": "https://groups.google.com/g/bitcoindev/c/nSAd0UmDSvc", "publisher": "bitcoindev mailing list", "type": "primary" }
+    ]
+  },
+  {
+    "id": "sha256-seed-phrase-reality-check",
+    "date": "2026-11-30",
+    "category": "reality_check",
+    "title": "Do quantum computers break SHA-256 mining or 24-word seed phrases?",
+    "claim": "Social posts often lump encryption, hashing, mining, and seed phrases together—claiming quantum computers break everything equally.",
+    "reality": "Shor's algorithm specifically targets public-key elliptic-curve cryptography (ECDSA, Schnorr, Ed25519) and RSA. It does not break cryptographic hash functions like SHA-256 or Keccak-256. Quantum search (Grover's algorithm) offers at most a quadratic speedup, leaving 256-bit hashes with roughly 128 bits of post-quantum security.",
+    "takeaway": "Transaction signatures—not hash functions or mining hashes—are the primary cryptographic layer blockchains need to upgrade.",
+    "chains": ["bitcoin", "qrl"],
+    "sources": [
+      { "title": "FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)", "url": "https://csrc.nist.gov/pubs/fips/204/final", "publisher": "NIST", "type": "primary" },
+      { "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)", "url": "https://csrc.nist.gov/pubs/fips/205/final", "publisher": "NIST", "type": "primary" }
+    ]
+  },
+  {
+    "id": "algorand-v5-falcon-mainnet",
+    "date": "2026-08-15",
+    "category": "protocol",
+    "title": "Algorand v5.0.0 brings native opt-in Falcon-1024 accounts to mainnet",
+    "reality": "According to Algorand, the v5.0.0 upgrade enabled native Falcon-1024 post-quantum accounts on mainnet alongside SDK, AlgoKit, and Pera Wallet support. Standard Ed25519 accounts remain active during a transition period targeting full post-quantum coverage by the end of 2027.",
+    "takeaway": "Algorand joined the small group of major networks offering opt-in post-quantum transaction signatures on mainnet.",
+    "chains": ["algorand"],
+    "sources": [
+      { "title": "Algorand v5.0.0 is here. Here's what it means for you", "url": "https://algorand.co/blog/algorand-v5.0.0-is-here.-heres-what-it-means-for-you", "publisher": "Algorand", "type": "primary" },
+      { "title": "Leading on post-quantum technology", "url": "https://algorand.co/technology/post-quantum", "publisher": "Algorand", "type": "primary" }
+    ]
+  },
+  {
+    "id": "near-mldsa-65-mainnet",
+    "date": "2026-07-20",
+    "category": "protocol",
+    "title": "NEAR Protocol activates opt-in ML-DSA-65 (FIPS 204) account keys on mainnet",
+    "reality": "Following NEP-645 and the nearcore 2.13.0 release, NEAR added NIST-standardized ML-DSA-65 as an opt-in transaction signature and access-key scheme alongside Ed25519 and secp256k1. Existing accounts must add a new key to opt in, and validator consensus keys still use classical signatures.",
+    "takeaway": "First top-10 volume network in our tracker to ship NIST FIPS 204 (ML-DSA) account keys on mainnet.",
+    "chains": ["near"],
+    "sources": [
+      { "title": "NEP-645: ML-DSA-65 transaction signatures", "url": "https://github.com/near/neps/pull/645", "publisher": "NEAR Enhancement Proposals (GitHub)", "type": "primary" },
+      { "title": "nearcore 2.13.0 release", "url": "https://newreleases.io/project/github/near/nearcore/release/2.13.0", "publisher": "near/nearcore on GitHub", "type": "primary" }
+    ]
+  },
+  {
+    "id": "bitcoin-bip360-bip361-drafts",
+    "date": "2026-04-15",
+    "category": "protocol",
+    "title": "Bitcoin draft proposals BIP-360 and BIP-361 map out a phased migration",
+    "reality": "Draft BIP-360 (Pay to Quantum Resistant Hash, removing Taproot's quantum-exposed key-spend path) was merged into the Bitcoin BIPs repository in February 2026, followed in April 2026 by companion proposal BIP-361 ('Post Quantum Migration and Legacy Signature Sunset'). Neither proposal is activated on mainnet, and BIP-360 alone does not replace ECDSA or Schnorr signatures.",
+    "takeaway": "Formal technical design work is under way in Bitcoin's BIP process, though consensus activation remains an open multi-year question.",
+    "chains": ["bitcoin"],
+    "sources": [
+      { "title": "Changes to BIP-360 - Pay to Quantum Resistant Hash (P2QRH)", "url": "https://groups.google.com/g/bitcoindev/c/nSAd0UmDSvc", "publisher": "bitcoindev mailing list", "type": "primary" },
+      { "title": "Bitcoin researchers propose phased sunset of legacy signatures to address quantum risks", "url": "https://www.theblock.co/amp/post/397556/bitcoin-researchers-propose-phased-sunset-of-legacy-signatures-to-address-quantum-risks", "publisher": "The Block", "type": "secondary" }
+    ]
+  },
+  {
+    "id": "ethereum-pq-team-roadmap",
+    "date": "2026-01-24",
+    "category": "protocol",
+    "title": "Ethereum Foundation forms dedicated Post-Quantum Security team",
+    "reality": "The Ethereum Foundation established a dedicated Post-Quantum Security team and public hub (pq.ethereum.org), outlining provisional fork milestones—signature precompiles, post-quantum transactions, and signature aggregation—targeting core infrastructure completion around 2029.",
+    "takeaway": "Ethereum has formal institutional focus and a staged opt-in roadmap, with ethereum.org noting timelines are provisional planning targets rather than firm dates.",
+    "chains": ["ethereum"],
+    "sources": [
+      { "title": "Future-proofing Ethereum", "url": "https://ethereum.org/en/roadmap/future-proofing/", "publisher": "ethereum.org", "type": "primary" },
+      { "title": "Post-quantum Ethereum", "url": "https://pq.ethereum.org/", "publisher": "Ethereum Foundation", "type": "primary" }
+    ]
+  },
+  {
+    "id": "nist-pqc-standards-fips",
+    "date": "2024-08-13",
+    "category": "standards",
+    "title": "NIST finalizes FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) signature standards",
+    "reality": "The U.S. National Institute of Standards and Technology finalized its first federal post-quantum digital signature standards: FIPS 204 (ML-DSA, lattice-based) and FIPS 205 (SLH-DSA / SPHINCS+, stateless hash-based), giving blockchain protocol teams vetted cryptographic specifications to implement.",
+    "takeaway": "Standardized NIST algorithms are now directly appearing in live and testnet blockchain upgrades—including ML-DSA-65 on NEAR and ML-DSA-44 testing on Tezos.",
+    "chains": ["near", "tezos", "qrl"],
+    "sources": [
+      { "title": "FIPS 204: Module-Lattice-Based Digital Signature Standard", "url": "https://csrc.nist.gov/pubs/fips/204/final", "publisher": "NIST", "type": "primary" },
+      { "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard", "url": "https://csrc.nist.gov/pubs/fips/205/final", "publisher": "NIST", "type": "primary" }
+    ]
+  }
+]

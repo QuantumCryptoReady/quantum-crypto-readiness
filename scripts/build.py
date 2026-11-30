@@ -32,7 +32,6 @@ STATUS_ORDER = {s: i for i, s in enumerate(STATUSES)}
 
 PAGES = [
     ("guide", "Exposure Guide", "Plain-English guide to how quantum computers threaten blockchain signatures, address reuse, and post-quantum schemes."),
-    ("newsletter", "Newsletter", "Free monthly quantum-crypto technical briefing covering post-quantum signature proposals, testnets, and primary-source updates across 30 blockchains."),
     ("sponsor", "Sponsor", "Non-conflicting sponsorship options with a strict editorial firewall."),
     ("methodology", "How we rate", "Rating criteria, primary-source evidence rules, and our editorial independence policy."),
     ("disclaimer", "Disclaimer", "Educational technical information only. Not financial, investment, legal, or security advice."),
@@ -442,6 +441,62 @@ tbody tr:hover .col-net a .arrow{opacity:1;transform:translateX(2px)}
 .vs-dossier{font-weight:600;text-decoration:none}
 .vs-dossier:hover{text-decoration:underline}
 
+/* News & Reality Checks feed */
+.news-list{display:flex;flex-direction:column;gap:16px;margin-top:16px}
+.news-card{
+  background:var(--surface);border:1px solid var(--line);border-top:2.5px solid var(--line-strong);
+  border-radius:12px;padding:20px 22px;
+}
+.news-card.reality_check{border-top-color:var(--s-planned)}
+.news-card.protocol{border-top-color:var(--s-testing)}
+.news-card.standards{border-top-color:var(--s-live_default)}
+.news-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.news-tag{
+  font:700 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;
+  padding:4px 9px;border-radius:99px;border:1px solid currentColor;
+}
+.news-tag.reality_check{color:var(--s-planned);background:var(--s-planned-bg)}
+.news-tag.protocol{color:var(--s-testing);background:var(--s-testing-bg)}
+.news-tag.standards{color:var(--s-live_default);background:var(--s-live_default-bg)}
+.news-date{font:500 12px/1 var(--mono);color:var(--muted)}
+.news-card h2{margin:0 0 12px;font-size:19px;line-height:1.3}
+.claim-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:12px;margin:0 0 14px}
+.claim-box,.reality-box{
+  background:var(--bg-subtle);border:1px solid var(--line);border-radius:9px;padding:12px 14px;font-size:13.5px;
+}
+.claim-box{border-left:3px solid var(--s-none)}
+.reality-box{border-left:3px solid var(--s-live_default)}
+.box-kicker{
+  font:700 10.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;
+}
+.claim-box .box-kicker{color:var(--s-none)}
+.reality-box .box-kicker{color:var(--s-live_default)}
+.news-takeaway{
+  font-size:14px;color:var(--text);background:var(--surface-2);border-radius:8px;
+  padding:10px 13px;margin:0 0 12px;
+}
+.news-foot{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;
+  padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);
+}
+.news-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.news-chip{
+  font:600 11.5px/1.2 var(--mono);color:var(--text-2);background:var(--bg-subtle);
+  border:1px solid var(--line);border-radius:6px;padding:3px 8px;text-decoration:none;
+}
+.news-chip:hover{border-color:var(--accent);color:var(--accent)}
+.news-srcs{display:flex;flex-wrap:wrap;gap:8px 14px}
+.news-srcs a{color:var(--muted);text-decoration:none}
+.news-srcs a:hover{color:var(--accent);text-decoration:underline}
+
+.feedback-strip{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:20px 22px;margin:26px 0 22px;
+}
+.feedback-strip h2{margin:0 0 5px;font-size:17px}
+.feedback-strip p{margin:0;color:var(--muted);font-size:13.5px;max-width:60ch}
+
 .check-list{list-style:none;padding:0;margin:16px 0 20px}
 .check-list li{padding:5px 0 5px 22px;position:relative;color:var(--text-2);font-size:14.5px}
 .check-list li::before{
@@ -550,6 +605,7 @@ footer{
   .stage-tile{padding:9px 11px}
   .stage-tile .st-num{font-size:19px}
   .controls{grid-template-columns:1fr}
+  .claim-grid{grid-template-columns:1fr}
   .cmp-pickers{grid-template-columns:1fr;gap:8px}
   .swap-btn{width:100%;height:34px}
   .vs-row{grid-template-columns:1fr 1fr}
@@ -851,40 +907,36 @@ def mailto_url(addr, subject, body=""):
     return f"mailto:{addr}?{q}"
 
 
-def alerts_widget(cfg, depth=0, context="All 30 tracked networks"):
+def load_news():
+    p = ROOT / "data" / "news.json"
+    if not p.exists():
+        return []
+    with open(p, encoding="utf-8") as f:
+        items = json.load(f)
+    items.sort(key=lambda x: x.get("date", ""), reverse=True)
+    return items
+
+
+def feedback_strip(cfg, depth=0):
     up = "../" * depth
-    action = (cfg.get("alerts_form_action") or "").strip()
-    nl_url = (cfg.get("newsletter_url") or "").strip()
-    email_field = (cfg.get("alerts_email_field") or "email").strip() or "email"
-    if action.startswith("https://"):
-        form_html = (
-            f'<form class="alerts-form" action="{e(action)}" method="post" target="_blank">'
-            f'<input type="email" name="{e(email_field)}" placeholder="you@example.com" aria-label="Email address" required>'
-            f'<button class="btn" type="submit">Subscribe Free</button>'
-            f'<div class="alerts-meta">100% free monthly technical briefing &middot; unsubscribe anytime &middot; '
-            f'<a href="{up}feed.xml">RSS feed</a></div></form>'
-        )
-    elif nl_url.startswith("https://"):
-        form_html = (
-            f'<div class="btn-row" style="margin-top:0">'
-            f'<a class="btn" href="{e(nl_url)}" target="_blank" rel="noopener">Subscribe Free</a>'
-            f'<a class="btn btn-secondary" href="{up}newsletter.html">About the Briefing</a></div>'
-            f'<div class="alerts-meta">100% free monthly digest &middot; unsubscribe anytime &middot; <a href="{up}feed.xml">RSS feed</a></div>'
-        )
-    else:
-        form_html = (
-            f'<form class="alerts-form" data-mailto-fallback="{e(cfg["contact_email"])}" data-mailto-context="{e(context)}">'
-            f'<input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>'
-            f'<button class="btn" type="submit">Join Free List</button>'
-            f'<div class="alerts-meta">100% free monthly technical briefing &middot; unsubscribe anytime &middot; '
-            f'<a href="{up}feed.xml">RSS feed</a></div></form>'
-        )
-    return (
-        f'<section class="alerts-box" aria-label="Monthly technical newsletter">'
-        f'<div><h2>Get the monthly Quantum Crypto Briefing</h2>'
-        f'<p>A concise, primary-sourced monthly summary of post-quantum signature proposals, testnets, and status updates across all 30 tracked networks.</p></div>'
-        f'<div>{form_html}</div></section>'
+    ask_href = mailto_url(
+        cfg["contact_email"],
+        "Interest: Newsletter or Business / AI Agent Tool — Quantum Crypto Readiness",
+        "Hi,\n\nI'm interested in:\n[ ] A monthly Quantum Crypto Readiness email newsletter\n[ ] A data feed / API / tool for my business or AI agent\n[ ] Other feedback / feature request:\n\nDetails:\n",
     )
+    return (
+        '<section class="feedback-strip" aria-label="Newsletter and business tool interest">'
+        '<div><h2>Interested in a newsletter—or a tool for your business or AI agent?</h2>'
+        '<p>Everything here is free via the web, RSS, and public JSON/llms.txt. If you would like a monthly email briefing or structured monitoring for a business or agent, let us know and we will build it.</p></div>'
+        f'<div class="btn-row" style="margin-top:0"><a class="btn" href="{e(ask_href)}">Let us know</a>'
+        f'<a class="btn btn-secondary" href="{up}feed.xml">RSS</a>'
+        f'<a class="btn btn-secondary" href="{up}api/v1/summary.json">JSON</a>'
+        f'<a class="btn btn-secondary" href="{up}llms.txt">llms.txt</a></div></section>'
+    )
+
+
+def alerts_widget(cfg, depth=0, context="All 30 tracked networks"):
+    return feedback_strip(cfg, depth=depth)
 
 
 def fill(text, cfg, stats):
@@ -951,10 +1003,10 @@ def layout(title, body, cfg, depth=0, preview=False, description=None, rel_url="
     nav = "".join([
         nav_link("index.html", "Tracker", "index"),
         nav_link("compare.html", "Compare", "compare"),
+        nav_link("news.html", "News & Facts", "news"),
         nav_link("guide.html", "Guide", "guide"),
         nav_link("methodology.html", "How we rate", "methodology"),
         nav_link("changelog.html", "Changes", "changelog"),
-        nav_link("newsletter.html", "Newsletter", "newsletter", "nav-pro"),
         '<button id="theme-toggle" class="theme-btn" type="button" title="Toggle color theme">Light</button>',
     ])
 
@@ -966,10 +1018,10 @@ def layout(title, body, cfg, depth=0, preview=False, description=None, rel_url="
     foot_explore = [
         ("index.html", "Tracker"),
         ("compare.html", "Compare Networks"),
+        ("news.html", "News & Reality Checks"),
         ("guide.html", "Exposure Guide"),
         ("methodology.html", "How we rate"),
         ("changelog.html", "Change log"),
-        ("newsletter.html", "Monthly Briefing"),
     ]
     foot_project = [
         ("sponsor.html", "Sponsor"),
@@ -979,6 +1031,7 @@ def layout(title, body, cfg, depth=0, preview=False, description=None, rel_url="
         ("privacy.html", "Privacy Policy"),
         ("feed.xml", "RSS Feed"),
         ("api/v1/summary.json", "Public JSON"),
+        ("llms.txt", "llms.txt (AI / Agents)"),
     ]
     explore_html = "".join(f'<a href="{up}{href}">{e(lbl)}</a>' for href, lbl in foot_explore)
     project_html = "".join(f'<a href="{up}{href}">{e(lbl)}</a>' for href, lbl in foot_project) + f'<a href="{e(cfg["corrections_url"])}">Report an error</a>'
@@ -1384,9 +1437,9 @@ def build_sample_report(chains, vol, stats, cfg, preview):
 
     m_price = cfg.get("newsletter_monthly_price", "$5/mo")
     body = f"""<div class="wrap-narrow">
-<p><a href="newsletter.html">&larr; Back to Newsletter</a></p>
+<p><a href="news.html">&larr; Back to News &amp; Reality Checks</a></p>
 <div class="eyebrow"><span class="dot"></span>Briefing Excerpt &middot; 3 of {stats['chain_count']} Networks &middot; As of {e(stats['last_updated'])}</div>
-<h1>Monthly Briefing Sample Excerpt</h1>
+<h1>Compiled Briefing Sample Excerpt</h1>
 <p class="lead">This excerpt shows 3 of the {stats['chain_count']} network dossiers compiled directly from our primary-source dataset ({stats['source_count']} cited sources across all {stats['chain_count']} networks).</p>
 
 <div class="kpi-grid">
@@ -1399,19 +1452,100 @@ def build_sample_report(chains, vol, stats, cfg, preview):
 <h2>Sample Network Dossiers (3 of {stats['chain_count']})</h2>
 {''.join(cards)}
 
-<div class="card card-accent">
-  <h2 style="margin-top:0">Follow all {stats['chain_count']} networks for free</h2>
-  <p>Subscribe to our free monthly Quantum Crypto Briefing for status roundups and plain-English quantum research summaries, or follow directly via RSS.</p>
-  <div class="btn-row">
-    <a class="btn" href="newsletter.html">Subscribe Free</a>
-    <a class="btn btn-secondary" href="api/v1/summary.json">Inspect Public JSON Summary</a>
-  </div>
-</div>
+{feedback_strip(cfg, depth=0)}
 </div>"""
     return layout(
         f"Sample Report Preview | {cfg['site_name']}", body, cfg, 0, preview,
-        description="Free 3-network sample excerpt of the Quantum Crypto Readiness monthly briefing and dataset.",
-        rel_url="sample-report.html", active_nav="newsletter"
+        description="Free 3-network sample excerpt of the Quantum Crypto Readiness briefing and dataset.",
+        rel_url="sample-report.html", active_nav="news"
+    )
+
+
+def build_news(news_items, chains, cfg, preview):
+    cat_labels = {
+        "reality_check": "Reality Check",
+        "protocol": "Protocol Update",
+        "standards": "Standards",
+    }
+    counts = {k: sum(1 for x in news_items if x.get("category") == k) for k in cat_labels}
+
+    cards = []
+    for item in news_items:
+        cat = item.get("category", "protocol")
+        lbl = cat_labels.get(cat, "Update")
+        if item.get("claim"):
+            body_block = (
+                f'<div class="claim-grid">'
+                f'<div class="claim-box"><div class="box-kicker">Social Media Claim</div><div>{e(item["claim"])}</div></div>'
+                f'<div class="reality-box"><div class="box-kicker">Primary-Source Reality</div><div>{e(item["reality"])}</div></div>'
+                f'</div>'
+            )
+        else:
+            body_block = f'<p style="color:var(--text-2);margin-bottom:12px">{e(item["reality"])}</p>'
+
+        takeaway = f'<div class="news-takeaway"><strong>Bottom line:</strong> {e(item["takeaway"])}</div>' if item.get("takeaway") else ""
+        chain_chips = "".join(
+            f'<a class="news-chip" href="chains/{e(cid)}.html">{e(chains[cid]["name"])} ({e(chains[cid]["symbol"])})</a>'
+            for cid in item.get("chains", []) if cid in chains
+        )
+        src_links = "".join(
+            f'<a href="{e(s["url"])}" rel="nofollow noopener noreferrer" target="_blank">{e(s["publisher"])}: {e(s["title"])} ({e(s["type"])})</a>'
+            for s in item.get("sources", [])
+        )
+        cards.append(
+            f'<article class="news-card {e(cat)}" data-cat="{e(cat)}" id="{e(item["id"])}">'
+            f'<div class="news-meta"><span class="news-tag {e(cat)}">{e(lbl)}</span><span class="news-date">{e(item["date"])}</span></div>'
+            f'<h2>{e(item["title"])}</h2>'
+            f'{body_block}{takeaway}'
+            f'<div class="news-foot">'
+            f'<div class="news-chips">{chain_chips}</div>'
+            f'<div class="news-srcs">{src_links}</div>'
+            f'</div></article>'
+        )
+
+    news_js = """<script>
+(function(){
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.news-filter'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.news-card'));
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var cat = b.getAttribute('data-cat');
+      btns.forEach(function(x){
+        var act = x === b;
+        x.classList.toggle('active', act);
+        x.setAttribute('aria-pressed', act ? 'true' : 'false');
+      });
+      cards.forEach(function(c){
+        c.style.display = (cat === 'all' || c.getAttribute('data-cat') === cat) ? '' : 'none';
+      });
+    });
+  });
+})();
+</script>"""
+
+    body = f"""<div class="wrap-narrow">
+<div class="eyebrow"><span class="dot"></span><span class="eyebrow-txt">Primary-Sourced News &amp; Myth Checks &middot; Zero Hype</span></div>
+<h1>Quantum Crypto News &amp; Reality Checks</h1>
+<p class="lead">Calm, source-cited breakdowns separating viral social-media quantum panic from real cryptographic progress—plus major post-quantum blockchain milestones.</p>
+
+<div class="filter-pills" role="group" aria-label="Filter news by category">
+  <button type="button" class="filter-pill news-filter active" data-cat="all" aria-pressed="true">All <span class="cnt">{len(news_items)}</span></button>
+  <button type="button" class="filter-pill news-filter" data-cat="reality_check" aria-pressed="false"><span class="swatch" style="background:var(--s-planned)"></span>Reality Checks <span class="cnt">{counts['reality_check']}</span></button>
+  <button type="button" class="filter-pill news-filter" data-cat="protocol" aria-pressed="false"><span class="swatch" style="background:var(--s-testing)"></span>Protocol Updates <span class="cnt">{counts['protocol']}</span></button>
+  <button type="button" class="filter-pill news-filter" data-cat="standards" aria-pressed="false"><span class="swatch" style="background:var(--s-live_default)"></span>Standards <span class="cnt">{counts['standards']}</span></button>
+</div>
+
+<div class="news-list">{''.join(cards)}</div>
+
+{feedback_strip(cfg, depth=0)}
+
+<p class="muted" style="font-size:13.5px">Seen a viral quantum claim or a new official protocol milestone we should check? <a href="{e(cfg['corrections_url'])}">Submit a source</a>. Educational technical information only—not financial, investment, legal, or security advice.</p>
+</div>{news_js}"""
+
+    return layout(
+        f"Quantum Crypto News & Reality Checks | {cfg['site_name']}", body, cfg, 0, preview,
+        description="Primary-sourced post-quantum crypto news and calm reality checks addressing viral social-media fears about quantum computers breaking Bitcoin and blockchains.",
+        rel_url="news.html", active_nav="news"
     )
 
 
@@ -1608,26 +1742,41 @@ def build_compare(chains, vol, stats, cfg, preview):
     )
 
 
-def build_rss(chains, cfg):
+def build_rss(chains, news_items, cfg):
     base = cfg.get("site_url", "").rstrip("/")
-    entries = [(x["date"], c, x["change"]) for c in chains.values() for x in c["changelog"]]
-    entries.sort(key=lambda t: (t[0], t[1]["name"]), reverse=True)
+    entries = []
+    for n in news_items:
+        entries.append((
+            n["date"],
+            n["title"],
+            f"{base}/news.html#{n['id']}" if base else f"news.html#{n['id']}",
+            f"news-{n['id']}",
+            n.get("takeaway") or n.get("reality", ""),
+        ))
+    for c in chains.values():
+        for x in c["changelog"]:
+            entries.append((
+                x["date"],
+                f"{c['name']} ({c['symbol']}): {STATUS_LABELS[c['status']]}",
+                f"{base}/chains/{c['id']}.html" if base else f"chains/{c['id']}.html",
+                f"{c['id']}-{x['date']}-{abs(hash(x['change'])) % 100000}",
+                f"{x['change']} — {c['status_summary']}",
+            ))
+    entries.sort(key=lambda t: (t[0], t[1]), reverse=True)
     items = []
-    for d, c, ch in entries[:50]:
+    for d, title, link, guid, desc in entries[:50]:
         dt_obj = dt.datetime.fromisoformat(d).replace(tzinfo=dt.timezone.utc)
         pub = email.utils.format_datetime(dt_obj)
-        link = f"{base}/chains/{c['id']}.html" if base else f"chains/{c['id']}.html"
-        guid = f"{c['id']}-{d}-{abs(hash(ch)) % 100000}"
         items.append(
-            f"<item><title>{e(c['name'])} ({e(c['symbol'])}): {e(STATUS_LABELS[c['status']])}</title>"
+            f"<item><title>{e(title)}</title>"
             f"<link>{e(link)}</link><guid isPermaLink=\"false\">{e(guid)}</guid>"
-            f"<pubDate>{pub}</pubDate><description>{e(ch)} — {e(c['status_summary'])}</description></item>"
+            f"<pubDate>{pub}</pubDate><description>{e(desc)}</description></item>"
         )
     now_rfc = email.utils.format_datetime(dt.datetime.now(dt.timezone.utc))
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n'
-        f'<title>{e(cfg["site_name"])} — Change Log</title>\n'
+        f'<title>{e(cfg["site_name"])} — News &amp; Change Log</title>\n'
         f'<link>{e(base)}/index.html</link>\n'
         f'<atom:link href="{e(base)}/feed.xml" rel="self" type="application/rss+xml"/>\n'
         f'<description>{e(cfg["tagline"])}</description>\n'
@@ -1667,7 +1816,7 @@ def build_public_json(chains, vol, stats, cfg):
         "generated_at": stats["last_updated"],
         "methodology_url": f"{base}/methodology.html" if base else "methodology.html",
         "disclaimer": "Educational technical information about transaction signatures only. Not financial, investment, legal, or security advice.",
-        "newsletter_url": f"{base}/newsletter.html" if base else "newsletter.html",
+        "news_url": f"{base}/news.html" if base else "news.html",
         "summary": {
             "total_networks": stats["chain_count"],
             "total_sources": stats["source_count"],
@@ -1692,6 +1841,7 @@ def build_llms_txt(chains, vol, stats, cfg):
         "## Core Pages",
         f"- [Tracker]({base}/index.html): Interactive table of all {stats['chain_count']} networks ordered by 30-day trading volume.",
         f"- [Compare Networks]({base}/compare.html): Head-to-head side-by-side comparison of any two blockchains.",
+        f"- [News & Reality Checks]({base}/news.html): Primary-sourced crypto quantum news and myth checks addressing social-media fears.",
         f"- [Quantum Exposure Guide]({base}/guide.html): Plain-English explanation of Shor vs. Grover, exposed public keys, and NIST PQC schemes.",
         f"- [How We Rate]({base}/methodology.html): Evidence rules, status definitions, and independence policy.",
         f"- [Change Log]({base}/changelog.html): Chronological log of rating updates.",
@@ -1722,6 +1872,7 @@ def main():
     preview = bool(unfilled)
 
     chains = load_chains(ROOT / "data" / "chains")
+    news_items = load_news()
     vol = load_volume_order()
     stats = compute_stats(chains)
     ordered = ordered_chains(chains, vol)
@@ -1734,6 +1885,7 @@ def main():
     (DIST / "styles.css").write_text(CSS.strip() + "\n", encoding="utf-8")
     (DIST / "index.html").write_text(build_index(chains, vol, stats, cfg, preview), encoding="utf-8")
     (DIST / "compare.html").write_text(build_compare(chains, vol, stats, cfg, preview), encoding="utf-8")
+    (DIST / "news.html").write_text(build_news(news_items, chains, cfg, preview), encoding="utf-8")
     (DIST / "changelog.html").write_text(build_changelog(chains, cfg, preview), encoding="utf-8")
     (DIST / "sample-report.html").write_text(build_sample_report(chains, vol, stats, cfg, preview), encoding="utf-8")
 
@@ -1753,7 +1905,7 @@ def main():
             encoding="utf-8",
         )
 
-    (DIST / "feed.xml").write_text(build_rss(chains, cfg), encoding="utf-8")
+    (DIST / "feed.xml").write_text(build_rss(chains, news_items, cfg), encoding="utf-8")
     (DIST / "llms.txt").write_text(build_llms_txt(chains, vol, stats, cfg), encoding="utf-8")
     (DIST / "api" / "v1" / "summary.json").write_text(
         json.dumps(build_public_json(chains, vol, stats, cfg), indent=2) + "\n", encoding="utf-8"
@@ -1770,7 +1922,7 @@ def main():
     if not preview and base.startswith("https://"):
         robots += f"Sitemap: {base}/sitemap.xml\n"
         urls = (
-            ["index.html", "compare.html", "changelog.html", "sample-report.html"]
+            ["index.html", "compare.html", "news.html", "changelog.html", "sample-report.html"]
             + [f"{s}.html" for s, _, _ in PAGES]
             + [f"chains/{c['id']}.html" for c in ordered]
         )
