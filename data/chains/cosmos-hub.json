@@ -2,11 +2,76 @@
   "id": "cosmos-hub",
   "name": "Cosmos Hub",
   "symbol": "ATOM",
-  "status": "unverified",
-  "status_summary": "Not yet checked. The weekly research run will fill this in.",
-  "signature_schemes": [],
-  "facts": [],
-  "sources": [],
-  "last_checked": null,
-  "changelog": []
+  "status": "none",
+  "status_summary": "Cosmos SDK v0.55 added opt-in ML-DSA-65 keys, but the Cosmos Hub runs an earlier SDK version and no Hub proposal to enable them was found as of 2026-11-30.",
+  "signature_schemes": [
+    {
+      "name": "secp256k1 (accounts)",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "name": "Ed25519 (validator consensus keys)",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "According to the Cosmos SDK documentation, v0.55 adds ML-DSA-65 as an opt-in key type for accounts and validator consensus keys, which individual chains must enable.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "text": "Coverage of the October 2026 Gaia v29 upgrade reports that the Cosmos Hub moved to Cosmos SDK v0.53.8.",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "text": "No Cosmos Hub governance proposal to adopt SDK v0.55 or enable ML-DSA keys was found as of the date checked.",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Cosmos SDK v0.55 release",
+      "url": "https://docs.cosmos.network/sdk/next/upgrade/v0.55-release",
+      "publisher": "Cosmos SDK documentation",
+      "type": "primary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s2",
+      "title": "Cosmos Hub v29 upgrade goes live October 28",
+      "url": "https://coinranking.com/news/cosmos-hub-v29-upgrade-goes-live-october-28-drops",
+      "publisher": "Coinranking",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s3",
+      "title": "Post-quantum keys",
+      "url": "https://docs.cosmos.network/sdk/next/keys/post-quantum-keys",
+      "publisher": "Cosmos SDK documentation",
+      "type": "primary",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "last_checked": "2026-11-30",
+  "changelog": [
+    {
+      "date": "2026-11-30",
+      "change": "Initial rating: No public plan found."
+    }
+  ]
 }

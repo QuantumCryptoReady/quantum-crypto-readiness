@@ -2,11 +2,61 @@
   "id": "iota",
   "name": "IOTA",
   "symbol": "IOTA",
-  "status": "unverified",
-  "status_summary": "Not yet checked. The weekly research run will fill this in.",
-  "signature_schemes": [],
-  "facts": [],
-  "sources": [],
-  "last_checked": null,
-  "changelog": []
+  "status": "none",
+  "status_summary": "IOTA's identity framework has experimental post-quantum signatures, but no post-quantum plan for the main ledger's transaction signatures was found as of 2026-11-30.",
+  "signature_schemes": [
+    {
+      "name": "Ed25519",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "name": "ECDSA (secp256k1 and secp256r1)",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "IOTA Identity 1.7 Beta added experimental post-quantum (ML-DSA) and hybrid signatures for credentials. This applies to the identity framework, not to ledger transactions.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "text": "A third-party tracker reports that IOTA's mainnet supports Ed25519 and ECDSA signatures and has no documented post-quantum signature option for the base ledger.",
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Post-Quantum Cryptography (IOTA Identity)",
+      "url": "https://docs.iota.org/developer/iota-identity/how-tos/post-quantum",
+      "publisher": "IOTA documentation",
+      "type": "primary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s2",
+      "title": "IOTA quantum readiness scorecard",
+      "url": "https://layerqu.pages.dev/chains/iota/",
+      "publisher": "LayerQu tracker",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "last_checked": "2026-11-30",
+  "changelog": [
+    {
+      "date": "2026-11-30",
+      "change": "Initial rating: No public plan found."
+    }
+  ]
 }

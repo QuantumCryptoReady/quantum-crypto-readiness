@@ -2,11 +2,54 @@
   "id": "tron",
   "name": "TRON",
   "symbol": "TRX",
-  "status": "unverified",
-  "status_summary": "Not yet checked. The weekly research run will fill this in.",
-  "signature_schemes": [],
-  "facts": [],
-  "sources": [],
-  "last_checked": null,
-  "changelog": []
+  "status": "testing",
+  "status_summary": "TRON announced a post-quantum signature plan in April 2026 and reported enabling post-quantum signatures on its Nile test network. Mainnet activation was not confirmed.",
+  "signature_schemes": [
+    {
+      "name": "ECDSA (secp256k1)",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "According to The Block, Justin Sun announced in April 2026 that TRON would deploy NIST-standard post-quantum signatures, with testnet in Q2 2026 and mainnet planned for Q3 2026.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "text": "A report says TRON enabled post-quantum signatures on its Nile test network using NIST-standardized algorithms. Mainnet activation was not confirmed as of the date checked.",
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Justin Sun says Tron launching post-quantum upgrade plan",
+      "url": "https://www.theblock.co/post/397572/justin-sun-says-tron-launching-post-quantum-upgrade-plan",
+      "publisher": "The Block",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s2",
+      "title": "Tron introduces quantum-safe signatures across Nile testnet",
+      "url": "https://cryip.co/tron-introduces-quantum-safe-signatures-across-nile-testnet/",
+      "publisher": "Cryip",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "last_checked": "2026-11-30",
+  "changelog": [
+    {
+      "date": "2026-11-30",
+      "change": "Initial rating: Testing."
+    }
+  ]
 }

@@ -2,11 +2,55 @@
   "id": "kaspa",
   "name": "Kaspa",
   "symbol": "KAS",
-  "status": "unverified",
-  "status_summary": "Not yet checked. The weekly research run will fill this in.",
-  "signature_schemes": [],
-  "facts": [],
-  "sources": [],
-  "last_checked": null,
-  "changelog": []
+  "status": "none",
+  "status_summary": "No plan to adopt post-quantum signatures was found as of 2026-11-30. A draft proposal would only hide public keys until spending, which does not replace Schnorr signatures.",
+  "signature_schemes": [
+    {
+      "name": "Schnorr (secp256k1)",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "A draft Kaspa Improvement Proposal describes a wallet-layer address format that keeps public keys hidden until coins are spent; it states that Schnorr signatures could be broken by Shor's algorithm and introduces no consensus changes.",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "text": "No proposal to add post-quantum signatures to Kaspa was found as of the date checked.",
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Kaspa's Phase I Towards Quantum Resiliency (draft KIP)",
+      "url": "https://github.com/bitcoinsSG/Kaspas-Phase-I-Towards-Quantum-Resiliency",
+      "publisher": "GitHub (community draft)",
+      "type": "primary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s2",
+      "title": "Kaspa community developer proposes quantum resiliency plan",
+      "url": "https://cryptonews.net/news/altcoins/31473028/",
+      "publisher": "CryptoNews.net",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "last_checked": "2026-11-30",
+  "changelog": [
+    {
+      "date": "2026-11-30",
+      "change": "Initial rating: No public plan found."
+    }
+  ]
 }

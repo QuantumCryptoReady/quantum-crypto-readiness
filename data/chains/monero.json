@@ -2,11 +2,55 @@
   "id": "monero",
   "name": "Monero",
   "symbol": "XMR",
-  "status": "unverified",
-  "status_summary": "Not yet checked. The weekly research run will fill this in.",
-  "signature_schemes": [],
-  "facts": [],
-  "sources": [],
-  "last_checked": null,
-  "changelog": []
+  "status": "planned",
+  "status_summary": "Monero contributors have outlined a staged path toward post-quantum security after the FCMP++ upgrade. No post-quantum signatures are live.",
+  "signature_schemes": [
+    {
+      "name": "Ed25519-based signatures",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "Community reports describe a roadmap outlined by a Monero contributor: FCMP++, then a post-quantum address scheme (Jamtis-PQ), then a complete post-quantum protocol.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "text": "Coverage reports that post-quantum planning became a major topic at Monero Research Lab meetings in 2026, and that FCMP++ by itself is not a post-quantum signature upgrade.",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Monero Weekly Roundup",
+      "url": "https://www.monero.how/monero-weekly-roundup/issue-6",
+      "publisher": "Monero.How",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s2",
+      "title": "Is Monero quantum-proof? What post-quantum risk really means",
+      "url": "https://xgram.io/blog/is-monero-quantum-proof-what-post-quantum-risk-really-means",
+      "publisher": "Xgram blog",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "last_checked": "2026-11-30",
+  "changelog": [
+    {
+      "date": "2026-11-30",
+      "change": "Initial rating: Planned."
+    }
+  ]
 }

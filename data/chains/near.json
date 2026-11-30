@@ -2,11 +2,83 @@
   "id": "near",
   "name": "NEAR Protocol",
   "symbol": "NEAR",
-  "status": "unverified",
-  "status_summary": "Not yet checked. The weekly research run will fill this in.",
-  "signature_schemes": [],
-  "facts": [],
-  "sources": [],
-  "last_checked": null,
-  "changelog": []
+  "status": "live_optin",
+  "status_summary": "Opt-in ML-DSA-65 account keys went live on mainnet on July 20, 2026 (upgrade 2.13). Validator keys still use classical signatures.",
+  "signature_schemes": [
+    {
+      "name": "Ed25519",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "name": "ECDSA (secp256k1)",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "name": "ML-DSA-65 (FIPS 204), opt-in account keys",
+      "quantum_vulnerable": false,
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "According to the nearcore 2.13.0 release notes, ML-DSA-65 was added as a transaction signature and access-key scheme alongside Ed25519 and secp256k1.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "text": "The NEP-645 proposal for ML-DSA-65 transaction signatures was merged in July 2026.",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "text": "Coverage reports the upgrade launched on mainnet on July 20, 2026, that accounts must opt in by adding a new key, and that validator keys are not yet covered.",
+      "sources": [
+        "s3"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "nearcore 2.13.0 release",
+      "url": "https://newreleases.io/project/github/near/nearcore/release/2.13.0",
+      "publisher": "near/nearcore on GitHub (via NewReleases)",
+      "type": "primary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s2",
+      "title": "NEP-645: ML-DSA-65 transaction signatures",
+      "url": "https://github.com/near/neps/pull/645",
+      "publisher": "NEAR Enhancement Proposals (GitHub)",
+      "type": "primary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s3",
+      "title": "NEAR Protocol becomes first major blockchain with post-quantum key support",
+      "url": "https://cryptobriefing.com/near-protocol-post-quantum-key-support/",
+      "publisher": "Crypto Briefing",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "last_checked": "2026-11-30",
+  "changelog": [
+    {
+      "date": "2026-11-30",
+      "change": "Initial rating: Live (opt-in)."
+    }
+  ]
 }

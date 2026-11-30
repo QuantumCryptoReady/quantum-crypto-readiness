@@ -2,11 +2,63 @@
   "id": "aptos",
   "name": "Aptos",
   "symbol": "APT",
-  "status": "unverified",
-  "status_summary": "Not yet checked. The weekly research run will fill this in.",
-  "signature_schemes": [],
-  "facts": [],
-  "sources": [],
-  "last_checked": null,
-  "changelog": []
+  "status": "planned",
+  "status_summary": "A formal proposal (AIP-137) would add optional post-quantum SLH-DSA accounts. Ed25519 remains the default; activation depends on governance.",
+  "signature_schemes": [
+    {
+      "name": "Ed25519 (default accounts)",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "AIP-137 proposes adding SLH-DSA-SHA2-128s as an optional post-quantum signature type for Aptos accounts, with Ed25519 remaining the default.",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "text": "Coverage reports that existing accounts would not be forced to migrate and that on-chain governance would decide when to activate it.",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "text": "No mainnet activation was found as of the date checked.",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "AIP-137: Post-quantum Aptos accounts via SLH-DSA-SHA2-128s signatures",
+      "url": "https://gregnazario.github.io/AIPs/aips/137/",
+      "publisher": "Aptos Improvement Proposals (author's site)",
+      "type": "primary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s2",
+      "title": "Aptos introduces post-quantum signatures proposal",
+      "url": "https://cointelegraph.com/news/aptos-introduces-post-quantum-signatures-proposal",
+      "publisher": "Cointelegraph",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "last_checked": "2026-11-30",
+  "changelog": [
+    {
+      "date": "2026-11-30",
+      "change": "Initial rating: Planned."
+    }
+  ]
 }

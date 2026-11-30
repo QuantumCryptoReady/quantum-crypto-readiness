@@ -2,11 +2,62 @@
   "id": "tezos",
   "name": "Tezos",
   "symbol": "XTZ",
-  "status": "unverified",
-  "status_summary": "Not yet checked. The weekly research run will fill this in.",
-  "signature_schemes": [],
-  "facts": [],
-  "sources": [],
-  "last_checked": null,
-  "changelog": []
+  "status": "testing",
+  "status_summary": "Post-quantum ML-DSA-44 accounts (tz5) were added behind a test-network-only flag in the June 2026 Ushuaia amendment, and an experimental post-quantum testnet launched in September 2026.",
+  "signature_schemes": [
+    {
+      "name": "Ed25519, secp256k1, P-256 and BLS (existing accounts)",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "name": "ML-DSA-44 (tz5), test networks only",
+      "quantum_vulnerable": false,
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "According to Tezos, the Ushuaia amendment added feature-flagged, test-network-only support for tz5 accounts using ML-DSA-44, with no deprecation of existing elliptic-curve signatures.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "text": "Coverage reports that the experimental Quantumnet testnet, launched in September 2026, replaces BLS attestations with hash-based signatures, with no timeline for mainnet.",
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Why post-quantum, why now?",
+      "url": "https://spotlight.tezos.com/why-post-quantum-why-now/",
+      "publisher": "Tezos Spotlight",
+      "type": "primary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s2",
+      "title": "Tezos launches Quantumnet post-quantum testnet",
+      "url": "https://forklog.com/en/news/tezos-launches-quantumnet-post-quantum-testnet",
+      "publisher": "ForkLog",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "last_checked": "2026-11-30",
+  "changelog": [
+    {
+      "date": "2026-11-30",
+      "change": "Initial rating: Testing."
+    }
+  ]
 }

@@ -2,11 +2,76 @@
   "id": "hedera",
   "name": "Hedera",
   "symbol": "HBAR",
-  "status": "unverified",
-  "status_summary": "Not yet checked. The weekly research run will fill this in.",
-  "signature_schemes": [],
-  "facts": [],
-  "sources": [],
-  "last_checked": null,
-  "changelog": []
+  "status": "planned",
+  "status_summary": "Hedera says it does not yet have post-quantum signatures and has published migration plans. A draft improvement proposal (HIP) would add ML-DSA-87 keys.",
+  "signature_schemes": [
+    {
+      "name": "Ed25519",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "name": "ECDSA (secp256k1)",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "According to Hedera's April 2026 blog, the network does not yet have post-quantum signatures, and both node event signing and user account keys need migration.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "text": "A draft HIP proposes letting users create ML-DSA-87 key pairs; it is marked Draft and needs council approval.",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "text": "Hedera's blog discusses both ML-DSA-87 and FN-DSA; secondary reports describe a phased roadmap with user key migration targeted for 2027.",
+      "sources": [
+        "s1",
+        "s3"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Post-quantum cryptography and blockchain",
+      "url": "https://hedera.com/blog/post-quantum-cryptography-and-blockchain/",
+      "publisher": "Hedera",
+      "type": "primary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s2",
+      "title": "HIP-TBD: Support for Post-Quantum Cryptographic Algorithm (draft)",
+      "url": "https://deploy-preview-1103--hedera-hips.netlify.app/hip/hip-support-for-post-quantum-cryptographic-algorithm",
+      "publisher": "Hedera Improvement Proposals (preview)",
+      "type": "primary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s3",
+      "title": "Quantum-resistant cryptography in blockchain",
+      "url": "https://www.blockchain-council.org/news/quantum-resistant-cryptography-in-blockchain-enterprise-preparation/",
+      "publisher": "Blockchain Council",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "last_checked": "2026-11-30",
+  "changelog": [
+    {
+      "date": "2026-11-30",
+      "change": "Initial rating: Planned."
+    }
+  ]
 }

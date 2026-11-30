@@ -2,11 +2,46 @@
   "id": "ethereum-classic",
   "name": "Ethereum Classic",
   "symbol": "ETC",
-  "status": "unverified",
-  "status_summary": "Not yet checked. The weekly research run will fill this in.",
-  "signature_schemes": [],
-  "facts": [],
-  "sources": [],
-  "last_checked": null,
-  "changelog": []
+  "status": "none",
+  "status_summary": "No official post-quantum roadmap, proposal, or test network for Ethereum Classic was found as of 2026-11-30. Transactions use ECDSA signatures.",
+  "signature_schemes": [
+    {
+      "name": "ECDSA (secp256k1)",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "The ETC technical reference states that Ethereum Classic transactions are secured with elliptic curve cryptography and ECDSA.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "text": "No Ethereum Classic Improvement Proposal or official plan for post-quantum signatures was found as of the date checked.",
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "ETC Tech Reference: Digital Signatures",
+      "url": "https://etc-tech-ref.readthedocs.io/en/latest/docs/appendices/digital_signatures.html",
+      "publisher": "ETC Tech Reference",
+      "type": "primary",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "last_checked": "2026-11-30",
+  "changelog": [
+    {
+      "date": "2026-11-30",
+      "change": "Initial rating: No public plan found."
+    }
+  ]
 }

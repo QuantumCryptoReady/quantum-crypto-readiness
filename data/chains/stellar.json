@@ -2,11 +2,55 @@
   "id": "stellar",
   "name": "Stellar",
   "symbol": "XLM",
-  "status": "unverified",
-  "status_summary": "Not yet checked. The weekly research run will fill this in.",
-  "signature_schemes": [],
-  "facts": [],
-  "sources": [],
-  "last_checked": null,
-  "changelog": []
+  "status": "planned",
+  "status_summary": "The Stellar Development Foundation published a Quantum Preparedness Plan, with readiness work targeted for 2027 and no fixed date for retiring Ed25519.",
+  "signature_schemes": [
+    {
+      "name": "Ed25519",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "According to the Stellar Development Foundation, its Quantum Preparedness Plan addresses forged validator signatures and account takeover, both affecting Ed25519.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "text": "The plan describes adding post-quantum signature verification to Soroban smart contracts and a Core Advancement Proposal for quantum-safe signers on accounts, with readiness work completing in 2027.",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Introducing the Quantum Preparedness Plan",
+      "url": "https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan",
+      "publisher": "Stellar Development Foundation",
+      "type": "primary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s2",
+      "title": "Stellar quantum preparedness roadmap",
+      "url": "https://cryptobriefing.com/stellar-quantum-preparedness-roadmap/",
+      "publisher": "Crypto Briefing",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "last_checked": "2026-11-30",
+  "changelog": [
+    {
+      "date": "2026-11-30",
+      "change": "Initial rating: Planned."
+    }
+  ]
 }

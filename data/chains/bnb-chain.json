@@ -2,11 +2,64 @@
   "id": "bnb-chain",
   "name": "BNB Chain",
   "symbol": "BNB",
-  "status": "unverified",
-  "status_summary": "Not yet checked. The weekly research run will fill this in.",
-  "signature_schemes": [],
-  "facts": [],
-  "sources": [],
-  "last_checked": null,
-  "changelog": []
+  "status": "planned",
+  "status_summary": "BNB Chain published an official research report (May 2026) on migrating BNB Smart Chain to ML-DSA-44 signatures. It describes the work as exploratory, with no committed timeline.",
+  "signature_schemes": [
+    {
+      "name": "ECDSA (secp256k1)",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "BNB Chain's May 2026 report examines replacing transaction signatures with ML-DSA-44 and aggregating validator votes with pqSTARK.",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "text": "Coverage reports benchmark tests showing lower throughput and larger blocks, and no committed testnet or mainnet date.",
+      "sources": [
+        "s2",
+        "s3"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "BSC Post-Quantum Cryptography Migration Report",
+      "url": "https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report",
+      "publisher": "BNB Chain",
+      "type": "primary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s2",
+      "title": "BNB Chain publishes research report exploring post-quantum cryptography migration path for BSC",
+      "url": "https://cryptoslate.com/press-releases/bnb-chain-publishes-research-report-exploring-post-quantum-cryptography-migration-path-for-bsc/",
+      "publisher": "CryptoSlate",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s3",
+      "title": "BNB Chain team sacrifices speed for quantum resilience",
+      "url": "https://forklog.com/en/news/bnb-chain-team-sacrifices-speed-for-quantum-resilience",
+      "publisher": "ForkLog",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "last_checked": "2026-11-30",
+  "changelog": [
+    {
+      "date": "2026-11-30",
+      "change": "Initial rating: Planned."
+    }
+  ]
 }

@@ -2,11 +2,76 @@
   "id": "bitcoin-cash",
   "name": "Bitcoin Cash",
   "symbol": "BCH",
-  "status": "unverified",
-  "status_summary": "Not yet checked. The weekly research run will fill this in.",
-  "signature_schemes": [],
-  "facts": [],
-  "sources": [],
-  "last_checked": null,
-  "changelog": []
+  "status": "testing",
+  "status_summary": "A post-quantum signature proposal (CHIP-2026-06) is in review, and a post-quantum verifier was reported live on the BCH test network (chipnet) in August 2026.",
+  "signature_schemes": [
+    {
+      "name": "ECDSA (secp256k1)",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "name": "Schnorr (secp256k1)",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "CHIP-2026-06 proposes letting Bitcoin Cash's signature-check opcodes verify more than one scheme, adding post-quantum and hybrid signatures.",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "text": "The Quantum Insider reported a lock-in date of November 15, 2026 and a planned activation of May 15, 2027, both depending on developer review. The lock-in outcome was not confirmed as of the date checked.",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "text": "A post-quantum verifier was reported live on chipnet, the Bitcoin Cash test network, in August 2026.",
+      "sources": [
+        "s3"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "CHIP-2026-06: Post-Quantum and Hybrid Signatures",
+      "url": "https://bitcoincashresearch.org/t/chip-2026-06-post-quantum-and-hybrid-signatures/1864",
+      "publisher": "Bitcoin Cash Research",
+      "type": "primary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s2",
+      "title": "Bitcoin Cash proposal seeks path to quantum-resistant transactions",
+      "url": "https://thequantuminsider.com/2026/11/05/bitcoin-cash-proposal-seeks-path-to-quantum-resistant-transactions/",
+      "publisher": "The Quantum Insider",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s3",
+      "title": "Bitcoin Cash post-quantum verifier goes live on BCH chipnet",
+      "url": "https://www.tradingview.com/news/coinmarketcal:e48784afa094b:0-bitcoin-cash-post-quantum-verifier-goes-live-on-bch-chipnet-14-aug-2026/",
+      "publisher": "TradingView (CoinMarketCal)",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "last_checked": "2026-11-30",
+  "changelog": [
+    {
+      "date": "2026-11-30",
+      "change": "Initial rating: Testing."
+    }
+  ]
 }

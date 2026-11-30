@@ -2,11 +2,55 @@
   "id": "sui",
   "name": "Sui",
   "symbol": "SUI",
-  "status": "unverified",
-  "status_summary": "Not yet checked. The weekly research run will fill this in.",
-  "signature_schemes": [],
-  "facts": [],
-  "sources": [],
-  "last_checked": null,
-  "changelog": []
+  "status": "planned",
+  "status_summary": "Mysten Labs announced post-quantum signatures for Sui: native ML-DSA-65 accounts targeted for testnet by end of 2026 and mainnet in Q1 2027. Ed25519 stays in use.",
+  "signature_schemes": [
+    {
+      "name": "Ed25519 (and other classical schemes)",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "According to Sui's August 2026 announcement, ML-DSA-65 will become a native account signature and SLH-DSA will be available in Move smart contracts for vaults.",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "text": "Sui targets native ML-DSA-65 accounts on testnet by end of 2026 and on mainnet in Q1 2027; existing users would keep their addresses.",
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Sui's post-quantum signature schemes",
+      "url": "https://www.sui.io/blog/suis-post-quantum-signature-schemes",
+      "publisher": "Sui (Mysten Labs)",
+      "type": "primary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s2",
+      "title": "Sui to add post-quantum signature schemes for quantum-safe accounts",
+      "url": "https://theblock.co/post/410968/sui-post-quantum-signature-scheme",
+      "publisher": "The Block",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "last_checked": "2026-11-30",
+  "changelog": [
+    {
+      "date": "2026-11-30",
+      "change": "Initial rating: Planned."
+    }
+  ]
 }

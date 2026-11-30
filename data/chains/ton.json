@@ -2,11 +2,40 @@
   "id": "ton",
   "name": "TON",
   "symbol": "TON",
-  "status": "unverified",
-  "status_summary": "Not yet checked. The weekly research run will fill this in.",
-  "signature_schemes": [],
-  "facts": [],
-  "sources": [],
-  "last_checked": null,
-  "changelog": []
+  "status": "none",
+  "status_summary": "No official TON post-quantum plan was found as of 2026-11-30. TON uses Ed25519 signatures.",
+  "signature_schemes": [
+    {
+      "name": "Ed25519",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "A third-party tracker reports that TON relies on Ed25519 for wallet transactions, validator consensus and node identity, and that the TON Foundation has published no quantum risk assessment.",
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Toncoin quantum readiness profile",
+      "url": "https://qrindex.pages.dev/projects/toncoin/",
+      "publisher": "QR Index tracker",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "last_checked": "2026-11-30",
+  "changelog": [
+    {
+      "date": "2026-11-30",
+      "change": "Initial rating: No public plan found."
+    }
+  ]
 }

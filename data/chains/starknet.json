@@ -2,11 +2,77 @@
   "id": "starknet",
   "name": "Starknet",
   "symbol": "STRK",
-  "status": "unverified",
-  "status_summary": "Not yet checked. The weekly research run will fill this in.",
-  "signature_schemes": [],
-  "facts": [],
-  "sources": [],
-  "last_checked": null,
-  "changelog": []
+  "status": "live_optin",
+  "status_summary": "Post-quantum (Falcon-512) accounts can be used on mainnet through Starknet's smart-contract accounts, via third-party, experimental implementations. Standard accounts use ECDSA on the Stark curve.",
+  "signature_schemes": [
+    {
+      "name": "ECDSA (Stark curve), standard accounts",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "name": "Falcon-512, opt-in smart-contract accounts",
+      "quantum_vulnerable": false,
+      "sources": [
+        "s1",
+        "s3"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "StarkWare states that Starknet's STARK proofs are hash-based, while account signatures rely on elliptic curves; because accounts are smart contracts, they can switch to other signature checks.",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "text": "OpenZeppelin's experimental, unaudited post-quantum verifier repository shows Falcon-512 account verification on Starknet at much higher cost than ECDSA.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "text": "StarkWare released a three-phase post-quantum roadmap in June 2026, and coverage reports a Falcon-512 account transfer on mainnet in 2026.",
+      "sources": [
+        "s3"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "cairo-pq-verifiers README",
+      "url": "https://raw.githubusercontent.com/OpenZeppelin/cairo-pq-verifiers/bece5c0/README.md",
+      "publisher": "OpenZeppelin (GitHub)",
+      "type": "primary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s2",
+      "title": "Starknet's quantum edge: STARKs and native account abstraction",
+      "url": "https://starkware.co/blog/starknets-quantum-edge-starks-and-native-account-abstraction/",
+      "publisher": "StarkWare",
+      "type": "primary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s3",
+      "title": "StarkWare unveils Starknet post-quantum roadmap",
+      "url": "https://www.theblock.co/amp/post/406677/starkware-unveils-starknet-post-quantum-roadmap-calling-it-cryptos-strongest-to-date",
+      "publisher": "The Block",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "last_checked": "2026-11-30",
+  "changelog": [
+    {
+      "date": "2026-11-30",
+      "change": "Initial rating: Live (opt-in)."
+    }
+  ]
 }

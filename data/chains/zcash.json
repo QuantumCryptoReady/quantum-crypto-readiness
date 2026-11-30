@@ -2,11 +2,68 @@
   "id": "zcash",
   "name": "Zcash",
   "symbol": "ZEC",
-  "status": "unverified",
-  "status_summary": "Not yet checked. The weekly research run will fill this in.",
-  "signature_schemes": [],
-  "facts": [],
-  "sources": [],
-  "last_checked": null,
-  "changelog": []
+  "status": "planned",
+  "status_summary": "Zcash has a published roadmap toward post-quantum security. A July 2026 upgrade added groundwork for future fund recovery, and post-quantum signature support is expected in 2027.",
+  "signature_schemes": [
+    {
+      "name": "RedPallas / RedJubjub (shielded) and ECDSA (transparent)",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "According to CoinDesk, Zcash leadership said in May 2026 that it would add quantum-recoverable wallets and reach full post-quantum status within 12 to 18 months.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "text": "Coverage reports that the Ironwood upgrade (NU6.3) activated in July 2026 with a new note format to support future recovery, while the post-quantum recovery protocol itself is not finalized.",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "text": "A Zcash node developer said post-quantum signature opcodes are expected in January 2027.",
+      "sources": [
+        "s3"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Zcash to roll out quantum-recoverable wallets within a month, go quantum-proof by 2027",
+      "url": "https://www.coindesk.com/tech/2026/05/08/zcash-to-roll-out-quantum-recoverable-wallets-within-a-month-go-quantum-proof-by-2027",
+      "publisher": "CoinDesk",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s2",
+      "title": "Zcash advances quantum readiness with Ironwood's shielded notes upgrade",
+      "url": "https://blockonomi.com/zcash-advances-quantum-readiness-with-ironwoods-shielded-notes-upgrade/",
+      "publisher": "Blockonomi",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s3",
+      "title": "Zcash developers target January 2027 for quantum-resistant payments",
+      "url": "https://thepaypers.com/payments/news/zcash-developers-target-january-2027-for-quantum-resistant-payments",
+      "publisher": "The Paypers",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "last_checked": "2026-11-30",
+  "changelog": [
+    {
+      "date": "2026-11-30",
+      "change": "Initial rating: Planned."
+    }
+  ]
 }

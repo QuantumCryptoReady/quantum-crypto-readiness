@@ -2,11 +2,64 @@
   "id": "dogecoin",
   "name": "Dogecoin",
   "symbol": "DOGE",
-  "status": "unverified",
-  "status_summary": "Not yet checked. The weekly research run will fill this in.",
-  "signature_schemes": [],
-  "facts": [],
-  "sources": [],
-  "last_checked": null,
-  "changelog": []
+  "status": "testing",
+  "status_summary": "Dogecoin Foundation developers reported mainnet experiments attaching post-quantum signatures to transactions, and a draft proposal is under review. This is not a protocol-level change.",
+  "signature_schemes": [
+    {
+      "name": "ECDSA (secp256k1)",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "In April 2026, a Dogecoin Foundation engineer announced experiments that attach post-quantum signatures to ordinary mainnet transactions, with a draft proposal published for review in the libdogecoin repository.",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "text": "Coverage reports a successful experimental transaction on mainnet and quotes the developers saying the work is at an early experimental stage, not full protection.",
+      "sources": [
+        "s2",
+        "s3"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Dogecoin developers start preparing for threat of quantum computers",
+      "url": "https://dlnews.com/articles/defi/dogecoin-developers-prepare-for-quantum-threat",
+      "publisher": "DL News",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s2",
+      "title": "Dogecoin takes first step toward quantum resistance with mainnet test",
+      "url": "https://coinpaper.com/16160/dogecoin-takes-first-step-toward-quantum-resistance-with-mainnet-test",
+      "publisher": "Coinpaper",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s3",
+      "title": "Dogecoin experiments with quantum-resistant transactions",
+      "url": "https://u.today/dogecoin-experiments-with-quantum-resistant-transactions-doge-engineer-weighs-in",
+      "publisher": "U.Today",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "last_checked": "2026-11-30",
+  "changelog": [
+    {
+      "date": "2026-11-30",
+      "change": "Initial rating: Testing."
+    }
+  ]
 }

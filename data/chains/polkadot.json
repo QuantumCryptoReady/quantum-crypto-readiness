@@ -2,11 +2,54 @@
   "id": "polkadot",
   "name": "Polkadot",
   "symbol": "DOT",
-  "status": "unverified",
-  "status_summary": "Not yet checked. The weekly research run will fill this in.",
-  "signature_schemes": [],
-  "facts": [],
-  "sources": [],
-  "last_checked": null,
-  "changelog": []
+  "status": "planned",
+  "status_summary": "A Web3 Foundation roadmap and a draft RFC for hybrid post-quantum accounts exist. No post-quantum signatures are live.",
+  "signature_schemes": [
+    {
+      "name": "sr25519 / Ed25519",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "A Polkadot forum post outlines a post-quantum cryptography roadmap covering consensus, accounts and VRFs.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "text": "A draft RFC proposes hybrid accounts that pair a post-quantum FN-DSA (Falcon) key with an existing sr25519 or Ed25519 key. Its acceptance was not confirmed as of the date checked.",
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Post Quantum Cryptography Roadmap for Polkadot and JAM",
+      "url": "https://forum.polkadot.network/t/post-quantum-cryptography-roadmap-for-polkadot-and-jam/13232",
+      "publisher": "Polkadot forum",
+      "type": "primary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s2",
+      "title": "RFC-0000: Hybrid post-quantum accounts (draft)",
+      "url": "https://polkadot-fellows.github.io/RFCs/new/0000-pq_accounts.html",
+      "publisher": "Polkadot Fellows RFCs",
+      "type": "primary",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "last_checked": "2026-11-30",
+  "changelog": [
+    {
+      "date": "2026-11-30",
+      "change": "Initial rating: Planned."
+    }
+  ]
 }

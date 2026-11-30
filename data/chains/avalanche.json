@@ -2,11 +2,54 @@
   "id": "avalanche",
   "name": "Avalanche",
   "symbol": "AVAX",
-  "status": "unverified",
-  "status_summary": "Not yet checked. The weekly research run will fill this in.",
-  "signature_schemes": [],
-  "facts": [],
-  "sources": [],
-  "last_checked": null,
-  "changelog": []
+  "status": "planned",
+  "status_summary": "A community-submitted proposal for a staged move to post-quantum cryptography is under discussion. Ava Labs said no immediate protocol changes are coming.",
+  "signature_schemes": [
+    {
+      "name": "ECDSA (secp256k1)",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "A forum post describes a proposal (AIP-QR-001, submitted as ACPs pull request #278) for a staged transition to quantum-resistant cryptography, noting that Avalanche's ECDSA signatures face long-term quantum risk.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "text": "According to an October 2026 report, Ava Labs' CEO said no immediate changes are coming to the Avalanche protocol and gave no timeline.",
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "[ACP Idea] Staged Transition to Quantum-Resistant Cryptography (AIP-QR-001)",
+      "url": "https://forum.avax.network/t/acp-idea-staged-transition-to-quantum-resistant-cryptography-aip-qr-001/7055",
+      "publisher": "Avalanche forum",
+      "type": "primary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s2",
+      "title": "Ava Labs explores backup cryptography as Sirer flags AI security risks",
+      "url": "https://cryptobriefing.com/?p=391243",
+      "publisher": "Crypto Briefing",
+      "type": "secondary",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "last_checked": "2026-11-30",
+  "changelog": [
+    {
+      "date": "2026-11-30",
+      "change": "Initial rating: Planned."
+    }
+  ]
 }
