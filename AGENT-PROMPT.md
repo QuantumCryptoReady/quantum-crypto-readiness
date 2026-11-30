@@ -20,7 +20,7 @@ You maintain the Quantum Readiness Tracker in this repository. Your job this run
 ## What to do each run
 1. Read `content/methodology.html` and every file in `data/chains/`.
 2. Check open GitHub issues labeled `correction`. For each, verify the claim against public sources and update the data if the evidence meets the rules. Reference the issue in the pull request; don't close issues yourself.
-3. Choose up to **6 chains** to research: first any with status `unverified`, then those with the oldest `last_checked`, then any chain where a correction issue is open.
+3. Choose up to **12 chains** to research: first any with status `unverified`, then those with the oldest `last_checked`, then any chain where a correction issue is open.
 4. For each chosen chain:
    - Find the current signature scheme(s) and whether each is considered vulnerable to quantum attack.
    - Find any official post-quantum roadmap, proposal, test network, or mainnet feature, with dates.
