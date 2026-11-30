@@ -346,58 +346,63 @@ tbody tr:hover .col-net a .arrow{opacity:1;transform:translateX(2px)}
 .faq-item[open] summary::after{content:"−";color:var(--accent)}
 .faq-item p{margin:0 0 14px;color:var(--muted);font-size:14px;max-width:70ch}
 
-/* Compare Tool — clean 2-3 card layout */
+/* Compare Tool — clean 2-network side-by-side spec sheet */
 .cmp-bar{
   background:var(--surface);border:1px solid var(--line);border-radius:12px;
   padding:16px 18px;margin-bottom:20px;
 }
-.cmp-slots{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px;
+.cmp-pickers{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end;margin-top:12px;
 }
 .cmp-slot label{
   display:block;font:600 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;
   color:var(--muted);margin-bottom:6px;
 }
-.cmp-grid{display:grid;gap:16px}
-.cmp-grid.cols-1{grid-template-columns:minmax(0,520px)}
-.cmp-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.cmp-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.cmp-card{
-  background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent-solid);
-  border-radius:12px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;
+.swap-btn{
+  background:var(--surface-2);border:1px solid var(--line-strong);color:var(--text-2);
+  border-radius:9px;width:38px;height:36px;display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:15px;transition:border-color .15s,color .15s;
 }
-.cmp-card.live_default{border-top-color:var(--s-live_default)}
-.cmp-card.live_optin{border-top-color:var(--s-live_optin)}
-.cmp-card.testing{border-top-color:var(--s-testing)}
-.cmp-card.planned{border-top-color:var(--s-planned)}
-.cmp-card.none{border-top-color:var(--s-none)}
-.cmp-card.unverified{border-top-color:var(--s-unverified)}
-.cmp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px;min-height:66px}
-.cmp-name{font-size:20px;font-weight:750;letter-spacing:-.02em;line-height:1.2;margin:0}
-.cmp-name a{color:var(--text);text-decoration:none}
-.cmp-name a:hover{color:var(--accent)}
-.cmp-sub{font:500 12px/1.3 var(--mono);color:var(--muted);margin-top:3px}
-.cmp-meter{margin:14px 0 18px}
-.cmp-meter-lbl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:6px}
-.cmp-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
-.cmp-step{height:5px;border-radius:99px;background:var(--surface-2)}
-.cmp-step.on.live_default{background:var(--s-live_default)}
-.cmp-step.on.live_optin{background:var(--s-live_optin)}
-.cmp-step.on.testing{background:var(--s-testing)}
-.cmp-step.on.planned{background:var(--s-planned)}
-.cmp-step.on.none{background:var(--s-none)}
-.cmp-section{padding:12px 0;border-top:1px solid var(--line)}
-.cmp-label{
-  font:600 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;
-  color:var(--muted);margin-bottom:7px;
+.swap-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+.vs-sheet{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;
 }
-.cmp-summary{font-size:14px;color:var(--text-2);line-height:1.55;margin:0}
-.cmp-foot{
-  padding-top:14px;margin-top:10px;border-top:1px solid var(--line);
-  display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;
+.vs-row{
+  display:grid;grid-template-columns:180px 1fr 1fr;border-bottom:1px solid var(--line);
 }
-.cmp-foot a{font-weight:600;text-decoration:none}
-.cmp-foot a:hover{text-decoration:underline}
+.vs-row:last-child{border-bottom:0}
+.vs-row.vs-head{background:var(--bg-subtle)}
+.vs-label{
+  padding:15px 16px;font:600 11.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em;
+  color:var(--muted);border-right:1px solid var(--line);display:flex;align-items:flex-start;
+}
+.vs-cell{
+  padding:15px 20px;border-right:1px solid var(--line);font-size:14px;color:var(--text-2);
+}
+.vs-cell:last-child{border-right:0}
+.vs-head .vs-cell{padding:20px;border-top:3px solid var(--accent-solid)}
+.vs-head .vs-cell.live_default{border-top-color:var(--s-live_default)}
+.vs-head .vs-cell.live_optin{border-top-color:var(--s-live_optin)}
+.vs-head .vs-cell.testing{border-top-color:var(--s-testing)}
+.vs-head .vs-cell.planned{border-top-color:var(--s-planned)}
+.vs-head .vs-cell.none{border-top-color:var(--s-none)}
+.vs-head .vs-cell.unverified{border-top-color:var(--s-unverified)}
+.vs-name{font-size:20px;font-weight:750;letter-spacing:-.02em;line-height:1.2;margin:0}
+.vs-name a{color:var(--text);text-decoration:none}
+.vs-name a:hover{color:var(--accent)}
+.vs-sub{font:500 12px/1.3 var(--mono);color:var(--muted);margin:4px 0 12px}
+.vs-meter{margin-top:12px}
+.vs-meter-lbl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:5px}
+.vs-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.vs-step{height:5px;border-radius:99px;background:var(--surface-2)}
+.vs-step.on.live_default{background:var(--s-live_default)}
+.vs-step.on.live_optin{background:var(--s-live_optin)}
+.vs-step.on.testing{background:var(--s-testing)}
+.vs-step.on.planned{background:var(--s-planned)}
+.vs-step.on.none{background:var(--s-none)}
+.vs-dossier{font-weight:600;text-decoration:none}
+.vs-dossier:hover{text-decoration:underline}
 
 .check-list{list-style:none;padding:0;margin:16px 0 20px}
 .check-list li{padding:5px 0 5px 22px;position:relative;color:var(--text-2);font-size:14.5px}
@@ -493,7 +498,7 @@ footer{
   .controls{grid-template-columns:1fr 1fr}
   .search-wrap{grid-column:1 / -1}
   .alerts-box,.foot-grid{grid-template-columns:1fr}
-  .cmp-grid.cols-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vs-row{grid-template-columns:140px 1fr 1fr}
 }
 @media (max-width:760px){
   .wrap{padding:0 16px}
@@ -505,8 +510,15 @@ footer{
   .hero-strip{gap:16px}
   .hmetric{padding-left:16px}
   .hmetric .num{font-size:19px}
-  .controls,.cmp-slots,.cmp-grid.cols-2,.cmp-grid.cols-3{grid-template-columns:1fr}
-  .cmp-head{min-height:0}
+  .controls{grid-template-columns:1fr}
+  .cmp-pickers{grid-template-columns:1fr;gap:8px}
+  .swap-btn{width:100%;height:34px}
+  .vs-row{grid-template-columns:1fr 1fr}
+  .vs-label{grid-column:1 / -1;border-right:0;border-bottom:1px solid var(--line);background:var(--bg-subtle);padding:8px 14px}
+  .vs-head .vs-label{display:none}
+  .vs-cell{padding:12px 13px;font-size:13.5px}
+  .vs-head .vs-cell{padding:14px 13px}
+  .vs-name{font-size:17px}
 
   /* Responsive Card View for Tracker Table: zero horizontal scroll, zero clipped chips */
   .tracker-wrap{border:0;background:transparent;overflow:visible}
@@ -1220,7 +1232,8 @@ def build_chain(c, rank_pos, prev_c, next_c, cfg, preview):
     pager_left = f'<a href="{e(prev_c["id"])}.html">&larr; {e(prev_c["name"])} ({e(prev_c["symbol"])})</a>' if prev_c else "<span></span>"
     pager_right = f'<a href="{e(next_c["id"])}.html">{e(next_c["name"])} ({e(next_c["symbol"])}) &rarr;</a>' if next_c else "<span></span>"
 
-    cmp_ids = ",".join(list(dict.fromkeys([c["id"], "bitcoin", "ethereum", "qrl"]))[:3])
+    other_id = "bitcoin" if c["id"] == "qrl" else "qrl"
+    cmp_ids = f"{c['id']},{other_id}"
     body = f"""<div class="wrap-narrow">
 <div class="chain-top">
   <a href="../index.html">&larr; All networks</a>
@@ -1388,13 +1401,14 @@ def build_compare(chains, vol, stats, cfg, preview):
         options.append(f'<option value="{e(c["id"])}">#{idx} {e(c["name"])} ({e(c["symbol"])})</option>')
 
     opts_html = "".join(options)
-    opt_empty = '<option value="">— Optional 3rd network —</option>' + opts_html
     data_json = json.dumps(data).replace("</", "<\\/")
 
     compare_js = f"""<script>
 (function(){{
   var DATA = {data_json};
-  var sels = [0,1,2].map(function(i){{ return document.getElementById('cmp-sel-' + i); }});
+  var selA = document.getElementById('cmp-sel-0');
+  var selB = document.getElementById('cmp-sel-1');
+  var swapBtn = document.getElementById('cmp-swap');
   var out = document.getElementById('cmp-output');
   var shareBtn = document.getElementById('cmp-copy-url');
   var presetBtns = Array.prototype.slice.call(document.querySelectorAll('[data-preset]'));
@@ -1403,93 +1417,101 @@ def build_compare(chains, vol, stats, cfg, preview):
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }}
 
-  function setDefaults(ids){{
-    sels.forEach(function(sel, i){{ sel.value = (ids[i] && DATA[ids[i]]) ? ids[i] : ''; }});
+  function setPair(a, b){{
+    if(DATA[a]) selA.value = a;
+    if(DATA[b]) selB.value = b;
   }}
 
-  function syncPresetActive(chosen){{
-    var key = chosen.join(',');
-    presetBtns.forEach(function(b){{
-      b.classList.toggle('active', b.getAttribute('data-preset') === key);
+  function syncPresets(a, b){{
+    var key = a + ',' + b;
+    presetBtns.forEach(function(btn){{
+      btn.classList.toggle('active', btn.getAttribute('data-preset') === key);
     }});
+  }}
+
+  function headCell(c){{
+    var steps = [1,2,3,4,5].map(function(n){{
+      return '<div class="vs-step' + (n <= c.stage ? ' on ' + esc(c.status) : '') + '"></div>';
+    }}).join('');
+    return '<div class="vs-cell ' + esc(c.status) + '">' +
+      '<h2 class="vs-name"><a href="chains/' + esc(c.id) + '.html">' + esc(c.name) + '</a></h2>' +
+      '<div class="vs-sub">' + esc(c.symbol) + ' &middot; #' + c.rank + ' by 30d volume</div>' +
+      '<span class="pill ' + esc(c.status) + '">' + esc(c.status_label) + '</span>' +
+      '<div class="vs-meter">' +
+        '<div class="vs-meter-lbl"><span>Migration stage</span><span>' + c.stage + ' / 5</span></div>' +
+        '<div class="vs-steps" aria-hidden="true">' + steps + '</div>' +
+      '</div>' +
+    '</div>';
+  }}
+
+  function row(label, fnA, fnB){{
+    return '<div class="vs-row"><div class="vs-label">' + label + '</div>' +
+      '<div class="vs-cell">' + fnA + '</div>' +
+      '<div class="vs-cell">' + fnB + '</div></div>';
+  }}
+
+  function schemeHtml(c){{
+    return '<div class="scheme-list">' + c.schemes.map(function(s){{
+      var cls = s.vuln ? 'scheme-tag' : 'scheme-tag pq';
+      var pre = s.vuln ? '' : 'PQ · ';
+      return '<span class="' + cls + '" title="' + esc(s.full) + '">' + pre + esc(s.short) + '</span>';
+    }}).join('') + '</div>';
+  }}
+
+  function pqHtml(c){{
+    return c.has_pq
+      ? '<span class="vuln-no">Yes — Post-quantum active or testing</span>'
+      : '<span class="vuln-yes">No — Classical elliptic-curve only</span>';
+  }}
+
+  function srcHtml(c){{
+    return '<strong>' + c.sources_total + ' cited sources</strong> <span class="muted">(' + c.sources_primary + ' primary, ' + c.sources_secondary + ' secondary)</span>';
   }}
 
   function render(pushUrl){{
-    var chosen = [];
-    sels.forEach(function(sel){{
-      var v = sel.value;
-      if(v && DATA[v] && chosen.indexOf(v) === -1) chosen.push(v);
-    }});
-    syncPresetActive(chosen);
+    var a = DATA[selA.value] || DATA['bitcoin'];
+    var b = DATA[selB.value] || DATA['qrl'];
+    syncPresets(a.id, b.id);
     if(pushUrl && window.history && window.history.replaceState){{
       var u = new URL(window.location.href);
-      if(chosen.length) u.searchParams.set('chains', chosen.join(','));
-      else u.searchParams.delete('chains');
+      u.searchParams.set('chains', a.id + ',' + b.id);
       window.history.replaceState(null, '', u.toString());
     }}
-    if(!chosen.length){{
-      out.innerHTML = '<div class="card muted">Select 2 or 3 networks above to compare their post-quantum readiness side by side.</div>';
-      return;
-    }}
-    var cols = chosen.map(function(id){{ return DATA[id]; }});
-    var cards = cols.map(function(c){{
-      var steps = [1,2,3,4,5].map(function(n){{
-        return '<div class="cmp-step' + (n <= c.stage ? ' on ' + esc(c.status) : '') + '"></div>';
-      }}).join('');
-      var schemes = c.schemes.map(function(s){{
-        var cls = s.vuln ? 'scheme-tag' : 'scheme-tag pq';
-        var pre = s.vuln ? '' : 'PQ · ';
-        return '<span class="' + cls + '" title="' + esc(s.full) + '">' + pre + esc(s.short) + '</span>';
-      }}).join('');
-      var pqLine = c.has_pq
-        ? '<span class="vuln-no">Post-quantum scheme active or in testing</span>'
-        : '<span class="vuln-yes">Classical elliptic-curve signatures only</span>';
-      return '<article class="cmp-card ' + esc(c.status) + '">' +
-        '<div>' +
-          '<div class="cmp-head">' +
-            '<div><h2 class="cmp-name"><a href="chains/' + esc(c.id) + '.html">' + esc(c.name) + '</a></h2>' +
-            '<div class="cmp-sub">' + esc(c.symbol) + ' &middot; #' + c.rank + ' by 30d volume</div></div>' +
-            '<span class="pill ' + esc(c.status) + '">' + esc(c.status_label) + '</span>' +
-          '</div>' +
-          '<div class="cmp-meter">' +
-            '<div class="cmp-meter-lbl"><span>Migration stage</span><span>' + c.stage + ' / 5</span></div>' +
-            '<div class="cmp-steps" aria-hidden="true">' + steps + '</div>' +
-          '</div>' +
-          '<div class="cmp-section">' +
-            '<div class="cmp-label">Signature Schemes</div>' +
-            '<div class="scheme-list" style="margin-bottom:8px">' + schemes + '</div>' +
-            '<div style="font-size:13px">' + pqLine + '</div>' +
-          '</div>' +
-          '<div class="cmp-section">' +
-            '<div class="cmp-label">Current Status</div>' +
-            '<p class="cmp-summary">' + esc(c.summary) + '</p>' +
-          '</div>' +
-          '<div class="cmp-section">' +
-            '<div class="cmp-label">Verification</div>' +
-            '<div style="font-size:13px;color:var(--text-2)">' + c.sources_total + ' cited sources <span class="muted">(' + c.sources_primary + ' primary, ' + c.sources_secondary + ' secondary)</span></div>' +
-            '<div class="muted" style="font:500 12px/1.4 var(--mono);margin-top:3px">Checked ' + esc(c.last_checked) + '</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="cmp-foot">' +
-          '<span class="muted">' + c.facts_count + ' cited facts</span>' +
-          '<a href="chains/' + esc(c.id) + '.html">Full dossier &rarr;</a>' +
-        '</div>' +
-      '</article>';
-    }}).join('');
-    out.innerHTML = '<div class="cmp-grid cols-' + cols.length + '">' + cards + '</div>';
+    out.innerHTML = '<div class="vs-sheet">' +
+      '<div class="vs-row vs-head"><div class="vs-label">Network</div>' + headCell(a) + headCell(b) + '</div>' +
+      row('Post-quantum scheme', pqHtml(a), pqHtml(b)) +
+      row('Signature schemes', schemeHtml(a), schemeHtml(b)) +
+      row('Current status', esc(a.summary), esc(b.summary)) +
+      row('Verification', srcHtml(a), srcHtml(b)) +
+      row('Cited facts', a.facts_count + ' sourced facts', b.facts_count + ' sourced facts') +
+      row('Last checked', '<span style="font-family:var(--mono)">' + esc(a.last_checked) + '</span>', '<span style="font-family:var(--mono)">' + esc(b.last_checked) + '</span>') +
+      row('Full dossier', '<a class="vs-dossier" href="chains/' + esc(a.id) + '.html">Read ' + esc(a.name) + ' &rarr;</a>', '<a class="vs-dossier" href="chains/' + esc(b.id) + '.html">Read ' + esc(b.name) + ' &rarr;</a>') +
+    '</div>';
   }}
 
   var params = new URLSearchParams(window.location.search);
   var raw = (params.get('chains') || '').split(',').map(function(x){{ return x.trim().toLowerCase(); }}).filter(function(x){{ return !!DATA[x]; }});
-  var unique = [];
-  raw.forEach(function(x){{ if(unique.indexOf(x) === -1) unique.push(x); }});
-  setDefaults(unique.length ? unique.slice(0, 3) : ['bitcoin', 'ethereum', 'qrl']);
+  var uniq = [];
+  raw.forEach(function(x){{ if(uniq.indexOf(x) === -1) uniq.push(x); }});
+  if(uniq.length >= 2) setPair(uniq[0], uniq[1]);
+  else if(uniq.length === 1) setPair(uniq[0], uniq[0] === 'qrl' ? 'bitcoin' : 'qrl');
+  else setPair('bitcoin', 'qrl');
   render(false);
 
-  sels.forEach(function(sel){{ sel.addEventListener('change', function(){{ render(true); }}); }});
+  selA.addEventListener('change', function(){{ render(true); }});
+  selB.addEventListener('change', function(){{ render(true); }});
+  if(swapBtn){{
+    swapBtn.addEventListener('click', function(){{
+      var tmp = selA.value;
+      selA.value = selB.value;
+      selB.value = tmp;
+      render(true);
+    }});
+  }}
   presetBtns.forEach(function(btn){{
     btn.addEventListener('click', function(){{
-      setDefaults(btn.getAttribute('data-preset').split(','));
+      var pair = btn.getAttribute('data-preset').split(',');
+      setPair(pair[0], pair[1]);
       render(true);
     }});
   }});
@@ -1507,24 +1529,25 @@ def build_compare(chains, vol, stats, cfg, preview):
 }})();
 </script>"""
 
-    body = f"""<div class="eyebrow"><span class="dot"></span><span class="eyebrow-txt">Side-by-Side Technical Comparison &middot; 2 or 3 Networks</span></div>
-<h1>Compare Blockchains</h1>
-<p class="lead">Select 2 or 3 networks to compare transaction signature schemes, migration stage, and primary-source evidence side by side.</p>
+    body = f"""<div class="eyebrow"><span class="dot"></span><span class="eyebrow-txt">Head-to-Head Technical Comparison</span></div>
+<h1>Compare Two Blockchains</h1>
+<p class="lead">Put any two tracked networks side by side to compare signature schemes, migration stage, and primary-source verification.</p>
 
 <section class="cmp-bar" aria-label="Comparison controls">
   <div class="snapshot-head">
     <div class="filter-pills">
-      <button type="button" class="filter-pill" data-preset="bitcoin,ethereum,qrl">BTC &middot; ETH &middot; QRL</button>
       <button type="button" class="filter-pill" data-preset="bitcoin,qrl">BTC vs QRL</button>
-      <button type="button" class="filter-pill" data-preset="near,algorand,starknet">Opt-in PQ (NEAR &middot; ALGO &middot; STRK)</button>
-      <button type="button" class="filter-pill" data-preset="bitcoin,solana,xrp-ledger">BTC &middot; SOL &middot; XRP</button>
+      <button type="button" class="filter-pill" data-preset="bitcoin,ethereum">BTC vs ETH</button>
+      <button type="button" class="filter-pill" data-preset="ethereum,solana">ETH vs SOL</button>
+      <button type="button" class="filter-pill" data-preset="near,algorand">NEAR vs Algorand</button>
+      <button type="button" class="filter-pill" data-preset="bitcoin,monero">BTC vs Monero</button>
     </div>
     <button id="cmp-copy-url" class="copy-btn" type="button">Copy link</button>
   </div>
-  <div class="cmp-slots">
-    <div class="cmp-slot"><label for="cmp-sel-0">Network 1</label><select id="cmp-sel-0" class="select-input">{opts_html}</select></div>
-    <div class="cmp-slot"><label for="cmp-sel-1">Network 2</label><select id="cmp-sel-1" class="select-input">{opts_html}</select></div>
-    <div class="cmp-slot"><label for="cmp-sel-2">Network 3 (optional)</label><select id="cmp-sel-2" class="select-input">{opt_empty}</select></div>
+  <div class="cmp-pickers">
+    <div class="cmp-slot"><label for="cmp-sel-0">Network A</label><select id="cmp-sel-0" class="select-input">{opts_html}</select></div>
+    <button id="cmp-swap" class="swap-btn" type="button" title="Swap networks" aria-label="Swap networks">&#8644;</button>
+    <div class="cmp-slot"><label for="cmp-sel-1">Network B</label><select id="cmp-sel-1" class="select-input">{opts_html}</select></div>
   </div>
 </section>
 
@@ -1535,7 +1558,7 @@ def build_compare(chains, vol, stats, cfg, preview):
 
     return layout(
         f"Compare Networks | {cfg['site_name']}", body, cfg, 0, preview,
-        description="Compare post-quantum signature readiness, cryptographic schemes, and primary sources across 2 or 3 blockchains side by side.",
+        description="Compare post-quantum signature readiness, cryptographic schemes, and primary sources between any two blockchains side by side.",
         rel_url="compare.html", active_nav="compare"
     )
 
@@ -1623,7 +1646,7 @@ def build_llms_txt(chains, vol, stats, cfg):
         "",
         "## Core Pages",
         f"- [Tracker]({base}/index.html): Interactive table of all {stats['chain_count']} networks ordered by 30-day trading volume.",
-        f"- [Compare Networks]({base}/compare.html): Side-by-side technical comparison of 2 or 3 blockchains.",
+        f"- [Compare Networks]({base}/compare.html): Head-to-head side-by-side comparison of any two blockchains.",
         f"- [Quantum Exposure Guide]({base}/guide.html): Plain-English explanation of Shor vs. Grover, exposed public keys, and NIST PQC schemes.",
         f"- [How We Rate]({base}/methodology.html): Evidence rules, status definitions, and independence policy.",
         f"- [Change Log]({base}/changelog.html): Chronological log of rating updates.",
