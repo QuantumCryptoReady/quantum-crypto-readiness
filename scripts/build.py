@@ -58,126 +58,117 @@ BRAND_SVG = (
 
 CSS = """
 :root{
-  --bg:#090c12;--bg-subtle:#0e131d;--surface:#121824;--surface-2:#182030;--surface-hover:#1e283b;
-  --text:#f8fafc;--text-2:#d5dfec;--muted:#9eb0c8;--line:#222c3e;--line-strong:#34435c;
-  --accent:#818cf8;--accent-solid:#6366f1;--accent-hover:#4f46e5;--accent-soft:rgba(99,102,241,.15);
+  --bg:#090c12;--bg-subtle:#0d1119;--surface:#111621;--surface-2:#171e2c;--surface-hover:#1c2536;
+  --text:#f8fafc;--text-2:#cbd5e1;--muted:#94a3b8;--line:#1f293b;--line-strong:#314058;
+  --accent:#818cf8;--accent-solid:#6366f1;--accent-hover:#4f46e5;--accent-soft:rgba(99,102,241,.13);
   --warn-bg:#332609;--warn-text:#fde68a;--warn-border:#6b4f12;
-  --s-live_default:#34d399;--s-live_default-bg:rgba(52,211,153,.12);
-  --s-live_optin:#2dd4bf;--s-live_optin-bg:rgba(45,212,191,.12);
-  --s-testing:#60a5fa;--s-testing-bg:rgba(96,165,250,.12);
-  --s-planned:#fbbf24;--s-planned-bg:rgba(251,191,36,.12);
-  --s-none:#f87171;--s-none-bg:rgba(248,113,113,.12);
+  --s-live_default:#34d399;--s-live_default-bg:rgba(52,211,153,.11);
+  --s-live_optin:#2dd4bf;--s-live_optin-bg:rgba(45,212,191,.11);
+  --s-testing:#60a5fa;--s-testing-bg:rgba(96,165,250,.11);
+  --s-planned:#fbbf24;--s-planned-bg:rgba(251,191,36,.11);
+  --s-none:#f87171;--s-none-bg:rgba(248,113,113,.11);
   --s-unverified:#94a3b8;--s-unverified-bg:rgba(148,163,184,.12);
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --shadow:0 14px 36px rgba(0,0,0,.35);
-  --grid-dot:rgba(148,163,184,.11);
 }
 :root[data-theme="light"]{
-  --bg:#f8fafc;--bg-subtle:#f1f5f9;--surface:#ffffff;--surface-2:#f1f5f9;--surface-hover:#eef2f7;
-  --text:#0f172a;--text-2:#334155;--muted:#526177;--line:#e2e8f0;--line-strong:#cbd5e1;
-  --accent:#4f46e5;--accent-solid:#4f46e5;--accent-hover:#4338ca;--accent-soft:rgba(79,70,229,.09);
+  --bg:#f8fafc;--bg-subtle:#f1f5f9;--surface:#ffffff;--surface-2:#f1f5f9;--surface-hover:#f1f5f9;
+  --text:#0f172a;--text-2:#334155;--muted:#64748b;--line:#e2e8f0;--line-strong:#cbd5e1;
+  --accent:#4f46e5;--accent-solid:#4f46e5;--accent-hover:#4338ca;--accent-soft:rgba(79,70,229,.08);
   --warn-bg:#fef3c7;--warn-text:#78350f;--warn-border:#f59e0b;
-  --s-live_default:#059669;--s-live_default-bg:rgba(5,150,105,.1);
-  --s-live_optin:#0d9488;--s-live_optin-bg:rgba(13,148,136,.1);
-  --s-testing:#2563eb;--s-testing-bg:rgba(37,99,235,.09);
-  --s-planned:#b45309;--s-planned-bg:rgba(180,83,9,.1);
-  --s-none:#dc2626;--s-none-bg:rgba(220,38,38,.09);
+  --s-live_default:#059669;--s-live_default-bg:rgba(5,150,105,.09);
+  --s-live_optin:#0d9488;--s-live_optin-bg:rgba(13,148,136,.09);
+  --s-testing:#2563eb;--s-testing-bg:rgba(37,99,235,.08);
+  --s-planned:#b45309;--s-planned-bg:rgba(180,83,9,.09);
+  --s-none:#dc2626;--s-none-bg:rgba(220,38,38,.08);
   --s-unverified:#64748b;--s-unverified-bg:rgba(100,116,139,.1);
-  --shadow:0 10px 26px rgba(15,23,42,.06);
-  --grid-dot:rgba(15,23,42,.07);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0;color:var(--text);
   background-color:var(--bg);
-  background-image:
-    radial-gradient(ellipse 80% 420px at 50% -110px,rgba(99,102,241,.16),transparent 70%),
-    radial-gradient(ellipse 45% 280px at 85% 0,rgba(52,211,153,.09),transparent 65%),
-    radial-gradient(var(--grid-dot) 1px,transparent 1px);
-  background-size:100% 100%,100% 100%,24px 24px;
-  background-repeat:no-repeat,no-repeat,repeat;
-  font:15.5px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;
+  background-image:radial-gradient(ellipse 70% 340px at 50% -130px,rgba(99,102,241,.13),transparent 72%);
+  background-repeat:no-repeat;
+  font:15px/1.62 system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;
   -webkit-font-smoothing:antialiased;
 }
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--text)}
-.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-.wrap-narrow{max-width:860px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.wrap-narrow{max-width:820px}
 header.site{
   position:sticky;top:0;z-index:40;
   border-bottom:1px solid var(--line);
-  background:color-mix(in srgb,var(--surface) 88%,transparent);
-  backdrop-filter:blur(12px);
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:blur(14px);
 }
 header.site .wrap{
-  display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;
-  padding-top:11px;padding-bottom:11px;
+  display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;
+  padding-top:12px;padding-bottom:12px;
 }
 .brand{
   display:inline-flex;align-items:center;gap:10px;
-  font-weight:700;font-size:15.5px;letter-spacing:-.015em;text-decoration:none;color:var(--text);
+  font-weight:700;font-size:15px;letter-spacing:-.015em;text-decoration:none;color:var(--text);
 }
 .brand:hover{color:var(--text)}
 .brand-mark{flex-shrink:0}
-nav.main-nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+nav.main-nav{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
 nav.main-nav a{
-  font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;
-  padding:5px 9px;border-radius:8px;transition:color .15s,background .15s;white-space:nowrap;
+  font-size:13.5px;font-weight:500;color:var(--muted);text-decoration:none;
+  padding:6px 10px;border-radius:8px;transition:color .15s,background .15s;white-space:nowrap;
 }
-nav.main-nav a:hover,nav.main-nav a[aria-current="page"]{color:var(--text);background:var(--surface-2)}
+nav.main-nav a:hover,nav.main-nav a[aria-current="page"]{color:var(--text);background:var(--surface)}
 nav.main-nav a.nav-pro{
-  color:var(--accent);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);
-  font-weight:600;padding:5px 11px;
+  color:var(--text);background:var(--surface);border:1px solid var(--line-strong);
+  font-weight:600;padding:5px 11px;margin-left:4px;
 }
-nav.main-nav a.nav-pro:hover{background:var(--accent-solid);color:#fff;border-color:var(--accent-solid)}
+nav.main-nav a.nav-pro:hover{border-color:var(--accent);color:var(--accent)}
 .theme-btn{
-  background:var(--surface-2);color:var(--text-2);border:1px solid var(--line);
-  border-radius:8px;padding:5px 10px;font-size:13px;font-weight:500;cursor:pointer;line-height:1.2;
-  transition:border-color .15s,color .15s;
+  background:transparent;color:var(--muted);border:1px solid var(--line);
+  border-radius:8px;padding:5px 9px;font-size:12.5px;font-weight:500;cursor:pointer;line-height:1.2;
+  transition:border-color .15s,color .15s;margin-left:2px;
 }
 .theme-btn:hover{border-color:var(--line-strong);color:var(--text)}
 
-main{padding:24px 0 56px}
-h1{font-size:clamp(24px,3.4vw,36px);line-height:1.15;letter-spacing:-.025em;margin:0 0 10px}
-h2{font-size:clamp(20px,2.4vw,24px);letter-spacing:-.015em;margin:32px 0 12px;line-height:1.25}
-h3{font-size:17px;margin:20px 0 8px;line-height:1.35}
+main{padding:32px 0 64px}
+h1{font-size:clamp(26px,3.6vw,36px);line-height:1.15;letter-spacing:-.03em;margin:0 0 10px;font-weight:750}
+h2{font-size:clamp(19px,2.2vw,22px);letter-spacing:-.018em;margin:36px 0 12px;line-height:1.25}
+h3{font-size:16px;margin:20px 0 8px;line-height:1.35}
 p{margin:0 0 14px}
-.lead{color:var(--muted);font-size:16.5px;line-height:1.55;margin:0 0 16px;max-width:56em}
+.lead{color:var(--muted);font-size:16px;line-height:1.6;margin:0 0 20px;max-width:56em}
 .eyebrow{
   display:inline-flex;align-items:center;gap:8px;
-  font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--text-2);
-  background:var(--surface);border:1px solid var(--line);border-radius:99px;
-  padding:4px 12px;margin-bottom:12px;max-width:100%;
+  font:500 12.5px/1.3 var(--mono);color:var(--muted);
+  margin-bottom:10px;
 }
 .eyebrow .dot{width:7px;height:7px;border-radius:99px;background:var(--s-live_default);flex-shrink:0}
 .eyebrow .eyebrow-txt{line-height:1.35}
 
-.hero-grid{
-  display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.85fr);gap:16px 26px;
-  align-items:center;margin-bottom:18px;
+.hero-head{
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 32px;
+  padding-bottom:22px;margin-bottom:20px;border-bottom:1px solid var(--line);
 }
-.hero-grid h1{font-size:clamp(24px,3vw,33px);margin-bottom:8px}
-.hero-grid .lead{font-size:15.5px;margin-bottom:0}
-.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.hstat{
-  background:color-mix(in srgb,var(--surface) 92%,transparent);border:1px solid var(--line);
-  border-radius:11px;padding:10px 13px;
+.hero-copy{max-width:650px}
+.hero-copy h1{font-size:clamp(24px,3.1vw,32px);margin-bottom:8px}
+.hero-copy .lead{font-size:15px;margin-bottom:0}
+.hero-strip{
+  display:flex;align-items:center;gap:22px;flex-shrink:0;
 }
-.hstat .num{
-  font:800 22px/1.1 var(--mono);letter-spacing:-.02em;color:var(--text);
-}
-.hstat .num.em{color:var(--s-live_default)}
-.hstat .lbl{font-size:12px;color:var(--muted);margin-top:3px;font-weight:500}
+.hmetric{padding-left:22px;border-left:1px solid var(--line)}
+.hmetric:first-child{padding-left:0;border-left:0}
+.hmetric .num{font:700 22px/1.1 var(--mono);color:var(--text);letter-spacing:-.02em}
+.hmetric .num.em{color:var(--s-live_default)}
+.hmetric .lbl{font-size:12px;color:var(--muted);margin-top:4px;white-space:nowrap}
 
 .notice{
   background:var(--warn-bg);color:var(--warn-text);border:1px solid var(--warn-border);
-  border-radius:12px;padding:12px 16px;font-size:14.5px;margin:0 0 18px;
+  border-radius:10px;padding:12px 16px;font-size:14px;margin:0 0 20px;
 }
 
-.deck,.snapshot{
-  background:var(--surface);border:1px solid var(--line);border-radius:14px;
-  padding:15px 17px;margin:0 0 14px;box-shadow:var(--shadow);
+.deck{margin:0 0 16px}
+.snapshot{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;margin:0 0 18px;
 }
 .snapshot-head{
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;
@@ -185,7 +176,7 @@ p{margin:0 0 14px}
 }
 .snapshot-head strong{color:var(--text);font-size:13.5px}
 .bar-track{
-  display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--surface-2);
+  display:flex;height:6px;border-radius:99px;overflow:hidden;background:var(--surface-2);
   gap:2px;margin-bottom:12px;
 }
 .bar-seg{height:100%;min-width:6px;transition:opacity .15s}
@@ -199,41 +190,40 @@ p{margin:0 0 14px}
 .filter-pills{display:flex;flex-wrap:wrap;gap:6px}
 .filter-pill{
   display:inline-flex;align-items:center;gap:6px;
-  font:600 12.5px/1.2 inherit;padding:5px 11px;border-radius:99px;
-  background:var(--surface-2);color:var(--text-2);border:1px solid var(--line);
+  font:500 12.5px/1.2 inherit;padding:5px 11px;border-radius:99px;
+  background:var(--surface);color:var(--text-2);border:1px solid var(--line);
   cursor:pointer;transition:all .15s;
 }
-.filter-pill:hover{border-color:var(--line-strong);background:var(--surface-hover)}
+.filter-pill:hover{border-color:var(--line-strong);background:var(--surface-2)}
 .filter-pill .swatch{width:7px;height:7px;border-radius:99px;display:inline-block;flex-shrink:0}
-.filter-pill .cnt{color:var(--muted);font:700 12px/1 var(--mono)}
+.filter-pill .cnt{color:var(--muted);font:600 11.5px/1 var(--mono)}
 .filter-pill.active{
-  border-color:var(--accent-solid);background:var(--accent-soft);color:var(--text);
+  border-color:var(--accent-solid);background:var(--accent-soft);color:var(--text);font-weight:600;
 }
 .filter-pill.active .cnt{color:var(--accent)}
 
-.deck-divider{border:0;border-top:1px solid var(--line);margin:12px 0}
 .controls{
   display:grid;grid-template-columns:minmax(220px,1fr) auto auto;gap:8px;
-  align-items:center;
+  align-items:center;margin-top:12px;
 }
 .search-wrap{position:relative}
 .search-input,.select-input{
-  width:100%;background:var(--bg-subtle);color:var(--text);border:1px solid var(--line-strong);
-  border-radius:9px;padding:8px 12px;font:14px/1.3 inherit;
+  width:100%;background:var(--surface);color:var(--text);border:1px solid var(--line);
+  border-radius:9px;padding:8px 12px;font:13.5px/1.3 inherit;
   transition:border-color .15s,background .15s;
 }
-.search-input::placeholder{color:var(--muted);opacity:.85}
+.search-input::placeholder{color:var(--muted)}
 .search-input{padding-right:32px}
-.search-input:focus,.select-input:focus{outline:none;border-color:var(--accent-solid);background:var(--bg)}
+.search-input:focus,.select-input:focus{outline:none;border-color:var(--accent-solid)}
 .search-clear{
   position:absolute;right:7px;top:50%;transform:translateY(-50%);
-  background:transparent;border:0;color:var(--muted);font-size:18px;cursor:pointer;
+  background:transparent;border:0;color:var(--muted);font-size:17px;cursor:pointer;
   padding:2px 6px;display:none;
 }
 .search-clear.show{display:block}
 .results-meta{
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
-  font-size:13px;color:var(--muted);margin-top:10px;
+  font-size:12.5px;color:var(--muted);margin-top:10px;
 }
 .reset-btn{
   background:transparent;border:1px solid var(--line-strong);color:var(--text-2);
@@ -243,42 +233,42 @@ p{margin:0 0 14px}
 .reset-btn:hover{border-color:var(--accent);color:var(--accent)}
 
 .table-scroll{
-  overflow-x:auto;border:1px solid var(--line);border-radius:14px;
-  background:var(--surface);box-shadow:var(--shadow);
+  overflow-x:auto;border:1px solid var(--line);border-radius:12px;
+  background:var(--surface);
 }
 table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
 th{
-  font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
-  color:var(--muted);background:var(--bg-subtle);white-space:nowrap;
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);background:var(--bg-subtle);white-space:nowrap;padding-top:11px;padding-bottom:11px;
 }
 th.sortable{cursor:pointer;user-select:none}
 th.sortable:hover{color:var(--text)}
-th.sortable::after{content:" ↕";opacity:.4;font-size:11px}
+th.sortable::after{content:" ↕";opacity:.35;font-size:10.5px}
 th.sortable[data-dir="asc"]::after{content:" ↑";opacity:1;color:var(--accent)}
 th.sortable[data-dir="desc"]::after{content:" ↓";opacity:1;color:var(--accent)}
 tbody tr{transition:background .12s}
 tbody tr[data-href]{cursor:pointer}
 tbody tr:hover{background:var(--surface-hover)}
 tr:last-child td{border-bottom:0}
-.col-rank{width:54px;color:var(--muted);font:600 12.5px/1.4 var(--mono)}
+.col-rank{width:50px;color:var(--muted);font:500 12.5px/1.4 var(--mono)}
 .col-net{min-width:155px}
-.col-net a{font-weight:700;text-decoration:none;color:var(--text);display:inline-flex;align-items:center;gap:5px}
+.col-net a{font-weight:650;text-decoration:none;color:var(--text);display:inline-flex;align-items:center;gap:5px}
 .col-net a .arrow{opacity:0;color:var(--accent);font-size:13px;transition:opacity .15s,transform .15s}
 tbody tr:hover .col-net a{color:var(--accent)}
 tbody tr:hover .col-net a .arrow{opacity:1;transform:translateX(2px)}
-.ticker{display:inline-block;font:600 11.5px/1.2 var(--mono);color:var(--muted);margin-top:3px;letter-spacing:.03em}
-.rank-inline{display:none;font:600 11px/1 var(--mono);color:var(--muted);margin-left:6px}
+.ticker{display:inline-block;font:500 11.5px/1.2 var(--mono);color:var(--muted);margin-top:3px;letter-spacing:.03em}
+.rank-inline{display:none;font:500 11px/1 var(--mono);color:var(--muted);margin-left:6px}
 .col-status{white-space:nowrap}
-.col-schemes{min-width:165px}
-.col-summary{min-width:250px;color:var(--text-2);line-height:1.5}
-.col-checked{white-space:nowrap;font:500 12.5px/1.4 var(--mono);color:var(--text-2)}
+.col-schemes{min-width:160px}
+.col-summary{min-width:250px;color:var(--text-2);line-height:1.52}
+.col-checked{white-space:nowrap;font:500 12px/1.4 var(--mono);color:var(--text-2)}
 .src-mini{display:block;font:500 11.5px/1.3 system-ui,sans-serif;color:var(--muted);margin-top:3px}
 
 .pill{
   display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
   font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;
-  border:1px solid currentColor;
+  border:1px solid color-mix(in srgb,currentColor 45%,transparent);
 }
 .pill.live_default{color:var(--s-live_default);background:var(--s-live_default-bg)}
 .pill.live_optin{color:var(--s-live_optin);background:var(--s-live_optin-bg)}
@@ -290,33 +280,33 @@ tbody tr:hover .col-net a .arrow{opacity:1;transform:translateX(2px)}
 .scheme-list{display:flex;flex-wrap:wrap;gap:5px}
 .scheme-tag{
   display:inline-flex;align-items:center;gap:4px;font:500 11.5px/1.25 var(--mono);
-  padding:3px 7px;border-radius:6px;background:var(--surface-2);
-  border:1px solid var(--line-strong);color:var(--text-2);white-space:nowrap;
+  padding:2.5px 7px;border-radius:6px;background:var(--bg-subtle);
+  border:1px solid var(--line);color:var(--text-2);white-space:nowrap;
 }
 .scheme-tag.pq{
   color:var(--s-live_default);background:var(--s-live_default-bg);
-  border-color:color-mix(in srgb,var(--s-live_default) 45%,transparent);font-weight:700;
+  border-color:color-mix(in srgb,var(--s-live_default) 40%,transparent);font-weight:600;
 }
 .vuln-yes{color:var(--s-none);font-weight:600}
 .vuln-no{color:var(--s-live_default);font-weight:600}
 
 .muted{color:var(--muted)}
 .card{
-  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
   padding:20px 22px;margin:18px 0;
 }
 .card-accent{
-  border-color:color-mix(in srgb,var(--accent-solid) 45%,var(--line));
-  background:linear-gradient(135deg,color-mix(in srgb,var(--accent-soft) 75%,var(--surface)),var(--surface));
+  border-color:color-mix(in srgb,var(--accent-solid) 40%,var(--line));
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent-soft) 55%,var(--surface)),var(--surface));
 }
-.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:18px 0}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin:18px 0}
 .card-grid .card{margin:0}
 
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   background:var(--accent-solid);color:#fff;text-decoration:none;font-weight:600;
-  font-size:14.5px;padding:10px 18px;border-radius:10px;border:1px solid transparent;
-  cursor:pointer;transition:background .15s,transform .1s;
+  font-size:14px;padding:9px 16px;border-radius:9px;border:1px solid transparent;
+  cursor:pointer;transition:background .15s;
 }
 .btn:hover{background:var(--accent-hover);color:#fff}
 .btn-secondary{
@@ -326,47 +316,93 @@ tbody tr:hover .col-net a .arrow{opacity:1;transform:translateX(2px)}
 .btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 
 .alerts-box{
-  display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:center;
-  background:var(--surface);border:1px solid var(--line);border-radius:14px;
-  padding:22px 24px;margin:24px 0;
+  display:grid;grid-template-columns:1.25fr 1fr;gap:18px 28px;align-items:center;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:22px 24px;margin:28px 0 24px;
 }
-.alerts-box h2{margin:0 0 6px;font-size:19px}
-.alerts-box p{margin:0;color:var(--muted);font-size:14.5px}
+.alerts-box h2{margin:0 0 6px;font-size:17.5px}
+.alerts-box p{margin:0;color:var(--muted);font-size:14px}
 .alerts-form{display:flex;flex-wrap:wrap;gap:8px}
 .alerts-form input[type="email"]{
-  flex:1 1 200px;background:var(--bg);color:var(--text);border:1px solid var(--line-strong);
-  border-radius:10px;padding:10px 13px;font:14.5px/1.3 inherit;
+  flex:1 1 190px;background:var(--bg);color:var(--text);border:1px solid var(--line-strong);
+  border-radius:9px;padding:9px 12px;font:14px/1.3 inherit;
 }
 .alerts-form input[type="email"]:focus{outline:none;border-color:var(--accent-solid)}
-.alerts-meta{font-size:12.5px;color:var(--muted);margin-top:8px;width:100%}
+.alerts-meta{font-size:12px;color:var(--muted);margin-top:7px;width:100%}
 
-.pro-banner{
-  display:grid;grid-template-columns:1.35fr auto;gap:18px 24px;align-items:center;
-  border-radius:14px;padding:22px 24px;margin:22px 0;
-  border:1px solid color-mix(in srgb,var(--accent-solid) 45%,var(--line));
-  background:linear-gradient(135deg,color-mix(in srgb,var(--accent-soft) 90%,var(--surface)),var(--surface));
-}
-.pro-banner h2{margin:0 0 8px;font-size:20px}
-.pro-banner p{margin:0;color:var(--text-2);font-size:14.5px;max-width:58ch}
 .pro-kicker{
-  display:inline-block;font-size:11.5px;font-weight:700;text-transform:uppercase;
+  display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;
   letter-spacing:.08em;color:var(--accent);margin-bottom:6px;
 }
 
-.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin:24px 0}
-.price-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:16px;
-  padding:26px;display:flex;flex-direction:column;justify-content:space-between;
+.faq-list{border-top:1px solid var(--line);margin-top:14px}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item summary{
+  list-style:none;cursor:pointer;padding:14px 0;font-weight:600;font-size:14.5px;color:var(--text);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
 }
-.price-card.featured{
-  border-color:var(--accent-solid);box-shadow:0 0 0 1px var(--accent-solid),var(--shadow);
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";color:var(--muted);font:500 18px/1 var(--mono);flex-shrink:0}
+.faq-item[open] summary::after{content:"−";color:var(--accent)}
+.faq-item p{margin:0 0 14px;color:var(--muted);font-size:14px;max-width:70ch}
+
+/* Compare Tool — clean 2-3 card layout */
+.cmp-bar{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;margin-bottom:20px;
 }
-.price-amount{font-size:38px;font-weight:800;letter-spacing:-.03em;margin:10px 0 4px;line-height:1.1}
-.price-term{font-size:14px;color:var(--muted);font-weight:500}
-.check-list{list-style:none;padding:0;margin:18px 0 22px}
-.check-list li{padding:6px 0 6px 24px;position:relative;color:var(--text-2);font-size:14.5px}
+.cmp-slots{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px;
+}
+.cmp-slot label{
+  display:block;font:600 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);margin-bottom:6px;
+}
+.cmp-grid{display:grid;gap:16px}
+.cmp-grid.cols-1{grid-template-columns:minmax(0,520px)}
+.cmp-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cmp-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cmp-card{
+  background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent-solid);
+  border-radius:12px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.cmp-card.live_default{border-top-color:var(--s-live_default)}
+.cmp-card.live_optin{border-top-color:var(--s-live_optin)}
+.cmp-card.testing{border-top-color:var(--s-testing)}
+.cmp-card.planned{border-top-color:var(--s-planned)}
+.cmp-card.none{border-top-color:var(--s-none)}
+.cmp-card.unverified{border-top-color:var(--s-unverified)}
+.cmp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px;min-height:66px}
+.cmp-name{font-size:20px;font-weight:750;letter-spacing:-.02em;line-height:1.2;margin:0}
+.cmp-name a{color:var(--text);text-decoration:none}
+.cmp-name a:hover{color:var(--accent)}
+.cmp-sub{font:500 12px/1.3 var(--mono);color:var(--muted);margin-top:3px}
+.cmp-meter{margin:14px 0 18px}
+.cmp-meter-lbl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.cmp-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.cmp-step{height:5px;border-radius:99px;background:var(--surface-2)}
+.cmp-step.on.live_default{background:var(--s-live_default)}
+.cmp-step.on.live_optin{background:var(--s-live_optin)}
+.cmp-step.on.testing{background:var(--s-testing)}
+.cmp-step.on.planned{background:var(--s-planned)}
+.cmp-step.on.none{background:var(--s-none)}
+.cmp-section{padding:12px 0;border-top:1px solid var(--line)}
+.cmp-label{
+  font:600 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);margin-bottom:7px;
+}
+.cmp-summary{font-size:14px;color:var(--text-2);line-height:1.55;margin:0}
+.cmp-foot{
+  padding-top:14px;margin-top:10px;border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;
+}
+.cmp-foot a{font-weight:600;text-decoration:none}
+.cmp-foot a:hover{text-decoration:underline}
+
+.check-list{list-style:none;padding:0;margin:16px 0 20px}
+.check-list li{padding:5px 0 5px 22px;position:relative;color:var(--text-2);font-size:14.5px}
 .check-list li::before{
-  content:"✓";position:absolute;left:0;top:6px;color:var(--s-live_default);font-weight:800;
+  content:"✓";position:absolute;left:0;top:5px;color:var(--s-live_default);font-weight:800;
 }
 
 .chain-top{
@@ -375,47 +411,51 @@ tbody tr:hover .col-net a .arrow{opacity:1;transform:translateX(2px)}
 }
 .chain-meta-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .rank-badge{
-  font:600 12px/1.2 var(--mono);color:var(--text-2);background:var(--surface);
+  font:500 12px/1.2 var(--mono);color:var(--text-2);background:var(--surface);
   border:1px solid var(--line);padding:4px 10px;border-radius:99px;
 }
 .copy-btn{
   background:var(--surface);border:1px solid var(--line-strong);color:var(--text-2);
-  border-radius:8px;padding:5px 10px;font:600 12.5px/1.2 inherit;cursor:pointer;
+  border-radius:8px;padding:5px 10px;font:600 12px/1.2 inherit;cursor:pointer;
 }
 .copy-btn:hover{border-color:var(--accent);color:var(--accent)}
-.status-hero{border-left:4px solid var(--accent-solid)}
+.status-hero{border-left:3px solid var(--accent-solid)}
 .status-hero.live_default{border-left-color:var(--s-live_default)}
 .status-hero.live_optin{border-left-color:var(--s-live_optin)}
 .status-hero.testing{border-left-color:var(--s-testing)}
 .status-hero.planned{border-left-color:var(--s-planned)}
 .status-hero.none{border-left-color:var(--s-none)}
 .status-hero.unverified{border-left-color:var(--s-unverified)}
+.chain-actions{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px 0;border-top:1px solid var(--line);margin-top:24px;
+}
 
 .facts li{margin-bottom:11px;color:var(--text-2)}
 sup a{text-decoration:none;font-weight:600;padding:0 1px}
 .sources{list-style:none;padding:0;margin:0}
 .sources li{
-  padding:10px 12px;border-bottom:1px solid var(--line);font-size:14.5px;border-radius:8px;
+  padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px;border-radius:8px;
 }
 .sources li:last-child{border-bottom:0}
 .sources li:target{background:var(--accent-soft)}
 .src-badge{
-  display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
-  padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:middle;
+  display:inline-block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+  padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:middle;
 }
 .src-badge.primary{color:var(--s-testing);background:var(--s-testing-bg)}
 .src-badge.secondary{color:var(--muted);background:var(--surface-2);border:1px solid var(--line)}
 
 .pager{
   display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
-  margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;
+  margin-top:24px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;
 }
 .pager a{text-decoration:none;font-weight:600}
 .pager a:hover{text-decoration:underline}
 
 .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0}
 .kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px}
-.kpi .num{font:800 26px/1.1 var(--mono);letter-spacing:-.02em}
+.kpi .num{font:700 24px/1.1 var(--mono);letter-spacing:-.02em}
 .kpi .lbl{font-size:12.5px;color:var(--muted);margin-top:4px}
 
 .firewall-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}
@@ -429,47 +469,53 @@ code{
   background:var(--surface-2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;
 }
 pre{
-  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;
   padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.5;
 }
 pre code{background:none;border:0;padding:0}
 
 footer{
   border-top:1px solid var(--line);background:var(--bg-subtle);
-  padding:28px 0 44px;color:var(--muted);font-size:13.5px;
+  padding:32px 0 44px;color:var(--muted);font-size:13px;
 }
-footer p{margin:7px 0}
-footer a{color:var(--text-2);text-decoration:none}
-footer a:hover{color:var(--accent);text-decoration:underline}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px 40px;align-items:start}
+.foot-brand{font-weight:700;color:var(--text);font-size:14.5px;margin-bottom:8px}
+.foot-links{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
+.foot-col-title{
+  font:600 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;
+  color:var(--text-2);margin-bottom:8px;
+}
+.foot-col a{display:block;color:var(--muted);text-decoration:none;padding:3px 0;font-size:13px}
+.foot-col a:hover{color:var(--text)}
 
 @media (max-width:900px){
-  .hero-grid{grid-template-columns:1fr;gap:14px}
-  .hero-stats{grid-template-columns:repeat(4,1fr)}
+  .hero-head{align-items:flex-start}
   .controls{grid-template-columns:1fr 1fr}
   .search-wrap{grid-column:1 / -1}
-  .alerts-box,.pro-banner{grid-template-columns:1fr}
+  .alerts-box,.foot-grid{grid-template-columns:1fr}
+  .cmp-grid.cols-3{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:760px){
-  .wrap{padding:0 14px}
+  .wrap{padding:0 16px}
   header.site{position:static}
   header.site .wrap{padding-top:10px;padding-bottom:10px;gap:8px 12px}
-  nav.main-nav{gap:4px}
+  nav.main-nav{gap:2px 4px}
   nav.main-nav a{font-size:13px;padding:4px 7px}
-  main{padding:16px 0 44px}
-  .hero-stats{grid-template-columns:repeat(2,1fr)}
-  .hstat{padding:8px 11px}
-  .hstat .num{font-size:19px}
-  .deck{padding:13px 14px}
-  .controls{grid-template-columns:1fr}
+  main{padding:18px 0 48px}
+  .hero-strip{gap:16px}
+  .hmetric{padding-left:16px}
+  .hmetric .num{font-size:19px}
+  .controls,.cmp-slots,.cmp-grid.cols-2,.cmp-grid.cols-3{grid-template-columns:1fr}
+  .cmp-head{min-height:0}
 
   /* Responsive Card View for Tracker Table: zero horizontal scroll, zero clipped chips */
-  .tracker-wrap{border:0;background:transparent;box-shadow:none;overflow:visible}
+  .tracker-wrap{border:0;background:transparent;overflow:visible}
   #tracker-table,#tracker-table tbody{display:block;width:100%}
   #tracker-table thead{display:none}
   #tracker-table tbody tr[data-id]{
     display:grid;grid-template-columns:1fr auto;gap:8px 12px;
-    background:var(--surface);border:1px solid var(--line);border-radius:13px;
-    padding:14px;margin-bottom:10px;box-shadow:0 4px 16px rgba(0,0,0,.18);
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:14px;margin-bottom:10px;
   }
   #tracker-table tbody tr[data-id]:hover{border-color:var(--line-strong);background:var(--surface-hover)}
   #tracker-table tbody tr[data-id] td{border:0;padding:0;min-width:0}
@@ -865,20 +911,25 @@ def layout(title, body, cfg, depth=0, preview=False, description=None, rel_url="
         'Do not publish this version.</div>'
     ) if preview else ""
 
-    footer_items = [
-        ("methodology.html", "How we rate"),
-        ("compare.html", "Compare"),
+    foot_explore = [
+        ("index.html", "Tracker"),
+        ("compare.html", "Compare Networks"),
         ("guide.html", "Exposure Guide"),
-        ("newsletter.html", "Newsletter & Alerts"),
+        ("methodology.html", "How we rate"),
+        ("changelog.html", "Change log"),
+        ("newsletter.html", "Monthly Briefing"),
+    ]
+    foot_project = [
         ("sponsor.html", "Sponsor"),
+        ("corrections.html", "Corrections"),
         ("disclaimer.html", "Disclaimer"),
         ("terms.html", "Terms of Use"),
         ("privacy.html", "Privacy Policy"),
-        ("corrections.html", "Corrections"),
         ("feed.xml", "RSS Feed"),
-        ("api/v1/summary.json", "JSON Summary"),
+        ("api/v1/summary.json", "Public JSON"),
     ]
-    footer_links = " &middot; ".join(f'<a href="{up}{href}">{e(lbl)}</a>' for href, lbl in footer_items)
+    explore_html = "".join(f'<a href="{up}{href}">{e(lbl)}</a>' for href, lbl in foot_explore)
+    project_html = "".join(f'<a href="{up}{href}">{e(lbl)}</a>' for href, lbl in foot_project) + f'<a href="{e(cfg["corrections_url"])}">Report an error</a>'
 
     seo_tags = []
     if canonical:
@@ -907,10 +958,16 @@ def layout(title, body, cfg, depth=0, preview=False, description=None, rel_url="
 <link rel="stylesheet" href="{up}styles.css">{ld_html}{cfg.get('analytics_snippet') or ''}</head>
 <body><header class="site"><div class="wrap"><a class="brand" href="{up}index.html">{BRAND_SVG}<span>{e(cfg['site_name'])}</span></a><nav class="main-nav" aria-label="Main navigation">{nav}</nav></div></header>
 <main><div class="wrap">{banner}{body}</div></main>
-<footer><div class="wrap">
-<p><strong>Educational information only. Not financial, investment, legal, or security advice.</strong> Ratings describe public technical information about transaction signatures only, not the value, safety, or legitimacy of any asset. Research is AI-assisted and may contain errors; check the cited sources.</p>
-<p>Not affiliated with any project listed. Names are trademarks of their respective owners. Rated networks cannot sponsor this site.</p>
-<p>{footer_links} &middot; <a href="{e(cfg['corrections_url'])}">Report an error</a></p>
+<footer><div class="wrap foot-grid">
+<div>
+  <div class="foot-brand">{e(cfg['site_name'])}</div>
+  <p><strong>Educational information only. Not financial, investment, legal, or security advice.</strong> Ratings describe public technical information about transaction signatures only, not the value, safety, or legitimacy of any asset. Research is AI-assisted and may contain errors; check the cited sources.</p>
+  <p style="margin-bottom:0">Not affiliated with any project listed. Names are trademarks of their respective owners. Rated networks cannot sponsor this site.</p>
+</div>
+<div class="foot-links">
+  <div class="foot-col"><div class="foot-col-title">Explore</div>{explore_html}</div>
+  <div class="foot-col"><div class="foot-col-title">Project &amp; Legal</div>{project_html}</div>
+</div>
 </div></footer>{SITE_JS}</body></html>"""
 
 
@@ -965,7 +1022,7 @@ def build_index(chains, vol, stats, cfg, preview):
             f'data-status="{e(c["status"])}" data-status-order="{STATUS_ORDER[c["status"]]}" '
             f'data-has-pq="{1 if has_pq else 0}" data-sources="{src_count}" '
             f'data-checked="{e(c["last_checked"] or "")}" data-search="{e(search_blob)}">'
-            f'<td class="col-rank">#{idx}</td>'
+            f'<td class="col-rank">{idx}</td>'
             f'<td class="col-net"><a href="chains/{e(c["id"])}.html">{e(c["name"])}<span class="arrow" aria-hidden="true">&rarr;</span></a>'
             f'<br><span class="ticker">{e(c["symbol"])}</span><span class="rank-inline">#{idx} vol</span></td>'
             f'<td class="col-status">{pill(c["status"])}</td>'
@@ -995,31 +1052,25 @@ def build_index(chains, vol, stats, cfg, preview):
                 f'{e(STATUS_LABELS[s])} <span class="cnt">{counts[s]}</span></button>'
             )
 
-    body = f"""<section class="hero-grid" aria-label="Overview">
-  <div>
-    <div class="eyebrow"><span class="dot"></span><span class="eyebrow-txt">Updated {e(stats['last_updated'])} &middot; Zero Paid Ratings &middot; Primary-Sourced</span></div>
+    body = f"""<section class="hero-head" aria-label="Overview">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="dot"></span><span class="eyebrow-txt">Updated {e(stats['last_updated'])} &middot; {stats['chain_count']} networks &middot; {stats['source_count']} cited sources</span></div>
     <h1>{vuln_default} of {stats['chain_count']} top blockchains still rely on quantum-vulnerable signatures by default.</h1>
-    <p class="lead">Independent post-quantum transaction signature tracker. Every claim links to public docs, code, or proposals. <a href="methodology.html">How we rate</a>.</p>
+    <p class="lead">Primary-sourced post-quantum signature tracker. Zero paid ratings. <a href="methodology.html">How we rate</a>.</p>
   </div>
-  <div class="hero-stats" aria-label="Key dataset figures">
-    <div class="hstat"><div class="num">{stats['chain_count']}</div><div class="lbl">Networks tracked</div></div>
-    <div class="hstat"><div class="num em">{stats['live_total_count']}</div><div class="lbl">Mainnet PQ ({counts['live_default']} def, {counts['live_optin']} opt-in)</div></div>
-    <div class="hstat"><div class="num">{stats['pq_scheme_chain_count']}</div><div class="lbl">Live or testnet PQ schemes</div></div>
-    <div class="hstat"><div class="num">{stats['source_count']}</div><div class="lbl">Cited sources ({stats['primary_source_count']} primary)</div></div>
+  <div class="hero-strip" aria-label="Key dataset figures">
+    <div class="hmetric"><div class="num em">{stats['live_total_count']}/{stats['chain_count']}</div><div class="lbl">Mainnet PQ</div></div>
+    <div class="hmetric"><div class="num">{counts['testing']}</div><div class="lbl">Testing</div></div>
+    <div class="hmetric"><div class="num">{stats['primary_source_count']}</div><div class="lbl">Primary sources</div></div>
   </div>
 </section>
 
 <section class="deck" aria-label="Filter and search controls">
-  <div class="snapshot-head">
-    <strong>Readiness breakdown</strong>
-    <span>Click a status pill to filter &middot; click any row for full citations</span>
-  </div>
   <div class="bar-track" role="img" aria-label="Distribution of readiness statuses across {stats['chain_count']} networks">{bar_segs}</div>
   <div class="filter-pills">{''.join(filter_buttons)}</div>
-  <hr class="deck-divider">
   <div class="controls" aria-label="Search and sort controls">
     <div class="search-wrap">
-      <input id="tracker-search" class="search-input" type="search" placeholder="Search network, ticker, or scheme (Bitcoin, XMSS, Falcon, Ed25519)..." aria-label="Search networks">
+      <input id="tracker-search" class="search-input" type="search" placeholder="Search network, ticker, or signature scheme (Bitcoin, XMSS, Falcon)..." aria-label="Search networks">
       <button id="search-clear" class="search-clear" type="button" aria-label="Clear search">&times;</button>
     </div>
     <select id="scheme-filter" class="select-input" aria-label="Filter by signature type">
@@ -1045,7 +1096,7 @@ def build_index(chains, vol, stats, cfg, preview):
   <table id="tracker-table">
     <thead>
       <tr>
-        <th class="sortable th-rank" data-sort="rank" title="Ordered by 30-day average daily trading volume (CoinGecko)">Vol #</th>
+        <th class="sortable th-rank" data-sort="rank" title="Ordered by 30-day average daily trading volume (CoinGecko)">Vol</th>
         <th class="sortable" data-sort="name">Network</th>
         <th class="sortable" data-sort="status">Status</th>
         <th>Signatures</th>
@@ -1060,32 +1111,25 @@ def build_index(chains, vol, stats, cfg, preview):
   </table>
 </div>
 
-<p class="muted" style="margin-top:14px">{order_note}</p>
-<p class="muted">Statuses describe transaction signatures only. They are not ratings of any asset's value or safety. See the <a href="disclaimer.html">Disclaimer</a>.</p>
+<p class="muted" style="margin-top:14px;font-size:13.5px">{order_note} Statuses describe transaction signatures only. See the <a href="disclaimer.html">Disclaimer</a>.</p>
 
 {alerts_widget(cfg, depth=0)}
 
-<section class="pro-banner" aria-label="Compare networks and free monthly briefing">
-  <div>
-    <span class="pro-kicker">Free Tools &amp; Monthly Briefing</span>
-    <h2>Compare blockchains side by side or read the free monthly briefing</h2>
-    <p>Put up to 4 networks head-to-head on signature schemes and primary sources, or subscribe free for monthly status roundups and plain-English explanations when major quantum papers hit the news.</p>
-  </div>
-  <div class="btn-row" style="margin-top:0">
-    <a class="btn" href="compare.html">Compare Networks</a>
-    <a class="btn btn-secondary" href="newsletter.html">Free Monthly Briefing</a>
-  </div>
-</section>
-
 <section aria-label="Frequently asked questions">
   <h2>Quick answers</h2>
-  <div class="card">
-    <h3 style="margin-top:0">Which blockchains are quantum resistant by default today?</h3>
-    <p class="muted">As of {e(stats['last_updated'])}, only <strong>Quantum Resistant Ledger (QRL)</strong> uses post-quantum signatures (XMSS) by default across all ordinary mainnet transactions. Three additional tracked networks—<strong>NEAR Protocol</strong> (ML-DSA-65), <strong>Algorand</strong> (Falcon-1024), and <strong>Starknet</strong> (Falcon-512)—offer opt-in post-quantum accounts on mainnet.</p>
-    <h3>Are Bitcoin and Ethereum quantum resistant?</h3>
-    <p class="muted">Not yet. Both <a href="chains/bitcoin.html">Bitcoin</a> (ECDSA and Schnorr on secp256k1) and <a href="chains/ethereum.html">Ethereum</a> (ECDSA on secp256k1) currently rely on elliptic-curve transaction signatures and are rated <strong>Planned</strong> based on public draft proposals (such as BIP-360/361) and official roadmap items.</p>
-    <h3>How are these ratings verified?</h3>
-    <p class="muted" style="margin-bottom:0">Every factual claim links directly to public sources ({stats['source_count']} total references, including {stats['primary_source_count']} primary docs, code repositories, and formal proposals). See <a href="methodology.html">How we rate</a> for full criteria.</p>
+  <div class="faq-list">
+    <details class="faq-item" open>
+      <summary>Which blockchains are quantum resistant by default today?</summary>
+      <p>As of {e(stats['last_updated'])}, only <strong>Quantum Resistant Ledger (QRL)</strong> uses post-quantum signatures (XMSS) by default across all ordinary mainnet transactions. Three additional tracked networks—<strong>NEAR Protocol</strong> (ML-DSA-65), <strong>Algorand</strong> (Falcon-1024), and <strong>Starknet</strong> (Falcon-512)—offer opt-in post-quantum accounts on mainnet.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Are Bitcoin and Ethereum quantum resistant?</summary>
+      <p>Not yet. Both <a href="chains/bitcoin.html">Bitcoin</a> (ECDSA and Schnorr on secp256k1) and <a href="chains/ethereum.html">Ethereum</a> (ECDSA on secp256k1) currently rely on elliptic-curve transaction signatures and are rated <strong>Planned</strong> based on public draft proposals (such as BIP-360/361) and official roadmap items.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How are these ratings verified?</summary>
+      <p>Every factual claim links directly to public sources ({stats['source_count']} total references, including {stats['primary_source_count']} primary docs, code repositories, and formal proposals). See <a href="methodology.html">How we rate</a> for full criteria.</p>
+    </details>
   </div>
 </section>"""
 
@@ -1176,7 +1220,7 @@ def build_chain(c, rank_pos, prev_c, next_c, cfg, preview):
     pager_left = f'<a href="{e(prev_c["id"])}.html">&larr; {e(prev_c["name"])} ({e(prev_c["symbol"])})</a>' if prev_c else "<span></span>"
     pager_right = f'<a href="{e(next_c["id"])}.html">{e(next_c["name"])} ({e(next_c["symbol"])}) &rarr;</a>' if next_c else "<span></span>"
 
-    cmp_ids = ",".join(dict.fromkeys([c["id"], "bitcoin", "ethereum", "qrl"]))
+    cmp_ids = ",".join(list(dict.fromkeys([c["id"], "bitcoin", "ethereum", "qrl"]))[:3])
     body = f"""<div class="wrap-narrow">
 <div class="chain-top">
   <a href="../index.html">&larr; All networks</a>
@@ -1185,27 +1229,22 @@ def build_chain(c, rank_pos, prev_c, next_c, cfg, preview):
 <h1>{e(c['name'])} <span class="muted" style="font-weight:500">{e(c['symbol'])}</span></h1>
 <div class="card status-hero {e(c['status'])}">
   <p style="margin-top:0;margin-bottom:10px">{pill(c['status'])}</p>
-  <p style="font-size:16.5px;color:var(--text)">{e(c['status_summary'])}</p>
-  <p class="muted" style="margin-bottom:0;font-size:14px">Last checked: <strong>{e(c['last_checked'] or 'not yet')}</strong> &middot; {len(c['sources'])} cited sources ({primaries} primary, {secondaries} secondary) &middot; <a href="../methodology.html">What this status means</a></p>
+  <p style="font-size:16px;color:var(--text)">{e(c['status_summary'])}</p>
+  <p class="muted" style="margin-bottom:0;font-size:13.5px">Last checked: <strong>{e(c['last_checked'] or 'not yet')}</strong> &middot; {len(c['sources'])} cited sources ({primaries} primary, {secondaries} secondary) &middot; <a href="../methodology.html">What this status means</a></p>
 </div>
 {schemes_html}{facts_html}{sources_html}{log_html}
 
-{alerts_widget(cfg, depth=1, context=f"{c['name']} ({c['symbol']}) and top-30 networks")}
-
-<div class="card-grid">
-  <div class="card">
-    <h3 style="margin-top:0">See an error or new source?</h3>
-    <p class="muted" style="margin-bottom:12px">Primary documentation, code, or formal proposals help keep this page accurate.</p>
+<div class="chain-actions">
+  <span class="muted" style="font-size:14px">See an error or newer primary source?</span>
+  <div class="btn-row" style="margin-top:0">
+    <a class="btn btn-secondary" href="../compare.html?chains={e(cmp_ids)}">Compare {e(c['name'])}</a>
     <a class="btn btn-secondary" href="{e(cfg['corrections_url'])}">Report a correction</a>
-  </div>
-  <div class="card">
-    <h3 style="margin-top:0">Compare {e(c['name'])} side by side</h3>
-    <p class="muted" style="margin-bottom:12px">Compare {e(c['name'])}'s signature scheme and status against Bitcoin, Ethereum, QRL, or any other tracked network.</p>
-    <a class="btn" href="../compare.html?chains={e(cmp_ids)}">Open Comparison Tool</a>
   </div>
 </div>
 
-<p class="muted" style="font-size:14px">This page describes public technical information about {e(c['name'])}'s transaction signatures. It is not a rating of the asset's value, safety, or legitimacy, and not investment advice.</p>
+{alerts_widget(cfg, depth=1, context=f"{c['name']} ({c['symbol']}) and top-30 networks")}
+
+<p class="muted" style="font-size:13.5px">This page describes public technical information about {e(c['name'])}'s transaction signatures. It is not a rating of the asset's value, safety, or legitimacy, and not investment advice.</p>
 
 <nav class="pager" aria-label="Adjacent networks">{pager_left}{pager_right}</nav>
 </div>"""
@@ -1320,6 +1359,7 @@ def build_sample_report(chains, vol, stats, cfg, preview):
 
 def build_compare(chains, vol, stats, cfg, preview):
     ordered = ordered_chains(chains, vol)
+    step_map = {"none": 1, "unverified": 1, "planned": 2, "testing": 3, "live_optin": 4, "live_default": 5}
     data = {}
     options = []
     for idx, c in enumerate(ordered, 1):
@@ -1332,6 +1372,7 @@ def build_compare(chains, vol, stats, cfg, preview):
             "symbol": c["symbol"],
             "status": c["status"],
             "status_label": STATUS_LABELS[c["status"]],
+            "stage": step_map.get(c["status"], 1),
             "summary": c["status_summary"],
             "has_pq": any(not s["quantum_vulnerable"] for s in c["signature_schemes"]),
             "schemes": [
@@ -1347,15 +1388,16 @@ def build_compare(chains, vol, stats, cfg, preview):
         options.append(f'<option value="{e(c["id"])}">#{idx} {e(c["name"])} ({e(c["symbol"])})</option>')
 
     opts_html = "".join(options)
-    opt_empty = '<option value="">— None —</option>' + opts_html
+    opt_empty = '<option value="">— Optional 3rd network —</option>' + opts_html
     data_json = json.dumps(data).replace("</", "<\\/")
 
     compare_js = f"""<script>
 (function(){{
   var DATA = {data_json};
-  var sels = [0,1,2,3].map(function(i){{ return document.getElementById('cmp-sel-' + i); }});
+  var sels = [0,1,2].map(function(i){{ return document.getElementById('cmp-sel-' + i); }});
   var out = document.getElementById('cmp-output');
   var shareBtn = document.getElementById('cmp-copy-url');
+  var presetBtns = Array.prototype.slice.call(document.querySelectorAll('[data-preset]'));
 
   function esc(s){{
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1365,12 +1407,20 @@ def build_compare(chains, vol, stats, cfg, preview):
     sels.forEach(function(sel, i){{ sel.value = (ids[i] && DATA[ids[i]]) ? ids[i] : ''; }});
   }}
 
+  function syncPresetActive(chosen){{
+    var key = chosen.join(',');
+    presetBtns.forEach(function(b){{
+      b.classList.toggle('active', b.getAttribute('data-preset') === key);
+    }});
+  }}
+
   function render(pushUrl){{
     var chosen = [];
     sels.forEach(function(sel){{
       var v = sel.value;
       if(v && DATA[v] && chosen.indexOf(v) === -1) chosen.push(v);
     }});
+    syncPresetActive(chosen);
     if(pushUrl && window.history && window.history.replaceState){{
       var u = new URL(window.location.href);
       if(chosen.length) u.searchParams.set('chains', chosen.join(','));
@@ -1378,52 +1428,66 @@ def build_compare(chains, vol, stats, cfg, preview):
       window.history.replaceState(null, '', u.toString());
     }}
     if(!chosen.length){{
-      out.innerHTML = '<div class="card muted">Select at least one network above to compare technical specifications.</div>';
+      out.innerHTML = '<div class="card muted">Select 2 or 3 networks above to compare their post-quantum readiness side by side.</div>';
       return;
     }}
     var cols = chosen.map(function(id){{ return DATA[id]; }});
-    var head = '<tr><th style="width:170px">Field</th>' + cols.map(function(c){{
-      return '<th><a href="chains/' + esc(c.id) + '.html" style="color:var(--text);text-decoration:none;font-size:14px;text-transform:none;letter-spacing:0">' +
-        esc(c.name) + '</a> <span class="muted">(' + esc(c.symbol) + ')</span></th>';
-    }}).join('') + '</tr>';
-
-    function row(label, fn){{
-      return '<tr><td><strong>' + label + '</strong></td>' + cols.map(function(c){{ return '<td>' + fn(c) + '</td>'; }}).join('') + '</tr>';
-    }}
-
-    var rows = [
-      row('Status', function(c){{ return '<span class="pill ' + esc(c.status) + '">' + esc(c.status_label) + '</span>'; }}),
-      row('30d Volume Rank', function(c){{ return '#' + c.rank + ' of {stats["chain_count"]}'; }}),
-      row('Post-quantum scheme active/testing?', function(c){{
-        return c.has_pq ? '<span class="vuln-no">Yes</span>' : '<span class="vuln-yes">No (classical only)</span>';
-      }}),
-      row('Signature Schemes', function(c){{
-        return '<div class="scheme-list">' + c.schemes.map(function(s){{
-          var cls = s.vuln ? 'scheme-tag' : 'scheme-tag pq';
-          var pre = s.vuln ? '' : 'PQ · ';
-          return '<span class="' + cls + '" title="' + esc(s.full) + '">' + pre + esc(s.short) + '</span>';
-        }}).join('') + '</div>';
-      }}),
-      row('Technical Summary', function(c){{ return '<span style="color:var(--text-2)">' + esc(c.summary) + '</span>'; }}),
-      row('Cited Sources', function(c){{
-        return c.sources_total + ' total <span class="muted">(' + c.sources_primary + ' primary, ' + c.sources_secondary + ' secondary)</span>';
-      }}),
-      row('Last Checked', function(c){{ return '<span style="white-space:nowrap">' + esc(c.last_checked) + '</span>'; }}),
-      row('Full Sourced Page', function(c){{ return '<a href="chains/' + esc(c.id) + '.html">Read ' + esc(c.name) + ' dossier &rarr;</a>'; }})
-    ].join('');
-
-    out.innerHTML = '<div class="table-scroll"><table><thead>' + head + '</thead><tbody>' + rows + '</tbody></table></div>';
+    var cards = cols.map(function(c){{
+      var steps = [1,2,3,4,5].map(function(n){{
+        return '<div class="cmp-step' + (n <= c.stage ? ' on ' + esc(c.status) : '') + '"></div>';
+      }}).join('');
+      var schemes = c.schemes.map(function(s){{
+        var cls = s.vuln ? 'scheme-tag' : 'scheme-tag pq';
+        var pre = s.vuln ? '' : 'PQ · ';
+        return '<span class="' + cls + '" title="' + esc(s.full) + '">' + pre + esc(s.short) + '</span>';
+      }}).join('');
+      var pqLine = c.has_pq
+        ? '<span class="vuln-no">Post-quantum scheme active or in testing</span>'
+        : '<span class="vuln-yes">Classical elliptic-curve signatures only</span>';
+      return '<article class="cmp-card ' + esc(c.status) + '">' +
+        '<div>' +
+          '<div class="cmp-head">' +
+            '<div><h2 class="cmp-name"><a href="chains/' + esc(c.id) + '.html">' + esc(c.name) + '</a></h2>' +
+            '<div class="cmp-sub">' + esc(c.symbol) + ' &middot; #' + c.rank + ' by 30d volume</div></div>' +
+            '<span class="pill ' + esc(c.status) + '">' + esc(c.status_label) + '</span>' +
+          '</div>' +
+          '<div class="cmp-meter">' +
+            '<div class="cmp-meter-lbl"><span>Migration stage</span><span>' + c.stage + ' / 5</span></div>' +
+            '<div class="cmp-steps" aria-hidden="true">' + steps + '</div>' +
+          '</div>' +
+          '<div class="cmp-section">' +
+            '<div class="cmp-label">Signature Schemes</div>' +
+            '<div class="scheme-list" style="margin-bottom:8px">' + schemes + '</div>' +
+            '<div style="font-size:13px">' + pqLine + '</div>' +
+          '</div>' +
+          '<div class="cmp-section">' +
+            '<div class="cmp-label">Current Status</div>' +
+            '<p class="cmp-summary">' + esc(c.summary) + '</p>' +
+          '</div>' +
+          '<div class="cmp-section">' +
+            '<div class="cmp-label">Verification</div>' +
+            '<div style="font-size:13px;color:var(--text-2)">' + c.sources_total + ' cited sources <span class="muted">(' + c.sources_primary + ' primary, ' + c.sources_secondary + ' secondary)</span></div>' +
+            '<div class="muted" style="font:500 12px/1.4 var(--mono);margin-top:3px">Checked ' + esc(c.last_checked) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="cmp-foot">' +
+          '<span class="muted">' + c.facts_count + ' cited facts</span>' +
+          '<a href="chains/' + esc(c.id) + '.html">Full dossier &rarr;</a>' +
+        '</div>' +
+      '</article>';
+    }}).join('');
+    out.innerHTML = '<div class="cmp-grid cols-' + cols.length + '">' + cards + '</div>';
   }}
 
   var params = new URLSearchParams(window.location.search);
   var raw = (params.get('chains') || '').split(',').map(function(x){{ return x.trim().toLowerCase(); }}).filter(function(x){{ return !!DATA[x]; }});
   var unique = [];
   raw.forEach(function(x){{ if(unique.indexOf(x) === -1) unique.push(x); }});
-  setDefaults(unique.length ? unique.slice(0, 4) : ['bitcoin', 'ethereum', 'solana', 'qrl']);
+  setDefaults(unique.length ? unique.slice(0, 3) : ['bitcoin', 'ethereum', 'qrl']);
   render(false);
 
   sels.forEach(function(sel){{ sel.addEventListener('change', function(){{ render(true); }}); }});
-  document.querySelectorAll('[data-preset]').forEach(function(btn){{
+  presetBtns.forEach(function(btn){{
     btn.addEventListener('click', function(){{
       setDefaults(btn.getAttribute('data-preset').split(','));
       render(true);
@@ -1434,7 +1498,7 @@ def build_compare(chains, vol, stats, cfg, preview):
       if(navigator.clipboard){{
         navigator.clipboard.writeText(window.location.href).then(function(){{
           var old = shareBtn.textContent;
-          shareBtn.textContent = 'Copied comparison link';
+          shareBtn.textContent = 'Copied link';
           setTimeout(function(){{ shareBtn.textContent = old; }}, 1800);
         }});
       }}
@@ -1443,39 +1507,35 @@ def build_compare(chains, vol, stats, cfg, preview):
 }})();
 </script>"""
 
-    body = f"""<div class="eyebrow"><span class="dot"></span>Impersonal Technical Lookup &middot; 100% Client-Side &middot; Shareable URL</div>
-<h1>Compare Blockchains Side by Side</h1>
-<p class="lead">Select up to 4 of the {stats['chain_count']} tracked networks to compare transaction signature schemes, post-quantum readiness status, and primary-source coverage directly.</p>
+    body = f"""<div class="eyebrow"><span class="dot"></span><span class="eyebrow-txt">Side-by-Side Technical Comparison &middot; 2 or 3 Networks</span></div>
+<h1>Compare Blockchains</h1>
+<p class="lead">Select 2 or 3 networks to compare transaction signature schemes, migration stage, and primary-source evidence side by side.</p>
 
-<section class="snapshot" aria-label="Comparison controls">
+<section class="cmp-bar" aria-label="Comparison controls">
   <div class="snapshot-head">
-    <strong>Quick presets</strong>
-    <button id="cmp-copy-url" class="copy-btn" type="button">Copy comparison link</button>
+    <div class="filter-pills">
+      <button type="button" class="filter-pill" data-preset="bitcoin,ethereum,qrl">BTC &middot; ETH &middot; QRL</button>
+      <button type="button" class="filter-pill" data-preset="bitcoin,qrl">BTC vs QRL</button>
+      <button type="button" class="filter-pill" data-preset="near,algorand,starknet">Opt-in PQ (NEAR &middot; ALGO &middot; STRK)</button>
+      <button type="button" class="filter-pill" data-preset="bitcoin,solana,xrp-ledger">BTC &middot; SOL &middot; XRP</button>
+    </div>
+    <button id="cmp-copy-url" class="copy-btn" type="button">Copy link</button>
   </div>
-  <div class="filter-pills" style="margin-bottom:16px">
-    <button type="button" class="filter-pill" data-preset="bitcoin,ethereum,solana,qrl">BTC vs ETH vs SOL vs QRL</button>
-    <button type="button" class="filter-pill" data-preset="qrl,near,algorand,starknet">All 4 Mainnet PQ Networks</button>
-    <button type="button" class="filter-pill" data-preset="bitcoin,bitcoin-cash,litecoin,dogecoin">Bitcoin UTXO Family</button>
-    <button type="button" class="filter-pill" data-preset="monero,zcash,bitcoin,ethereum">Privacy vs BTC &amp; ETH</button>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
-    <select id="cmp-sel-0" class="select-input" aria-label="Network 1">{opts_html}</select>
-    <select id="cmp-sel-1" class="select-input" aria-label="Network 2">{opt_empty}</select>
-    <select id="cmp-sel-2" class="select-input" aria-label="Network 3">{opt_empty}</select>
-    <select id="cmp-sel-3" class="select-input" aria-label="Network 4">{opt_empty}</select>
+  <div class="cmp-slots">
+    <div class="cmp-slot"><label for="cmp-sel-0">Network 1</label><select id="cmp-sel-0" class="select-input">{opts_html}</select></div>
+    <div class="cmp-slot"><label for="cmp-sel-1">Network 2</label><select id="cmp-sel-1" class="select-input">{opts_html}</select></div>
+    <div class="cmp-slot"><label for="cmp-sel-2">Network 3 (optional)</label><select id="cmp-sel-2" class="select-input">{opt_empty}</select></div>
   </div>
 </section>
 
 <div id="cmp-output"></div>
 
-<p class="muted" style="margin-top:14px">Technical comparison of public transaction signature data only. Not financial, investment, legal, or security advice. See our <a href="disclaimer.html">Disclaimer</a>.</p>
-
-{alerts_widget(cfg, depth=0, context="Network comparisons and status alerts")}
+<p class="muted" style="margin-top:16px;font-size:13.5px">Technical comparison of public transaction signature data only. Not financial, investment, legal, or security advice. See our <a href="disclaimer.html">Disclaimer</a>.</p>
 {compare_js}"""
 
     return layout(
         f"Compare Networks | {cfg['site_name']}", body, cfg, 0, preview,
-        description="Compare post-quantum signature readiness, cryptographic schemes, and primary sources across up to 4 blockchains side by side.",
+        description="Compare post-quantum signature readiness, cryptographic schemes, and primary sources across 2 or 3 blockchains side by side.",
         rel_url="compare.html", active_nav="compare"
     )
 
@@ -1563,7 +1623,7 @@ def build_llms_txt(chains, vol, stats, cfg):
         "",
         "## Core Pages",
         f"- [Tracker]({base}/index.html): Interactive table of all {stats['chain_count']} networks ordered by 30-day trading volume.",
-        f"- [Compare Networks]({base}/compare.html): Side-by-side technical comparison of up to 4 blockchains.",
+        f"- [Compare Networks]({base}/compare.html): Side-by-side technical comparison of 2 or 3 blockchains.",
         f"- [Quantum Exposure Guide]({base}/guide.html): Plain-English explanation of Shor vs. Grover, exposed public keys, and NIST PQC schemes.",
         f"- [How We Rate]({base}/methodology.html): Evidence rules, status definitions, and independence policy.",
         f"- [Change Log]({base}/changelog.html): Chronological log of rating updates.",
