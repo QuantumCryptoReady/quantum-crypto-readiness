@@ -145,27 +145,65 @@ p{margin:0 0 14px}
 .eyebrow .eyebrow-txt{line-height:1.35}
 
 .hero-head{
-  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 32px;
-  padding-bottom:22px;margin-bottom:20px;border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 28px;
+  margin-bottom:18px;
 }
-.hero-copy{max-width:650px}
-.hero-copy h1{font-size:clamp(24px,3.1vw,32px);margin-bottom:8px}
+.hero-copy{max-width:680px}
+.hero-copy h1{font-size:clamp(26px,3.4vw,34px);margin-bottom:6px;letter-spacing:-.03em}
 .hero-copy .lead{font-size:15px;margin-bottom:0}
-.hero-strip{
-  display:flex;align-items:center;gap:22px;flex-shrink:0;
-}
-.hmetric{padding-left:22px;border-left:1px solid var(--line)}
-.hmetric:first-child{padding-left:0;border-left:0}
-.hmetric .num{font:700 22px/1.1 var(--mono);color:var(--text);letter-spacing:-.02em}
-.hmetric .num.em{color:var(--s-live_default)}
-.hmetric .lbl{font-size:12px;color:var(--muted);margin-top:4px;white-space:nowrap}
+.hero-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
 
 .notice{
   background:var(--warn-bg);color:var(--warn-text);border:1px solid var(--warn-border);
   border-radius:10px;padding:12px 16px;font-size:14px;margin:0 0 20px;
 }
 
-.deck{margin:0 0 16px}
+.deck{margin:0 0 14px}
+.stage-tiles{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:12px;
+}
+.stage-tile{
+  text-align:left;background:var(--surface);border:1px solid var(--line);border-top:2.5px solid var(--line-strong);
+  border-radius:10px;padding:11px 13px;cursor:pointer;transition:background .15s,border-color .15s,transform .12s;
+  display:flex;flex-direction:column;gap:4px;font:inherit;color:inherit;
+}
+.stage-tile:hover{background:var(--surface-hover);border-color:var(--line-strong);transform:translateY(-1px)}
+.stage-tile.live_default{border-top-color:var(--s-live_default)}
+.stage-tile.live_optin{border-top-color:var(--s-live_optin)}
+.stage-tile.testing{border-top-color:var(--s-testing)}
+.stage-tile.planned{border-top-color:var(--s-planned)}
+.stage-tile.none{border-top-color:var(--s-none)}
+.stage-tile.active{
+  background:var(--accent-soft);border-color:var(--accent-solid);
+}
+.stage-tile .st-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.stage-tile .st-num{font:700 22px/1 var(--mono);color:var(--text)}
+.stage-tile.live_default .st-num{color:var(--s-live_default)}
+.stage-tile.live_optin .st-num{color:var(--s-live_optin)}
+.stage-tile.testing .st-num{color:var(--s-testing)}
+.stage-tile.planned .st-num{color:var(--s-planned)}
+.stage-tile.none .st-num{color:var(--s-none)}
+.stage-tile .st-pct{font:500 11px/1 var(--mono);color:var(--muted)}
+.stage-tile .st-lbl{font-size:12.5px;font-weight:600;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.net-cell{display:flex;align-items:center;gap:11px}
+.net-icon{
+  width:34px;height:34px;border-radius:9px;flex-shrink:0;
+  background:var(--surface-2);border:1px solid var(--line);
+  display:inline-flex;align-items:center;justify-content:center;
+  font:700 10.5px/1 var(--mono);color:var(--text-2);letter-spacing:-.02em;
+}
+.net-icon.pq{
+  color:var(--s-live_default);background:var(--s-live_default-bg);
+  border-color:color-mix(in srgb,var(--s-live_default) 38%,transparent);
+}
+.mini-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;width:78px;margin-top:7px}
+.mini-step{height:3.5px;border-radius:99px;background:var(--surface-2)}
+.mini-step.on.live_default{background:var(--s-live_default)}
+.mini-step.on.live_optin{background:var(--s-live_optin)}
+.mini-step.on.testing{background:var(--s-testing)}
+.mini-step.on.planned{background:var(--s-planned)}
+.mini-step.on.none{background:var(--s-none)}
 .snapshot{
   background:var(--surface);border:1px solid var(--line);border-radius:12px;
   padding:16px 18px;margin:0 0 18px;
@@ -495,6 +533,7 @@ footer{
 
 @media (max-width:900px){
   .hero-head{align-items:flex-start}
+  .stage-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
   .controls{grid-template-columns:1fr 1fr}
   .search-wrap{grid-column:1 / -1}
   .alerts-box,.foot-grid{grid-template-columns:1fr}
@@ -507,9 +546,9 @@ footer{
   nav.main-nav{gap:2px 4px}
   nav.main-nav a{font-size:13px;padding:4px 7px}
   main{padding:18px 0 48px}
-  .hero-strip{gap:16px}
-  .hmetric{padding-left:16px}
-  .hmetric .num{font-size:19px}
+  .stage-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .stage-tile{padding:9px 11px}
+  .stage-tile .st-num{font-size:19px}
   .controls{grid-template-columns:1fr}
   .cmp-pickers{grid-template-columns:1fr;gap:8px}
   .swap-btn{width:100%;height:34px}
@@ -610,7 +649,7 @@ SITE_JS = """
   var tbody = table.querySelector('tbody');
   var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr[data-id]'));
   var emptyRow = document.getElementById('tracker-empty');
-  var pills = Array.prototype.slice.call(document.querySelectorAll('.filter-pill'));
+  var pills = Array.prototype.slice.call(document.querySelectorAll('.stage-tile,.filter-pill'));
   var searchEl = document.getElementById('tracker-search');
   var clearEl = document.getElementById('search-clear');
   var schemeEl = document.getElementById('scheme-filter');
@@ -664,9 +703,10 @@ SITE_JS = """
 
   pills.forEach(function(p){
     p.addEventListener('click', function(){
-      state.status = p.dataset.status;
+      var next = p.dataset.status;
+      state.status = (state.status === next && next !== 'all') ? 'all' : next;
       pills.forEach(function(x){
-        var act = x === p;
+        var act = x.dataset.status === state.status;
         x.classList.toggle('active', act);
         x.setAttribute('aria-pressed', act ? 'true' : 'false');
       });
@@ -1007,10 +1047,18 @@ def build_index(chains, vol, stats, cfg, preview):
     else:
         order_note = ""
 
+    step_map = {"none": 1, "unverified": 1, "planned": 2, "testing": 3, "live_optin": 4, "live_default": 5}
     rows = []
     for idx, c in enumerate(ordered, 1):
         schemes = c.get("signature_schemes", [])
         has_pq = any(not s["quantum_vulnerable"] for s in schemes)
+        stage = step_map.get(c["status"], 1)
+        mini_steps = "".join(
+            f'<div class="mini-step{" on " + e(c["status"]) if n <= stage else ""}"></div>'
+            for n in range(1, 6)
+        )
+        sym = c["symbol"][:4]
+        icon_cls = "net-icon pq" if c["status"] in ("live_default", "live_optin") else "net-icon"
         scheme_chips = []
         seen = set()
         for s in schemes:
@@ -1035,9 +1083,10 @@ def build_index(chains, vol, stats, cfg, preview):
             f'data-has-pq="{1 if has_pq else 0}" data-sources="{src_count}" '
             f'data-checked="{e(c["last_checked"] or "")}" data-search="{e(search_blob)}">'
             f'<td class="col-rank">{idx}</td>'
-            f'<td class="col-net"><a href="chains/{e(c["id"])}.html">{e(c["name"])}<span class="arrow" aria-hidden="true">&rarr;</span></a>'
-            f'<br><span class="ticker">{e(c["symbol"])}</span><span class="rank-inline">#{idx} vol</span></td>'
-            f'<td class="col-status">{pill(c["status"])}</td>'
+            f'<td class="col-net"><div class="net-cell"><span class="{icon_cls}" aria-hidden="true">{e(sym)}</span>'
+            f'<div><a href="chains/{e(c["id"])}.html">{e(c["name"])}<span class="arrow" aria-hidden="true">&rarr;</span></a>'
+            f'<br><span class="ticker">{e(c["symbol"])}</span><span class="rank-inline">#{idx} vol</span></div></div></td>'
+            f'<td class="col-status">{pill(c["status"])}<div class="mini-steps" title="Stage {stage} of 5" aria-hidden="true">{mini_steps}</div></td>'
             f'<td class="col-schemes">{schemes_cell}</td>'
             f'<td class="col-summary">{e(c["status_summary"])}</td>'
             f'<td class="col-checked"><span>{e(c["last_checked"] or "-")}</span><span class="src-mini">{src_count} {src_word}</span></td>'
@@ -1047,39 +1096,35 @@ def build_index(chains, vol, stats, cfg, preview):
     counts = stats["counts"]
     total = max(stats["chain_count"], 1)
     vuln_default = stats["chain_count"] - counts["live_default"]
-    bar_segs = "".join(
-        f'<div class="bar-seg {s}" style="width:{(counts[s] / total) * 100:.2f}%" '
-        f'title="{e(STATUS_LABELS[s])}: {counts[s]} of {stats["chain_count"]} ({round(counts[s] / total * 100)}%)"></div>'
-        for s in STATUSES if counts[s]
-    )
-    filter_buttons = [
-        f'<button type="button" class="filter-pill active" data-status="all" aria-pressed="true">'
-        f'All <span class="cnt">{stats["chain_count"]}</span></button>'
-    ]
-    for s in STATUSES:
-        if counts[s]:
-            filter_buttons.append(
-                f'<button type="button" class="filter-pill" data-status="{s}" aria-pressed="false">'
-                f'<span class="swatch" style="background:var(--s-{s})"></span>'
-                f'{e(STATUS_LABELS[s])} <span class="cnt">{counts[s]}</span></button>'
-            )
+    tile_labels = {
+        "live_default": "Live by default",
+        "live_optin": "Live, opt-in",
+        "testing": "Testing",
+        "planned": "Planned",
+        "none": "No public plan",
+    }
+    stage_tiles = []
+    for s in ("live_default", "live_optin", "testing", "planned", "none"):
+        pct = round(counts[s] / total * 100)
+        stage_tiles.append(
+            f'<button type="button" class="stage-tile {s}" data-status="{s}" aria-pressed="false">'
+            f'<div class="st-top"><span class="st-num">{counts[s]}</span><span class="st-pct">{pct}%</span></div>'
+            f'<span class="st-lbl">{e(tile_labels[s])}</span></button>'
+        )
 
     body = f"""<section class="hero-head" aria-label="Overview">
   <div class="hero-copy">
-    <div class="eyebrow"><span class="dot"></span><span class="eyebrow-txt">Updated {e(stats['last_updated'])} &middot; {stats['chain_count']} networks &middot; {stats['source_count']} cited sources</span></div>
-    <h1>{vuln_default} of {stats['chain_count']} top blockchains still rely on quantum-vulnerable signatures by default.</h1>
-    <p class="lead">Primary-sourced post-quantum signature tracker. Zero paid ratings. <a href="methodology.html">How we rate</a>.</p>
+    <div class="eyebrow"><span class="dot"></span><span class="eyebrow-txt">Updated {e(stats['last_updated'])} &middot; {stats['chain_count']} networks &middot; {stats['source_count']} cited sources ({stats['primary_source_count']} primary)</span></div>
+    <h1>Blockchain Quantum Readiness</h1>
+    <p class="lead">Post-quantum transaction signature status across the top {stats['chain_count']} networks. Zero paid ratings. <a href="methodology.html">How we rate</a>.</p>
   </div>
-  <div class="hero-strip" aria-label="Key dataset figures">
-    <div class="hmetric"><div class="num em">{stats['live_total_count']}/{stats['chain_count']}</div><div class="lbl">Mainnet PQ</div></div>
-    <div class="hmetric"><div class="num">{counts['testing']}</div><div class="lbl">Testing</div></div>
-    <div class="hmetric"><div class="num">{stats['primary_source_count']}</div><div class="lbl">Primary sources</div></div>
+  <div class="hero-actions">
+    <a class="btn btn-secondary" href="compare.html">Compare 2 Networks</a>
   </div>
 </section>
 
-<section class="deck" aria-label="Filter and search controls">
-  <div class="bar-track" role="img" aria-label="Distribution of readiness statuses across {stats['chain_count']} networks">{bar_segs}</div>
-  <div class="filter-pills">{''.join(filter_buttons)}</div>
+<section class="deck" aria-label="Status overview and filters">
+  <div class="stage-tiles" role="group" aria-label="Filter by readiness status">{''.join(stage_tiles)}</div>
   <div class="controls" aria-label="Search and sort controls">
     <div class="search-wrap">
       <input id="tracker-search" class="search-input" type="search" placeholder="Search network, ticker, or signature scheme (Bitcoin, XMSS, Falcon)..." aria-label="Search networks">
@@ -1100,7 +1145,7 @@ def build_index(chains, vol, stats, cfg, preview):
   </div>
   <div class="results-meta">
     <span id="results-count">Showing {stats['chain_count']} of {stats['chain_count']} networks</span>
-    <button id="reset-filters" class="reset-btn" type="button">Reset filters</button>
+    <button id="reset-filters" class="reset-btn" type="button">Clear filter</button>
   </div>
 </section>
 
