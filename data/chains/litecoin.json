@@ -3,7 +3,7 @@
   "name": "Litecoin",
   "symbol": "LTC",
   "status": "none",
-  "status_summary": "No official post-quantum roadmap, proposal, or test network was found as of 2026-11-30. Litecoin Core signs with ECDSA on secp256k1.",
+  "status_summary": "No official post-quantum roadmap, proposal, or test network was found as of 2026-11-30. Litecoin uses ECDSA and Schnorr (Taproot) signatures on secp256k1, both considered vulnerable to quantum attack.",
   "signature_schemes": [
     {
       "name": "ECDSA (secp256k1)",
@@ -11,13 +11,33 @@
       "sources": [
         "s1"
       ]
+    },
+    {
+      "name": "Schnorr (secp256k1, Taproot / BIP 340)",
+      "quantum_vulnerable": true,
+      "sources": [
+        "s2"
+      ]
     }
   ],
   "facts": [
     {
-      "text": "The Litecoin Core source file src/key.cpp creates signatures by calling the secp256k1 library's ECDSA signing functions, with DER and compact serialization. The file contains no Schnorr signing code.",
+      "text": "Litecoin Core's key-signing code (src/key.cpp) creates ECDSA signatures with the secp256k1 library.",
       "sources": [
         "s1"
+      ]
+    },
+    {
+      "text": "Litecoin Core's network parameters include a deployment of Taproot (BIPs 340-342), which adds Schnorr signatures, signaled from late 2021.",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "text": "No official Litecoin post-quantum roadmap, formal proposal, or test network was found as of the date checked.",
+      "sources": [
+        "s1",
+        "s2"
       ]
     }
   ],
@@ -26,6 +46,14 @@
       "id": "s1",
       "title": "litecoin-project/litecoin: src/key.cpp (master branch)",
       "url": "https://github.com/litecoin-project/litecoin/blob/master/src/key.cpp",
+      "publisher": "Litecoin Project (GitHub)",
+      "type": "primary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s2",
+      "title": "litecoin-project/litecoin: src/chainparams.cpp (master branch)",
+      "url": "https://github.com/litecoin-project/litecoin/blob/master/src/chainparams.cpp",
       "publisher": "Litecoin Project (GitHub)",
       "type": "primary",
       "accessed": "2026-11-30"
