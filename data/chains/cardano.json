@@ -2,11 +2,41 @@
   "id": "cardano",
   "name": "Cardano",
   "symbol": "ADA",
-  "status": "unverified",
-  "status_summary": "Not yet checked. The weekly research run will fill this in.",
-  "signature_schemes": [],
-  "facts": [],
-  "sources": [],
-  "last_checked": null,
-  "changelog": []
+  "status": "planned",
+  "status_summary": "Post-quantum work exists as proposals and problem statements in the Cardano CIPs repository. No post-quantum signatures are reported on mainnet or a test network.",
+  "signature_schemes": [
+    { "name": "Ed25519 (accounts, BIP32-Ed25519 / CIP-1852 wallets; also consensus keys)", "quantum_vulnerable": true, "sources": ["s2", "s1"] },
+    { "name": "ECDSA and Schnorr (secp256k1) and BLS pairings (Plutus built-ins)", "quantum_vulnerable": true, "sources": ["s1"] }
+  ],
+  "facts": [
+    {
+      "text": "Cardano wallet keys use Ed25519, derived through BIP32-Ed25519 under CIP-1852. A proposal submitted to the CIPs repository states that Ed25519 is vulnerable to quantum attack using Shor's algorithm.",
+      "sources": ["s2"]
+    },
+    {
+      "text": "In discussion on CPS-0027, a reviewer said Cardano's consensus layer relies on Ed25519-based keys (KES block signing, pool cold keys, VRF) and that Plutus built-ins use secp256k1 ECDSA/Schnorr and BLS pairing cryptography, all expected to be breakable by a sufficiently capable quantum computer.",
+      "sources": ["s1"]
+    },
+    {
+      "text": "A problem statement titled 'Approaches to Post-Quantum Signatures' (CPS-0027) was merged into the Cardano Foundation CIPs repository on 12 May 2026. Its scope is making post-quantum signature verification available to script developers through one or more built-ins.",
+      "sources": ["s1"]
+    },
+    {
+      "text": "A pull request opened on 7 August 2026 proposes an optional post-quantum layer for HD wallets: each classical signature would be accompanied by a zero-knowledge proof of knowledge of the underlying seed, with no address change. As of the last check it was open and labeled 'Waiting for Author'.",
+      "sources": ["s2"]
+    },
+    {
+      "text": "Other open or merged pull requests in the CIPs repository concern post-quantum topics, including a quantum-secure settlement layer (CPS-0030, merged 19 August 2026), ML-DSA and SLH-DSA verification built-ins (opened 15 October 2026) and an ML-DSA-44 KES leaf proposal (opened 28 November 2026). These are proposals, not activated features.",
+      "sources": ["s3"]
+    }
+  ],
+  "sources": [
+    { "id": "s1", "title": "Approaches to Post-Quantum Signatures (CPS pull request #1144)", "url": "https://github.com/cardano-foundation/CIPs/pull/1144", "publisher": "Cardano Foundation CIPs repository (GitHub)", "type": "primary", "accessed": "2026-11-30" },
+    { "id": "s2", "title": "Post-Quantum ZK Signatures for HD Wallets (CIP pull request #1242)", "url": "https://github.com/cardano-foundation/CIPs/pull/1242", "publisher": "Cardano Foundation CIPs repository (GitHub)", "type": "primary", "accessed": "2026-11-30" },
+    { "id": "s3", "title": "Pull requests mentioning quantum in the CIPs repository", "url": "https://github.com/cardano-foundation/CIPs/pulls?q=quantum", "publisher": "Cardano Foundation CIPs repository (GitHub)", "type": "primary", "accessed": "2026-11-30" }
+  ],
+  "last_checked": "2026-11-30",
+  "changelog": [
+    { "date": "2026-11-30", "change": "Initial rating: Planned." }
+  ]
 }
