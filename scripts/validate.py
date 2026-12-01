@@ -241,12 +241,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default=str(CHAINS_DIR))
     ap.add_argument("--news", default=str(ROOT / "data" / "news.json"))
-    ap.add_argument("--compare",help="another copy of data/chains to compare ratings against")
+    ap.add_argument("--compare", help="another copy of data/chains to compare ratings against")
     ap.add_argument("--report", help="write a JSON report here")
     ap.add_argument("--today", help="override today's date (YYYY-MM-DD), for testing")
     args = ap.parse_args()
 
-    today = dt.date.fromisoformat(args.today) if args.today else dt.date.today()
+    today = (
+        dt.date.fromisoformat(args.today)
+        if args.today
+        else max(dt.date.today(), dt.datetime.now(dt.timezone.utc).date())
+    )
     chains = load_chains(args.dir)
     errors, warnings = [], []
     if not chains:
