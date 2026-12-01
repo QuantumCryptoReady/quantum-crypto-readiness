@@ -23,6 +23,8 @@
     {
       "text": "Coverage reports that the Ironwood upgrade (NU6.3) activated in July 2026 with a new note format to support future recovery, while the post-quantum recovery protocol itself is not finalized.",
       "sources": [
+        "s4",
+        "s5",
         "s2"
       ]
     },
@@ -56,6 +58,22 @@
       "url": "https://thepaypers.com/payments/news/zcash-developers-target-january-2027-for-quantum-resistant-payments",
       "publisher": "The Paypers",
       "type": "secondary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s4",
+      "title": "ZIP 2005: Quantum Recoverability",
+      "url": "https://zips.z.cash/zip-2005",
+      "publisher": "Zcash Improvement Proposals",
+      "type": "primary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s5",
+      "title": "Ironwood: Quantum recoverability",
+      "url": "https://zcash.github.io/ironwood/concepts/quantum-recoverability.html",
+      "publisher": "Zcash (GitHub Pages)",
+      "type": "primary",
       "accessed": "2026-11-30"
     }
   ],

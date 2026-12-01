@@ -132,8 +132,8 @@ def check_chain(cid, c, errors, warnings, today):
         if total < 2 or primaries < 1:
             errors.append(f"{w} '{status}' needs at least 2 cited sources including 1 primary (has {total}, {primaries} primary)")
     elif status == "testing":
-        if total < 2 or (primaries < 1 and secondaries < 2):
-            errors.append(f"{w} 'testing' needs at least 2 cited sources (1 primary or 2 independent secondary)")
+        if total < 2 or primaries < 1:
+            errors.append(f"{w} 'testing' needs at least 2 cited sources including 1 primary (has {total}, {primaries} primary)")
     elif status == "planned":
         if total < 1:
             errors.append(f"{w} 'planned' needs at least 1 cited source")
@@ -141,7 +141,7 @@ def check_chain(cid, c, errors, warnings, today):
         if total < 1 or not c["signature_schemes"]:
             errors.append(f"{w} 'none' needs a cited source documenting the current signature scheme")
 
-    if status in ("live_default", "live_optin", "testing") and primaries == 0:
+    if status in ("planned", "none") and primaries == 0:
         warnings.append(f"{w} has no primary source yet; find official documentation on the next check")
 
     if status == "unverified":
@@ -163,6 +163,54 @@ def check_chain(cid, c, errors, warnings, today):
         if not is_date(entry.get("date")) or not entry.get("change"):
             errors.append(f"{w} changelog entry {i + 1} needs a date and a description")
         check_language(entry.get("change"), f"{w} changelog entry {i + 1}", errors)
+
+
+NEWS_CATEGORIES = {"reality_check", "protocol", "standards"}
+
+
+def check_news(path, chain_ids, errors, warnings, today):
+    """News and reality checks follow the same evidence and wording rules as chain data."""
+    if not Path(path).exists():
+        return 0
+    with open(path, encoding="utf-8") as f:
+        items = json.load(f)
+    seen = set()
+    for i, item in enumerate(items):
+        nid = item.get("id") or f"#{i + 1}"
+        w = f"[news {nid}]"
+        if not item.get("id") or nid in seen:
+            errors.append(f"{w} needs a unique id")
+        seen.add(nid)
+        for key in ("title", "date", "category", "reality", "takeaway", "sources"):
+            if not item.get(key):
+                errors.append(f"{w} missing field '{key}'")
+        if item.get("category") not in NEWS_CATEGORIES:
+            errors.append(f"{w} category must be one of {sorted(NEWS_CATEGORIES)}")
+        if item.get("category") == "reality_check" and not item.get("claim"):
+            errors.append(f"{w} a reality check needs the 'claim' it is checking")
+        if not is_date(item.get("date")):
+            errors.append(f"{w} needs a date (YYYY-MM-DD)")
+        elif dt.date.fromisoformat(item["date"]) > today:
+            errors.append(f"{w} date is in the future")
+        for cid in item.get("chains", []):
+            if cid not in chain_ids:
+                errors.append(f"{w} refers to unknown chain '{cid}'")
+        # 'claim' quotes what others said, so only our own wording is checked.
+        for key in ("title", "reality", "takeaway"):
+            check_language(item.get(key), f"{w} {key}", errors)
+        primaries = 0
+        for j, s in enumerate(item.get("sources") or []):
+            where = f"{w} source {j + 1}"
+            if not str(s.get("url", "")).startswith("https://"):
+                errors.append(f"{where} needs an https:// URL")
+            if s.get("type") not in SOURCE_TYPES:
+                errors.append(f"{where} type must be 'primary' or 'secondary'")
+            if not s.get("title") or not s.get("publisher"):
+                errors.append(f"{where} needs a title and publisher")
+            primaries += s.get("type") == "primary"
+        if item.get("sources") and primaries == 0:
+            errors.append(f"{w} needs at least 1 primary source")
+    return len(items)
 
 
 def compare(base_dir, chains):
@@ -192,7 +240,8 @@ def compare(base_dir, chains):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default=str(CHAINS_DIR))
-    ap.add_argument("--compare", help="another copy of data/chains to compare ratings against")
+    ap.add_argument("--news", default=str(ROOT / "data" / "news.json"))
+    ap.add_argument("--compare",help="another copy of data/chains to compare ratings against")
     ap.add_argument("--report", help="write a JSON report here")
     ap.add_argument("--today", help="override today's date (YYYY-MM-DD), for testing")
     args = ap.parse_args()
@@ -204,6 +253,7 @@ def main():
         errors.append("no chain files found")
     for cid, c in chains.items():
         check_chain(cid, c, errors, warnings, today)
+    news_count = check_news(args.news, set(chains), errors, warnings, today)
 
     rating_changes, text_changes = [], []
     if args.compare:
@@ -227,7 +277,7 @@ def main():
             print("RATING  no rating changes")
         for tc in text_changes:
             print(f"WORDING {tc['chain']}: {tc['field']} changed")
-    print(f"Checked {len(chains)} chains: {len(errors)} errors, {len(warnings)} warnings.")
+    print(f"Checked {len(chains)} chains and {news_count} news items: {len(errors)} errors, {len(warnings)} warnings.")
 
     if args.report:
         with open(args.report, "w", encoding="utf-8") as f:

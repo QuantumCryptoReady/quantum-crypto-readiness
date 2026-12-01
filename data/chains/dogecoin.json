@@ -17,6 +17,7 @@
     {
       "text": "In April 2026, a Dogecoin Foundation engineer announced experiments that attach post-quantum signatures to ordinary mainnet transactions, with a draft proposal published for review in the libdogecoin repository.",
       "sources": [
+        "s4",
         "s1",
         "s2"
       ]
@@ -26,6 +27,12 @@
       "sources": [
         "s2",
         "s3"
+      ]
+    },
+    {
+      "text": "The libdogecoin development branch contains Falcon and Dilithium signature wrappers built on the liboqs library, compiled only when the USE_LIBOQS build option is turned on (build fix merged August 2026). libdogecoin is a developer library; this is not a change to Dogecoin Core or to network consensus rules.",
+      "sources": [
+        "s5"
       ]
     }
   ],
@@ -52,6 +59,22 @@
       "url": "https://u.today/dogecoin-experiments-with-quantum-resistant-transactions-doge-engineer-weighs-in",
       "publisher": "U.Today",
       "type": "secondary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s4",
+      "title": "libdogecoin PR #288: add liboqs PQC support and draft BIP",
+      "url": "https://github.com/dogecoinfoundation/libdogecoin/pull/288",
+      "publisher": "Dogecoin Foundation (GitHub)",
+      "type": "primary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s5",
+      "title": "libdogecoin PR #347: link liboqs when USE_LIBOQS is enabled",
+      "url": "https://github.com/dogecoinfoundation/libdogecoin/pull/347",
+      "publisher": "Dogecoin Foundation (GitHub)",
+      "type": "primary",
       "accessed": "2026-11-30"
     }
   ],

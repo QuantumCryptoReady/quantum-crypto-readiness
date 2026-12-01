@@ -15,5 +15,5 @@
   "newsletter_monthly_price": "$5/mo",
   "newsletter_annual_price": "$49/yr",
   "sponsor_slots_open": "Q1 2027",
-  "mcp_url": ""
+  "mcp_url": "https://quantum-readiness-mcp.quantumcryptoreadiness.workers.dev/mcp"
 }

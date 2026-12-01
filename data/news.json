@@ -5,12 +5,12 @@
     "category": "reality_check",
     "title": "Did Google's 105-qubit Willow chip break Bitcoin or crypto wallets?",
     "claim": "Viral social-media posts claimed Willow's '10 septillion year' benchmark means quantum computers can now crack Bitcoin and drain wallets.",
-    "reality": "Willow is a 105-physical-qubit processor that ran Random Circuit Sampling—a synthetic benchmark for measuring quantum error correction, not Shor's algorithm. Current research estimates breaking 256-bit elliptic-curve signatures (ECDSA) requires roughly 1,200 to 1,450 error-corrected logical qubits, corresponding to hundreds of thousands of tightly coordinated physical qubits.",
+    "reality": "Willow is a 105-physical-qubit processor. Google's announcement covered an error-correction milestone and a Random Circuit Sampling benchmark, neither of which runs Shor's algorithm. A March 2026 Google Quantum AI whitepaper estimates that breaking secp256k1, the elliptic curve Bitcoin and Ethereum use for signatures, would take about 1,200 to 1,450 error-corrected logical qubits, or fewer than half a million physical qubits on a superconducting machine.",
     "takeaway": "No immediate threat to live signatures today. Hardware remains orders of magnitude below cryptographically relevant scale, though steady progress in error correction is why blockchains are starting multi-year migrations now.",
     "chains": ["bitcoin", "ethereum"],
     "sources": [
       { "title": "Meet Willow, our state-of-the-art quantum chip", "url": "https://blog.google/technology/research/google-willow-quantum-chip/", "publisher": "Google", "type": "primary" },
-      { "title": "Google Quantum AI Research", "url": "https://quantumai.google/", "publisher": "Google Quantum AI", "type": "primary" }
+      { "title": "Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations", "url": "https://quantumai.google/static/site-assets/downloads/cryptocurrency-whitepaper.pdf", "publisher": "Google Quantum AI (Babbush et al., March 2026)", "type": "primary" }
     ]
   },
   {

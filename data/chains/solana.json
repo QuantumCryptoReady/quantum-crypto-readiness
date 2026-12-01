@@ -6,7 +6,7 @@
   "status_summary": "Post-quantum signatures have been tested on a test network, and an opt-in hash-based vault exists. Standard accounts still use quantum-vulnerable signatures.",
   "signature_schemes": [
     { "name": "Ed25519, standard accounts", "quantum_vulnerable": true, "sources": ["s1"] },
-    { "name": "Winternitz one-time signatures, opt-in vault", "quantum_vulnerable": false, "sources": ["s4"] }
+    { "name": "Winternitz one-time signatures, opt-in vault", "quantum_vulnerable": false, "sources": ["s7"] }
   ],
   "facts": [
     {
@@ -14,20 +14,20 @@
       "sources": ["s1"]
     },
     {
-      "text": "The Solana Foundation worked with Project Eleven on a test network running post-quantum digital signatures.",
-      "sources": ["s2", "s3"]
+      "text": "In December 2025, Project Eleven and the Solana Foundation announced a Solana test network running post-quantum digital signatures, described as a first step rather than a mainnet change. The announcement did not name the signature algorithm used.",
+      "sources": ["s6", "s2"]
     },
     {
       "text": "The Winternitz Vault is an opt-in feature that uses a hash-based signature scheme and generates fresh keys for each transaction. It is not a network-wide change and is not enabled by default.",
-      "sources": ["s4", "s5"]
+      "sources": ["s7", "s4"]
     }
   ],
   "sources": [
     { "id": "s1", "title": "How exposed are Ethereum and Solana to a potential quantum threat?", "url": "https://beincrypto.com/ethereum-solana-quantum-threat/", "publisher": "BeInCrypto", "type": "secondary", "accessed": "2026-11-30" },
     { "id": "s2", "title": "Solana, Aptos move to harden blockchains against future quantum attacks", "url": "https://decrypt.co/352961/solana-aptos-harden-blockchains-future-quantum-attacks", "publisher": "Decrypt", "type": "secondary", "accessed": "2026-11-30" },
-    { "id": "s3", "title": "Solana, Aptos move to harden blockchains", "url": "https://tech.yahoo.com/cybersecurity/articles/solana-aptos-move-harden-blockchains-000519248.html", "publisher": "Yahoo Tech", "type": "secondary", "accessed": "2026-11-30" },
     { "id": "s4", "title": "Solana is now 'quantum resistant' - what does that mean?", "url": "https://decrypt.co/299511", "publisher": "Decrypt", "type": "secondary", "accessed": "2026-11-30" },
-    { "id": "s5", "title": "Winternitz Vault", "url": "https://thequantuminsider.com/tag/winternitz-vault/", "publisher": "The Quantum Insider", "type": "secondary", "accessed": "2026-11-30" }
+    { "id": "s6", "title": "Project Eleven to Advance Post-Quantum Security for the Solana Network", "url": "https://www.projecteleven.com/blog/project-eleven-to-advance-post-quantum-security-for-the-solana-network", "publisher": "Project Eleven", "type": "primary", "accessed": "2026-11-30" },
+    { "id": "s7", "title": "solana-winternitz-vault: Solana Winternitz quantum-resistant lamports vault", "url": "https://github.com/blueshift-gg/solana-winternitz-vault", "publisher": "Blueshift (GitHub)", "type": "primary", "accessed": "2026-11-30" }
   ],
   "last_checked": "2026-11-30",
   "changelog": [

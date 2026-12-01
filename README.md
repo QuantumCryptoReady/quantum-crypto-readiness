@@ -17,7 +17,7 @@
 
 ---
 
-## Current Snapshot (30 Networks · 80 Cited Sources · 37 Primary)
+## Current Snapshot (30 Networks · 88 Cited Sources · 47 Primary)
 
 **29 of the top 30 blockchains by trading volume still rely on quantum-vulnerable elliptic-curve signatures by default.**
 

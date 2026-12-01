@@ -3,7 +3,7 @@
   "name": "TRON",
   "symbol": "TRX",
   "status": "testing",
-  "status_summary": "TRON announced a post-quantum signature plan in April 2026 and reported enabling post-quantum signatures on its Nile test network. Mainnet activation was not confirmed.",
+  "status_summary": "TRON published a draft protocol proposal (TIP-899) for Falcon-512 and ML-DSA-44 signatures, and reports say both were enabled on its Nile test network. Each algorithm is off by default; mainnet activation was not confirmed.",
   "signature_schemes": [
     {
       "name": "ECDSA (secp256k1)",
@@ -23,7 +23,14 @@
     {
       "text": "A report says TRON enabled post-quantum signatures on its Nile test network using NIST-standardized algorithms. Mainnet activation was not confirmed as of the date checked.",
       "sources": [
-        "s2"
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "text": "TIP-899, a Draft proposal created on 2026-06-30, would add Falcon-512 (FN-DSA-512) and Dilithium2 (ML-DSA-44) signatures for transactions, block production, node handshakes and smart contracts. Each algorithm is turned on by a separate on-chain governance proposal and is disabled by default; account addresses stay the same.",
+      "sources": [
+        "s3"
       ]
     }
   ],
@@ -42,6 +49,14 @@
       "url": "https://cryip.co/tron-introduces-quantum-safe-signatures-across-nile-testnet/",
       "publisher": "Cryip",
       "type": "secondary",
+      "accessed": "2026-11-30"
+    },
+    {
+      "id": "s3",
+      "title": "TIP-899: Post-Quantum Signature Support",
+      "url": "https://github.com/tronprotocol/tips/issues/899",
+      "publisher": "TRON Improvement Proposals (GitHub)",
+      "type": "primary",
       "accessed": "2026-11-30"
     }
   ],
