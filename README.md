@@ -8,6 +8,7 @@
 📘 **Quantum Exposure Guide:** https://quantumcryptoready.github.io/quantum-crypto-readiness/guide.html  
 🧩 **API, Live SVG Badges & MCP Server:** https://quantumcryptoready.github.io/quantum-crypto-readiness/developers.html  
 📡 **RSS Feed:** https://quantumcryptoready.github.io/quantum-crypto-readiness/feed.xml  
+🐦 **X / Updates:** https://x.com/QuantumCrypRdy  
 🧾 **Public JSON / AI Index:** [`summary.json`](https://quantumcryptoready.github.io/quantum-crypto-readiness/api/v1/summary.json) · [`chains.json`](https://quantumcryptoready.github.io/quantum-crypto-readiness/api/v1/chains.json) · [`news.json`](https://quantumcryptoready.github.io/quantum-crypto-readiness/api/v1/news.json) · [`llms.txt`](https://quantumcryptoready.github.io/quantum-crypto-readiness/llms.txt)  
 
 [![Quantum Readiness: Bitcoin](https://quantumcryptoready.github.io/quantum-crypto-readiness/badges/bitcoin.svg)](https://quantumcryptoready.github.io/quantum-crypto-readiness/chains/bitcoin.html)

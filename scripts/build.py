@@ -1076,8 +1076,10 @@ def layout(title, body, cfg, depth=0, preview=False, description=None, rel_url="
         ("api/v1/summary.json", "Public JSON"),
         ("llms.txt", "llms.txt (AI / Agents)"),
     ]
+    x_handle = (cfg.get("x_handle") or "").lstrip("@").strip()
+    x_link = f'<a href="https://x.com/{e(x_handle)}" target="_blank" rel="noopener">X (@{e(x_handle)})</a>' if x_handle else ""
     explore_html = "".join(f'<a href="{up}{href}">{e(lbl)}</a>' for href, lbl in foot_explore)
-    project_html = "".join(f'<a href="{up}{href}">{e(lbl)}</a>' for href, lbl in foot_project) + f'<a href="{e(cfg["corrections_url"])}">Report an error</a>'
+    project_html = "".join(f'<a href="{up}{href}">{e(lbl)}</a>' for href, lbl in foot_project) + x_link + f'<a href="{e(cfg["corrections_url"])}">Report an error</a>'
 
     seo_tags = []
     if canonical:
@@ -1092,6 +1094,9 @@ def layout(title, body, cfg, depth=0, preview=False, description=None, rel_url="
         f'<meta name="twitter:title" content="{e(title)}">',
         f'<meta name="twitter:description" content="{e(desc)}">',
     ])
+    if x_handle:
+        seo_tags.append(f'<meta name="twitter:site" content="@{e(x_handle)}">')
+        seo_tags.append(f'<meta name="twitter:creator" content="@{e(x_handle)}">')
     if og_image and (ROOT / "static" / "og-card.jpg").exists():
         seo_tags.append(f'<meta property="og:image" content="{e(og_image)}">')
         seo_tags.append(f'<meta name="twitter:image" content="{e(og_image)}">')
